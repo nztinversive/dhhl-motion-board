@@ -299,11 +299,11 @@
 .mhs .cfg-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 280ms var(--ease-out); }
 .mhs .cfg-photo img.plan { object-fit: contain; background: #fff; }
 .mhs .cfg-photo img.out { opacity: 0; }
-.mhs .cfg-flip {
-  position: absolute; right: 14px; bottom: 14px; border: 0; border-radius: 999px; padding: 10px 18px;
-  background: rgba(10, 59, 66, .88); color: var(--white); font-family: var(--f-sans); font-size: 14px; font-weight: 700;
-}
-.mhs .cfg-flip:hover { background: var(--mh-dark); }
+.mhs .cfg-views { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10, 59, 66, .88); }
+.mhs .cfg-views button { border: 0; border-radius: 999px; padding: 8px 14px; background: none; color: var(--white); font-family: var(--f-sans); font-size: 13.5px; font-weight: 700; transition: background var(--t-ui), color var(--t-ui); }
+.mhs .cfg-views button:hover { background: rgba(255, 255, 255, .14); }
+.mhs .cfg-views button[aria-pressed="true"] { background: var(--white); color: var(--mh-teal); }
+.mhs .cfg-card .cfg-asof { margin: -4px 0 0; font-size: 12.5px; color: var(--mh-gray); }
 .mhs .cfg-planrow { margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: var(--mh-gray); }
 .mhs .cfg-planlink { font-size: 14px; font-weight: 700; color: var(--mh-teal); }
 .mhs .cfg-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 0 0; border-top: 1px solid var(--mh-rule); border-bottom: 1px solid var(--mh-rule); }
