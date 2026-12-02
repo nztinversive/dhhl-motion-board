@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>DHHL Motion Sections</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Marcellus&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a design-file canvas. Sticky toolbar, frame list on the left, frames stacked on a dotted canvas,
+   design notes pinned beside each frame. The canvas chrome follows the viewer's theme; the frames are fixed
+   DHHL brand artwork and look the same in both. */
+:root {
+  /* canvas chrome (theme-aware) */
+  --cv-bg: #e7ecec;
+  --cv-dot: #c4cece;
+  --cv-panel: #ffffff;
+  --cv-fg: #162122;
+  --cv-muted: #566566;
+  --cv-line: #d0d8d8;
+  --cv-select: #0d99ff;
+  --note-bg: #fff0b3;
+  --note-fg: #3a3112;
+  --note-edge: #e4cd72;
+
+  /* DHHL brand (fixed: the frames are artwork) */
+  --dh-deep: #07353a;
+  --dh-teal: #0e656e;
+  --dh-lagoon: #2f8c93;
+  --dh-sea: #a9d3d2;
+  --dh-mist: #eaf4f3;
+  --dh-ink: #0f1c1e;
+  --dh-white: #ffffff;
+  --dh-gold: #d9a441;
+  --dh-sand: #f3e7c9;
+  --dh-muted: #4c6163;
+  --dh-line: #cfe3e1;
+  --dh-cell: #d9eae8;
+
+  /* type */
+  --f-display: "Marcellus", "Trajan Pro", "Optima", Georgia, serif;
+  --f-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --t-ui: 200ms;
+  --t-reveal: 600ms;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cv-bg: #1b2021; --cv-dot: #333c3d; --cv-panel: #262c2d; --cv-fg: #e4ebeb; --cv-muted: #98a6a6;
+    --cv-line: #384243; --cv-select: #3aa9ff; --note-bg: #463f22; --note-fg: #f2e8c4; --note-edge: #6d6234;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --cv-bg: #1b2021; --cv-dot: #333c3d; --cv-panel: #262c2d; --cv-fg: #e4ebeb; --cv-muted: #98a6a6;
+  --cv-line: #384243; --cv-select: #3aa9ff; --note-bg: #463f22; --note-fg: #f2e8c4; --note-edge: #6d6234;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--cv-bg);
+  background-image: radial-gradient(var(--cv-dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  color: var(--cv-fg);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  line-height: 1.5;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--cv-panel);
+}
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cv-select); outline-offset: 2px; }
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  display: flex; align-items: center; gap: 12px;
+  height: 52px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--cv-panel); border-bottom: 1px solid var(--cv-line);
+}
+.tb-mark { width: 22px; height: 22px; flex: none; }
+.tb-file { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.tb-file strong { font-weight: 600; white-space: nowrap; }
+.tb-file span { color: var(--cv-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-spacer { flex: 1; }
+.tb-chip {
+  font-size: 12px; font-weight: 500; color: var(--cv-muted);
+  border: 1px solid var(--cv-line); border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--cv-line); background: var(--cv-panel); color: var(--cv-fg);
+  border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 500;
+  transition: border-color var(--t-ui), background var(--t-ui);
+}
+.btn:hover { border-color: var(--cv-select); }
+.btn-primary { background: var(--cv-select); border-color: var(--cv-select); color: #fff; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn svg { width: 14px; height: 14px; }
+
+/* ---------- shell ---------- */
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+.layers {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 52px);
+  align-self: start; height: calc(100vh - 52px - env(safe-area-inset-top, 0px));
+  overflow-y: auto; background: var(--cv-panel); border-right: 1px solid var(--cv-line);
+  padding: 16px 0 16px max(0px, env(safe-area-inset-left, 0px));
+}
+.layers h2 {
+  margin: 0 16px 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--cv-muted);
+}
+.layers ol { list-style: none; margin: 0 0 20px; padding: 0; }
+.layers a {
+  display: flex; align-items: center; gap: 8px; padding: 6px 16px;
+  color: var(--cv-fg); text-decoration: none; font-size: 13px;
+}
+.layers a:hover, .layers a.on { background: color-mix(in srgb, var(--cv-select) 12%, transparent); }
+.layers a svg { width: 12px; height: 12px; color: var(--cv-muted); flex: none; }
+.layers .meta { margin: 0 16px; font-size: 12px; color: var(--cv-muted); line-height: 1.55; }
+.layers .meta b { color: var(--cv-fg); font-weight: 500; }
+
+.canvas {
+  min-width: 0;
+  padding-block: 40px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 72px;
+}
+.board-head { max-width: 1180px; display: grid; gap: 10px; }
+.board-head .kicker { font-size: 12px; font-weight: 600; color: var(--cv-select); letter-spacing: .02em; }
+.board-head h1 {
+  margin: 0; font-family: var(--f-ui); font-size: clamp(26px, 3.2vw, 34px); font-weight: 600;
+  letter-spacing: -0.02em; text-wrap: balance;
+}
+.board-head p { margin: 0; max-width: 68ch; color: var(--cv-muted); font-size: 15px; }
+.board-head .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* ---------- frame + notes row ---------- */
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 28px; max-width: 1180px; align-items: start; scroll-margin-top: 72px; }
+.frame-wrap { min-width: 0; display: grid; gap: 8px; }
+.frame-label {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-size: 12px; color: var(--cv-muted);
+}
+.frame-label .name { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--cv-fg); }
+.frame-label .name svg { width: 12px; height: 12px; color: var(--cv-muted); }
+.frame-label .tools { display: flex; align-items: center; gap: 10px; }
+.dims { font-variant-numeric: tabular-nums; transition: color var(--t-ui); }
+.replay {
+  display: inline-flex; align-items: center; gap: 5px; border: 0; background: none;
+  color: var(--cv-select); font-size: 12px; font-weight: 500; padding: 2px 4px; border-radius: 4px;
+}
+.replay svg { width: 12px; height: 12px; }
+.frame {
+  position: relative; overflow: hidden;
+  outline: 1px solid transparent; outline-offset: 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 28px rgba(0,0,0,.07);
+  transition: outline-color var(--t-ui);
+  font-family: var(--f-body); color: var(--dh-ink);
+}
+.frame-wrap:hover .frame { outline: 2px solid var(--cv-select); }
+.frame-wrap:hover .dims { color: var(--cv-select); }
+
+.notes { display: grid; gap: 14px; padding-top: 28px; }
+.note {
+  background: var(--note-bg); color: var(--note-fg);
+  border: 1px solid var(--note-edge); border-radius: 4px;
+  padding: 12px 14px; font-size: 13px; line-height: 1.5;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+.note h3 { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.note p { margin: 0; }
+.note p + p { margin-top: 6px; }
+
+/* ---------- DHHL section internals ---------- */
+.sec { padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 64px); }
+.sec-light { background: var(--dh-white); }
+.sec-mist { background: var(--dh-mist); }
+.sec-deep { background: var(--dh-deep); color: var(--dh-white); }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 16px;
+  font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dh-teal);
+}
+.sec-deep .eyebrow { color: var(--dh-sea); }
+/* brand device: the split square from the DHHL mark */
+.mark { width: 16px; height: 16px; flex: none; background:
+  linear-gradient(90deg, var(--dh-teal) 0 44%, transparent 44% 56%, var(--dh-teal) 56% 100%); }
+.sec-deep .mark { background: linear-gradient(90deg, var(--dh-sea) 0 44%, transparent 44% 56%, var(--dh-sea) 56% 100%); }
+
+.h2 {
+  margin: 0; font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; letter-spacing: .005em;
+  text-wrap: balance; color: var(--dh-deep); max-width: 22ch;
+}
+.h2 em { font-style: normal; color: var(--dh-teal); }
+.sec-deep .h2 { color: var(--dh-white); }
+.sec-deep .h2 em { color: var(--dh-sea); }
+.lede { margin: 16px 0 0; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--dh-muted); }
+.sec-deep .lede { color: color-mix(in srgb, var(--dh-white) 78%, var(--dh-deep)); }
+.cap {
+  font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--dh-muted);
+}
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- 00 foundations ---------- */
+.found { display: grid; gap: 36px; }
+.found h3 { margin: 0 0 14px; font-family: var(--f-body); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--dh-teal); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+.sw { display: grid; gap: 8px; }
+.sw i { display: block; height: 64px; border: 1px solid rgba(15,28,30,.08); }
+.sw b { font-size: 13px; font-weight: 600; }
+.sw span { font-size: 12px; color: var(--dh-muted); font-variant-numeric: tabular-nums; }
+.typeset { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.spec { border-top: 1px solid var(--dh-line); padding-top: 14px; display: grid; gap: 6px; }
+.spec .big-d { font-family: var(--f-display); font-size: 40px; line-height: 1.1; color: var(--dh-deep); }
+.spec .big-b { font-size: 34px; font-weight: 600; line-height: 1.1; color: var(--dh-deep); font-variant-numeric: tabular-nums; }
+.spec p { margin: 0; font-size: 13px; color: var(--dh-muted); }
+.motion-tokens { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.mt { background: var(--dh-mist); padding: 14px; display: grid; gap: 4px; }
+.mt b { font-size: 13px; }
+.mt code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--dh-teal); }
+.mt span { font-size: 12.5px; color: var(--dh-muted); }
+.device { display: flex; align-items: center; gap: 14px; }
+.device .mark { width: 40px; height: 40px; }
+.device p { margin: 0; font-size: 13px; color: var(--dh-muted); max-width: 52ch; }
+
+/* ---------- 01 waitlist ---------- */
+.wl-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 40px; }
+.wl-panel { min-width: 0; display: grid; gap: 14px; align-content: start; }
+.wl-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.wl-big { font-family: var(--f-display); font-size: clamp(40px, 5vw, 60px); line-height: 1; color: var(--dh-deep); }
+.wl-tower-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 0.9fr); gap: 14px; }
+.tower { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; align-content: start; }
+.tower i { display: block; height: 8px; background: var(--dh-cell); transition: background-color 120ms linear; }
+.tower i.on.c1 { background: var(--dh-teal); }
+.tower i.on.c2 { background: var(--dh-gold); }
+.tower i.on.c3 { background: var(--dh-sea); }
+.tower-labels { position: relative; }
+.tl {
+  position: absolute; left: 0; right: 0; transform: translateY(-1px);
+  border-top: 1px dashed var(--dh-line); padding-top: 4px;
+  transition: opacity var(--t-reveal) var(--ease-out), transform var(--t-reveal) var(--ease-out);
+}
+.tl b { display: block; font-size: 20px; font-weight: 600; color: var(--dh-deep); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tl span { display: block; font-size: 10.5px; line-height: 1.3; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dh-muted); }
+.tl.gold b { color: #9c6c12; }
+.tl.pre { opacity: 0; transform: translateY(6px); }
+.bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
+.bar { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bar b { font-size: 22px; font-weight: 600; color: var(--dh-deep); font-variant-numeric: tabular-nums; }
+.bar .stack { display: flex; flex-direction: column-reverse; gap: 2px; width: min(72px, 100%); }
+.bar .stack i { display: block; height: 6px; background: var(--dh-cell); transition: background-color 120ms linear; }
+.bar .stack i.on { background: var(--dh-lagoon); }
+.bar-years { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center; border-top: 1px solid var(--dh-line); padding-top: 8px; }
+.scale-note { font-size: 12px; color: var(--dh-muted); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; border-top: 1px solid var(--dh-line); }
+.stat { padding: 18px 18px 0 0; display: grid; gap: 4px; align-content: start; }
+.stat + .stat { padding-left: 18px; border-left: 1px solid var(--dh-line); }
+.stat b { font-family: var(--f-display); font-size: clamp(28px, 3vw, 36px); font-weight: 400; color: var(--dh-deep); line-height: 1.1; }
+.stat span { font-size: 13.5px; color: var(--dh-muted); }
+
+/* ---------- 02 production line ---------- */
+.scene-scroll { margin-top: 36px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scene { min-width: 720px; position: relative; }
+.regions { display: grid; grid-template-columns: 44% 14% 42%; margin-bottom: 8px; }
+.regions span { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dh-sea); }
+.regions span:nth-child(2) { text-align: center; color: color-mix(in srgb, var(--dh-sea) 70%, var(--dh-deep)); }
+.regions span:nth-child(3) { text-align: right; }
+.scene svg { display: block; width: 100%; height: auto; }
+.pl-station { fill: var(--dh-deep); stroke: var(--dh-sea); stroke-width: 1.5; transition: fill 300ms, stroke 300ms; }
+.pl-station.done { fill: var(--dh-sea); }
+.pl-station.now { stroke: var(--dh-gold); stroke-width: 3; }
+.pl-dot { fill: var(--dh-sea); }
+.pl-dot.done { fill: var(--dh-deep); }
+.waves { animation: drift 6s linear infinite; }
+@keyframes drift { to { transform: translateX(-40px); } }
+.line-ctrl { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.line-ctrl button {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  background: var(--dh-sea); color: var(--dh-deep); border: 0; padding: 9px 16px;
+  font-family: var(--f-body); font-weight: 600; font-size: 14px;
+}
+.line-ctrl button svg { width: 14px; height: 14px; }
+.line-ctrl input { flex: 1; min-width: 0; accent-color: var(--dh-gold); }
+.stages { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.stage {
+  border-top: 3px solid color-mix(in srgb, var(--dh-sea) 30%, var(--dh-deep));
+  padding: 12px 4px 0 0; display: grid; gap: 4px; align-content: start;
+  transition: border-color 300ms;
+}
+.stage .ix { font-size: 12px; font-weight: 600; color: var(--dh-sea); font-variant-numeric: tabular-nums; }
+.stage b { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.stage span { font-size: 12.5px; line-height: 1.4; color: color-mix(in srgb, var(--dh-white) 68%, var(--dh-deep)); }
+.stage.done { border-color: var(--dh-sea); }
+.stage.now { border-color: var(--dh-gold); }
+.stage.now .ix { color: var(--dh-gold); }
+.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.proof div { background: color-mix(in srgb, var(--dh-white) 6%, var(--dh-deep)); padding: 16px; display: grid; gap: 6px; }
+.proof b { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--dh-gold); }
+.proof span { font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--dh-white) 82%, var(--dh-deep)); }
+
+/* ---------- 03 throttle ---------- */
+.console { container-type: inline-size; margin-top: 36px; background: var(--dh-white); border: 1px solid var(--dh-line); padding: clamp(18px, 3vw, 32px); display: grid; gap: 24px; }
+.th-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.th-homes { display: flex; align-items: baseline; gap: 10px; }
+.th-homes b { font-family: var(--f-display); font-size: clamp(56px, 7vw, 84px); font-weight: 400; line-height: .95; color: var(--dh-deep); font-variant-numeric: tabular-nums; }
+.th-homes span { font-size: 16px; color: var(--dh-muted); }
+.th-pct { background: var(--dh-deep); color: var(--dh-white); padding: 10px 14px; display: grid; gap: 2px; }
+.th-pct b { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+.th-pct span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dh-sea); }
+.slider { display: grid; gap: 8px; }
+.slider input { width: 100%; accent-color: var(--dh-teal); height: 28px; }
+.ticks { display: flex; justify-content: space-between; }
+.ticks button {
+  border: 0; background: none; padding: 2px 0; display: grid; gap: 1px; text-align: center;
+  font-family: var(--f-body); color: var(--dh-deep);
+}
+.ticks button b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.ticks button span { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--dh-muted); }
+.ticks button.on b { color: var(--dh-teal); text-decoration: underline; text-underline-offset: 4px; }
+.belt { position: relative; height: 46px; background: var(--dh-mist); overflow: hidden; }
+.belt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; border-top: 1px solid var(--dh-sea); }
+.belt svg { position: absolute; bottom: 10px; left: 0; width: 34px; height: 26px; }
+.belt-cap { font-size: 12px; color: var(--dh-muted); margin-top: -14px; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--dh-line); }
+.metric { padding: 16px 16px 0 0; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.metric + .metric { padding-left: 16px; border-left: 1px solid var(--dh-line); }
+.metric b { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--dh-deep); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.metric.hl b { color: var(--dh-teal); }
+.metric span { font-size: 13px; color: var(--dh-muted); }
+@container (max-width: 820px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric:nth-child(3) { padding-left: 0; border-left: 0; }
+  .metric { padding-bottom: 14px; }
+  .metric:nth-child(n+3) { border-top: 1px solid var(--dh-line); }
+}
+@container (max-width: 420px) {
+  .metrics { grid-template-columns: minmax(0, 1fr); }
+  .metric + .metric { padding-left: 0; border-left: 0; border-top: 1px solid var(--dh-line); }
+}
+.wks { display: grid; gap: 5px; margin-top: 4px; }
+.wks div { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; font-size: 12px; color: var(--dh-muted); }
+.wks i { display: block; height: 8px; background: var(--dh-teal); transition: width 300ms var(--ease-out); }
+.wks div:last-child i { background: var(--dh-line); }
+.chart-scroll { overflow-x: auto; }
+.chart { min-width: 520px; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font-family: var(--f-body); font-size: 12px; fill: var(--dh-muted); font-variant-numeric: tabular-nums; }
+.chart .grid { stroke: var(--dh-line); stroke-width: 1; }
+.chart .base { fill: none; stroke: var(--dh-muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.chart .mod { fill: none; stroke: var(--dh-teal); stroke-width: 3; }
+.chart .gap { fill: var(--dh-sea); opacity: .35; }
+.chart .cursor { stroke: var(--dh-gold); stroke-width: 2; }
+.chart .pt-b { fill: var(--dh-white); stroke: var(--dh-muted); stroke-width: 2; }
+.chart .pt-m { fill: var(--dh-teal); stroke: var(--dh-white); stroke-width: 2; }
+.chart .lbl-b { fill: var(--dh-muted); font-weight: 600; }
+.chart .lbl-m { fill: var(--dh-teal); font-weight: 600; }
+.chart-title { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--dh-muted); }
+.chart-title b { color: var(--dh-deep); font-weight: 600; }
+.legend { display: flex; gap: 16px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--dh-teal); }
+.legend i.d { border-top: 2px dashed var(--dh-muted); }
+
+/* ---------- 04 timeline + budget ---------- */
+.tl-wrap { margin-top: 36px; display: grid; gap: 12px; }
+.tl-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.tl-nav .now-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--dh-muted); }
+.tl-nav .now-pill b { background: var(--dh-gold); color: var(--dh-ink); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 8px; }
+.tl-nav .arrows { display: flex; gap: 6px; }
+.tl-nav .arrows button {
+  width: 36px; height: 36px; display: grid; place-items: center;
+  border: 1px solid var(--dh-line); background: var(--dh-white); color: var(--dh-deep);
+}
+.tl-nav .arrows button:hover { border-color: var(--dh-teal); }
+.tl-nav .arrows svg { width: 16px; height: 16px; }
+.tl-scroll {
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; padding-bottom: 10px;
+}
+.tl-track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 0; padding-top: 34px; width: max-content; }
+.tl-rail { position: absolute; left: 0; right: 0; top: 52px; height: 2px; background: var(--dh-line); }
+.tl-rail i { position: absolute; inset: 0; background: var(--dh-teal); transform-origin: left; transform: scaleX(1); }
+.ms { scroll-snap-align: start; position: relative; padding: 32px 22px 0 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.ms::before {
+  content: ""; position: absolute; top: 12px; left: 0; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--dh-white); border: 3px solid var(--dh-teal);
+}
+.ms.now::before { background: var(--dh-gold); border-color: var(--dh-gold); box-shadow: 0 0 0 6px color-mix(in srgb, var(--dh-gold) 25%, transparent); }
+.ms.end::before { background: var(--dh-teal); }
+.ms .yr { position: absolute; top: -30px; left: 0; font-family: var(--f-display); font-size: 18px; color: var(--dh-teal); }
+.ms .d { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--dh-teal); }
+.ms b { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--dh-deep); }
+.tl-play .tl-rail i { animation: rail 1.8s var(--ease-out) both; }
+.tl-play .ms { animation: pop var(--t-reveal) var(--ease-out) both; animation-delay: calc(var(--i) * 110ms + 120ms); }
+@keyframes rail { from { transform: scaleX(0); } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } }
+
+.budget { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--dh-line); display: grid; gap: 20px; }
+.bud-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.bud-head h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(24px, 2.8vw, 32px); color: var(--dh-deep); line-height: 1.15; max-width: 22ch; }
+.bud-head h3 em { font-style: normal; color: var(--dh-teal); }
+.bud-total { text-align: right; display: grid; gap: 2px; }
+.bud-total b { font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; color: var(--dh-deep); font-variant-numeric: tabular-nums; line-height: 1; }
+.bud-bar { display: flex; height: 44px; gap: 2px; background: var(--dh-mist); }
+.bud-bar i { display: block; height: 100%; flex: 0 0 var(--w); transition: flex-basis 900ms var(--ease-out); transition-delay: calc(var(--i) * 70ms); }
+.bud-bar.pre i { flex-basis: 0; }
+.bud-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.bud-list li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 54px; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--dh-line); font-size: 14px; }
+.bud-list li i { width: 12px; height: 12px; display: block; }
+.bud-list li span { min-width: 0; }
+.bud-list li b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--dh-deep); }
+.bud-list li em { font-style: normal; text-align: right; color: var(--dh-muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .notes { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); padding-top: 0; }
+}
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .layers { display: none; }
+  .tb-chip { display: none; }
+}
+@media (max-width: 760px) {
+  .wl-grid { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stat + .stat { padding-left: 0; border-left: 0; border-top: 1px solid var(--dh-line); }
+  .stat { padding-bottom: 14px; }
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .proof { grid-template-columns: minmax(0, 1fr); }
+  .bud-list { grid-template-columns: minmax(0, 1fr); }
+  .bud-total { text-align: left; }
+  .tb-file span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .tl-scroll { scroll-behavior: auto; }
+}
+</style>
+
+<header class="toolbar">
+  <svg class="tb-mark" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="4" fill="#0e656e"/><rect x="10" y="3" width="2" height="16" fill="#fff"/></svg>
+  <div class="tb-file"><strong>DHHL Motion Sections</strong><span>/ Redesign v1</span></div>
+  <div class="tb-spacer"></div>
+  <span class="tb-chip">For review · Dec 2, 2026</span>
+  <button class="btn btn-primary" id="replayAll" type="button">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Play all
+  </button>
+</header>
+
+<div class="shell">
+  <nav class="layers" aria-label="Frames">
+    <h2>Frames</h2>
+    <ol>
+      <li><a href="#foundations" data-frame="foundations"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>00 Foundations</a></li>
+      <li><a href="#waitlist" data-frame="waitlist"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>01 Waitlist tower</a></li>
+      <li><a href="#line" data-frame="line"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>02 Production line</a></li>
+      <li><a href="#throttle" data-frame="throttle"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>03 Throttle</a></li>
+      <li><a href="#timeline" data-frame="timeline"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>04 Timeline + budget</a></li>
+    </ol>
+    <h2>About</h2>
+    <p class="meta"><b>Branding</b><br>DHHL logo: teal #0E656E, white, inscriptional serif.</p>
+    <p class="meta" style="margin-top:10px"><b>Content</b><br>Live DHHL proposal page, as published Dec 1, 2026.</p>
+    <p class="meta" style="margin-top:10px"><b>Status</b><br>Concept for review. Not yet built into the DHHL site.</p>
+  </nav>
+
+  <main class="canvas">
+    <section class="board-head">
+      <div class="kicker">DHHL website · Design review</div>
+      <h1>Four animated proposal sections, redesigned in DHHL branding</h1>
+      <p>Each frame below is a working prototype of a section that will move from the factory proposal to the DHHL site. Scroll to play each one, or use Play all. The yellow notes say how each section should move and what to confirm before it gets built.</p>
+      <div class="facts">
+        <span class="tb-chip">4 sections</span>
+        <span class="tb-chip">Desktop and phone</span>
+        <span class="tb-chip">Respects reduced motion</span>
+      </div>
+    </section>
+
+    <!-- 00 FOUNDATIONS -->
+    <div class="row" id="foundations">
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>00 Foundations</span><span class="tools"><span class="dims" data-dims></span></span></div>
+        <div class="frame">
+          <div class="sec sec-light found">
+            <div>
+              <p class="eyebrow"><span class="mark"></span>Foundations</p>
+              <h2 class="h2">One teal, from the <em>Hawaiian Home Lands</em> mark.</h2>
+              <p class="lede">Every color, type style and motion rule the four sections share. The palette starts from the logo's teal and adds one warm gold, used only to mark what changes: the modular increment, the current milestone, the active station.</p>
+            </div>
+            <div>
+              <h3>Color</h3>
+              <div class="swatches">
+                <div class="sw"><i style="background:var(--dh-deep)"></i><b>Deep teal</b><span>#07353A · dark bands</span></div>
+                <div class="sw"><i style="background:var(--dh-teal)"></i><b>DHHL teal</b><span>#0E656E · brand, data</span></div>
+                <div class="sw"><i style="background:var(--dh-lagoon)"></i><b>Lagoon</b><span>#2F8C93 · secondary data</span></div>
+                <div class="sw"><i style="background:var(--dh-sea)"></i><b>Seafoam</b><span>#A9D3D2 · text on deep</span></div>
+                <div class="sw"><i style="background:var(--dh-mist)"></i><b>Mist</b><span>#EAF4F3 · light bands</span></div>
+                <div class="sw"><i style="background:var(--dh-ink)"></i><b>Ink</b><span>#0F1C1E · body text</span></div>
+                <div class="sw"><i style="background:var(--dh-white)"></i><b>White</b><span>#FFFFFF · surfaces</span></div>
+                <div class="sw"><i style="background:var(--dh-gold)"></i><b>Kukui gold</b><span>#D9A441 · change only</span></div>
+              </div>
+            </div>
+            <div class="typeset">
+              <div class="spec"><span class="cap">Display · Marcellus</span><span class="big-d">Hawaiian Home Lands</span><p>Inscriptional capitals that echo the logo wordmark. Headlines and hero figures only, regular weight.</p></div>
+              <div class="spec"><span class="cap">Text + data · Public Sans</span><span class="big-b">$14,913,482</span><p>The U.S. Web Design System typeface, built for public-sector sites. Body copy, labels and tabular figures.</p></div>
+            </div>
+            <div>
+              <h3>Motion</h3>
+              <div class="motion-tokens">
+                <div class="mt"><b>Trigger</b><code>35% in view, once</code><span>Sections play when they scroll in. Replay is manual.</span></div>
+                <div class="mt"><b>Reveal</b><code>600ms · cubic-bezier(.2,.7,.2,1)</code><span>Labels, cards and milestones.</span></div>
+                <div class="mt"><b>Data fill</b><code>600–900ms per beat · 200ms hold</code><span>Charts build in the order the story is told.</span></div>
+                <div class="mt"><b>Reduced motion</b><code>show final state</code><span>No movement. Everything readable at once.</span></div>
+              </div>
+            </div>
+            <div class="device"><span class="mark"></span><p>Section marker: the split square from the DHHL mark, used beside every section eyebrow.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes" aria-label="Notes for Foundations">
+        <div class="note"><h3>Swap-in point</h3><p>Built from the DHHL logo because the new site's styles weren't available yet. Once you have them, swap the colors and fonts here and every frame follows.</p></div>
+        <div class="note"><h3>Gold is rationed</h3><p>Gold marks change only. If the new site already has a warm accent, use that in its place.</p></div>
+      </aside>
+    </div>
+
+    <!-- 01 WAITLIST -->
+    <div class="row" id="waitlist">
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>01 Waitlist tower</span><span class="tools"><span class="dims" data-dims></span><button class="replay" type="button" data-replay="waitlist"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Replay</button></span></div>
+        <div class="frame">
+          <div class="sec sec-light">
+            <p class="eyebrow"><span class="mark"></span>Building the solution</p>
+            <h2 class="h2">More homes, lower costs, <em>shorter wait times.</em></h2>
+            <p class="lede">DHHL has the demand, land pipeline, and mission. The missing piece is a production system that can deliver homes at the scale families need.</p>
+
+            <div class="wl-grid">
+              <div class="wl-panel">
+                <div class="wl-head"><span class="wl-big num">29,000+</span><span class="cap">applicant households · 1 cell = 50</span></div>
+                <span class="cap">The wait, at true scale</span>
+                <div class="wl-tower-row">
+                  <div class="tower" id="tower" role="img" aria-label="Waitlist of 29,000 households drawn as 580 cells. 55 percent is the current affordable maximum, modular delivery adds 22 percent to reach 77 percent, and future affordability co-housing projects cover the rest to 100 percent."></div>
+                  <div class="tower-labels" aria-hidden="true">
+                    <div class="tl" style="top:0%" data-at="580"><b>100%</b><span>Future projects · affordability co-housing</span></div>
+                    <div class="tl gold" style="top:23%" data-at="447"><b>77%</b><span>+22% modular delivery</span></div>
+                    <div class="tl" style="top:45%" data-at="319"><b>55%</b><span>Current affordable max</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="wl-panel">
+                <span class="cap">The change: homes per year</span>
+                <div class="bars" id="bars" role="img" aria-label="Factory production of 150 homes in year 1, 250 in year 2 and 350 in year 3.">
+                  <div class="bar"><b>150</b><div class="stack" data-n="15"></div></div>
+                  <div class="bar"><b>250</b><div class="stack" data-n="25"></div></div>
+                  <div class="bar"><b>350</b><div class="stack" data-n="35"></div></div>
+                </div>
+                <div class="bar-years cap"><span>Year 1</span><span>Year 2</span><span>Year 3</span></div>
+                <span class="scale-note">Separate scale from the waitlist. One block = 10 homes.</span>
+              </div>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><b class="num">29,000+</b><span>people on the DHHL waitlist</span></div>
+              <div class="stat"><b class="num">$1.2M</b><span>statewide median home price (2025 single-family, UHERO 2026 Housing Factbook update)</span></div>
+              <div class="stat"><b class="num">6,000</b><span>lots in development</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes" aria-label="Notes for Waitlist tower">
+        <div class="note"><h3>Motion</h3><p>The tower fills from the bottom in three beats: today's 55% (900ms), the modular +22% in gold (600ms), then future projects (700ms), with 200ms holds between. Each label appears as its level is reached. The year bars build alongside.</p></div>
+        <div class="note"><h3>Scale is literal</h3><p>20 × 29 = 580 cells, and 580 × 50 = 29,000 households. The bars use their own scale, so keep the "separate scale" line.</p></div>
+        <div class="note"><h3>Change from the proposal</h3><p>The proposal drew this on a navy night sky. Here it sits on white so it reads as public data, and gold appears only on the modular share.</p></div>
+      </aside>
+    </div>
+
+    <!-- 02 PRODUCTION LINE -->
+    <div class="row" id="line">
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>02 Production line</span><span class="tools"><span class="dims" data-dims></span><button class="replay" type="button" data-replay="line"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Replay</button></span></div>
+        <div class="frame">
+          <div class="sec sec-deep">
+            <p class="eyebrow"><span class="mark"></span>An optimized solution</p>
+            <h2 class="h2">Proven systems, <em>powered by local union labor.</em></h2>
+            <p class="lede">A DHHL owned finishing factory creates lasting local production capacity, quality control, and housing infrastructure. Semi-finished modular units are produced in Colorado, shipped to Honolulu, and finished by union labor before local site delivery.</p>
+
+            <div class="scene-scroll">
+              <div class="scene">
+                <div class="regions" aria-hidden="true"><span>Colorado</span><span>Ocean freight</span><span>Oʻahu · Kalaeloa</span></div>
+                <svg id="lineSvg" viewBox="0 0 1200 290" role="img" aria-label="A home moves along six stations: design and engineering, core modular production in Colorado, domestic and ocean logistics, Hawaiʻi factory finishing at Kalaeloa, local site completion, and homeowner delivery.">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" style="stop-color:#052a2e"/>
+                      <stop offset="0.55" style="stop-color:#07353a"/>
+                      <stop offset="1" style="stop-color:#0e656e"/>
+                    </linearGradient>
+                    <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0.45" style="stop-color:#2f8c93;stop-opacity:0"/>
+                      <stop offset="1" style="stop-color:#2f8c93;stop-opacity:.55"/>
+                    </linearGradient>
+                    <clipPath id="oceanClip"><rect x="512" y="206" width="176" height="84"/></clipPath>
+                  </defs>
+                  <rect width="1200" height="290" rx="0" style="fill:url(#sky)"/>
+                  <rect id="dawnLayer" width="1200" height="290" style="fill:url(#dawn)" opacity="0"/>
+                  <g id="stars" style="fill:#a9d3d2">
+                    <circle cx="60" cy="40" r="1.4"/><circle cx="150" cy="78" r="1"/><circle cx="230" cy="32" r="1.2"/><circle cx="320" cy="64" r="1"/><circle cx="400" cy="28" r="1.4"/><circle cx="470" cy="90" r="1"/><circle cx="540" cy="46" r="1.2"/><circle cx="620" cy="24" r="1"/>
+                  </g>
+                  <g id="sun"><circle cx="1090" cy="150" r="46" style="fill:#d9a441" opacity=".16"/><circle cx="1090" cy="150" r="18" style="fill:#f3e7c9"/></g>
+                  <path d="M688 206 L740 186 L790 176 L840 152 L880 136 L930 150 L985 124 L1040 146 L1100 138 L1150 156 L1200 162 L1200 206 Z" style="fill:#0a454b"/>
+                  <rect x="0" y="206" width="512" height="84" style="fill:#052a2e"/>
+                  <rect x="688" y="206" width="512" height="84" style="fill:#052a2e"/>
+                  <rect x="512" y="206" width="176" height="84" style="fill:#0b4c53"/>
+                  <g clip-path="url(#oceanClip)"><g class="waves" style="fill:none;stroke:#2f8c93;stroke-width:1.5">
+                    <path d="M500 226 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+                    <path d="M490 244 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" opacity=".6"/>
+                    <path d="M500 262 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" opacity=".35"/>
+                  </g></g>
+                  <line x1="20" y1="206" x2="512" y2="206" style="stroke:#a9d3d2;stroke-width:1.5" opacity=".6"/>
+                  <line x1="688" y1="206" x2="1180" y2="206" style="stroke:#a9d3d2;stroke-width:1.5" opacity=".6"/>
+                  <line x1="512" y1="206" x2="688" y2="206" style="stroke:#a9d3d2;stroke-width:1.5;stroke-dasharray:4 6" opacity=".45"/>
+                  <g id="stations"></g>
+                  <g id="home">
+                    <g id="gTruck"><rect x="-42" y="0" width="84" height="5" style="fill:#a9d3d2"/><circle cx="-26" cy="10" r="5" style="fill:#0f1c1e;stroke:#a9d3d2;stroke-width:1.5"/><circle cx="26" cy="10" r="5" style="fill:#0f1c1e;stroke:#a9d3d2;stroke-width:1.5"/></g>
+                    <g id="gBarge"><path d="M-56 2 L56 2 L46 18 L-46 18 Z" style="fill:#0f1c1e;stroke:#a9d3d2;stroke-width:1.5"/></g>
+                    <g id="gSite"><rect x="-40" y="0" width="80" height="6" style="fill:#f3e7c9"/><circle cx="-46" cy="-4" r="6" style="fill:#2f8c93"/><circle cx="46" cy="-5" r="7" style="fill:#2f8c93"/></g>
+                    <g id="gDesign" style="fill:none;stroke:#a9d3d2;stroke-width:1.5;stroke-dasharray:4 3"><rect x="-32" y="-36" width="64" height="36"/><path d="M-38 -36 L0 -60 L38 -36"/><line x1="-32" y1="-18" x2="32" y2="-18" opacity=".5"/></g>
+                    <g id="gWalls"><rect x="-32" y="-36" width="64" height="36" style="fill:#2f8c93;stroke:#a9d3d2;stroke-width:1.5"/><rect id="w1" x="-24" y="-27" width="13" height="11" style="fill:#07353a"/><rect id="w2" x="11" y="-27" width="13" height="11" style="fill:#07353a"/></g>
+                    <g id="gRoof"><path d="M-40 -36 L0 -62 L40 -36 Z" style="fill:#07353a;stroke:#ffffff;stroke-width:1.5;stroke-linejoin:round"/><line x1="-32" y1="-8" x2="32" y2="-8" style="stroke:#a9d3d2" opacity=".5"/></g>
+                    <g id="gDoor"><rect x="-6" y="-22" width="12" height="22" style="fill:#07353a"/></g>
+                    <g id="gLit"><circle cx="0" cy="-26" r="54" style="fill:#d9a441" opacity=".12"/><rect x="-24" y="-27" width="13" height="11" style="fill:#d9a441"/><rect x="11" y="-27" width="13" height="11" style="fill:#d9a441"/></g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="line-ctrl">
+              <button type="button" id="linePlay"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="linePlayIcon" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span id="linePlayText">Play</span></button>
+              <input type="range" id="lineScrub" min="0" max="1000" value="1000" aria-label="Move the home along the line">
+            </div>
+            <ol class="stages" id="stages">
+              <li class="stage"><span class="ix">01</span><b>Design + engineering</b><span>DHHL + operating and design partners</span></li>
+              <li class="stage"><span class="ix">02</span><b>Core modular production</b><span>Semi-finished units · production partner</span></li>
+              <li class="stage"><span class="ix">03</span><b>Domestic + ocean logistics</b><span>Mainland freight, port + ocean partners</span></li>
+              <li class="stage"><span class="ix">04</span><b>Hawaiʻi factory finishing</b><span>DHHL ownership · FW management · Hawaiʻi labor</span></li>
+              <li class="stage"><span class="ix">05</span><b>Local site completion</b><span>DHHL + Hawaiʻi general contractors</span></li>
+              <li class="stage"><span class="ix">06</span><b>Homeowner delivery</b><span>DHHL beneficiaries</span></li>
+            </ol>
+            <div class="proof">
+              <div><b>Operating today</b><span>Fading West's Colorado factory. Core modular production runs today.</span></div>
+              <div><b>Proven route</b><span>Modular units travel by ocean barge through standard freight channels, a leg that has already been completed.</span></div>
+              <div><b>Local finishing</b><span>Hawaiʻi labor finishes every home inside the Kalaeloa facility.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes" aria-label="Notes for Production line">
+        <div class="note"><h3>Interaction</h3><p>On the site this section stays pinned while scrolling moves the home down the line, as it does now. On this board, press Play or drag the slider.</p></div>
+        <div class="note"><h3>Geography is literal</h3><p>Colorado stations on the left, the ocean crossing in the middle, Kalaeloa finishing on the right with a Waiʻanae-style ridge. The home picks up its roof, door and lights at the stations where that work happens.</p></div>
+        <div class="note"><h3>Phone</h3><p>The scene scrolls sideways under 720px and the stage list drops to two columns. Below 600px, consider showing the finished line without scroll-scrubbing, as the current site does.</p></div>
+      </aside>
+    </div>
+
+    <!-- 03 THROTTLE -->
+    <div class="row" id="throttle">
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>03 Throttle</span><span class="tools"><span class="dims" data-dims></span><button class="replay" type="button" data-replay="throttle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Replay</button></span></div>
+        <div class="frame">
+          <div class="sec sec-mist">
+            <p class="eyebrow"><span class="mark"></span>Throughput</p>
+            <h2 class="h2">Grab the throttle. <em>Watch the economics move.</em></h2>
+            <p class="lede">Three scenarios were modeled at 150, 250, and 350 homes per year. Slide between them and the figures update live: savings, cost per home, and build time.</p>
+
+            <div class="console">
+              <div class="th-top">
+                <div class="th-homes"><b id="thHomes">250</b><span>homes per year</span></div>
+                <div class="th-pct"><b id="thPct">19.6%</b><span>below site-built</span></div>
+              </div>
+              <div class="slider">
+                <input type="range" id="thSlider" min="150" max="350" step="1" value="250" aria-label="Annual throughput, homes per year">
+                <div class="ticks">
+                  <button type="button" data-set="150"><b>150</b><span>modeled</span></button>
+                  <button type="button" data-set="250" class="on"><b>250</b><span>modeled</span></button>
+                  <button type="button" data-set="350"><b>350</b><span>modeled</span></button>
+                </div>
+              </div>
+              <div class="belt" id="belt" aria-hidden="true"></div>
+              <p class="belt-cap">Line load: the belt runs denser and faster as throughput rises.</p>
+              <div class="metrics">
+                <div class="metric hl"><span>Savings per home</span><b id="mSave">$124,740</b><span id="mSaveSub">vs. $636,000 site-built</span></div>
+                <div class="metric"><span>Total annual savings</span><b id="mAnnual">$31,184,890</b><span id="mAnnualSub">savings per home × 250 homes</span></div>
+                <div class="metric"><span>Home cost</span><b id="mCost">$511,260</b><span>modular-built home</span></div>
+                <div class="metric"><span>Build time</span><b id="mWeeks">9 weeks</b>
+                  <div class="wks"><div>Modular <i id="wkBar" style="width:37.5%"></i></div><div>Site-built <i style="width:100%"></i></div></div>
+                </div>
+              </div>
+              <div class="chart-title"><b>Cost per home across the throttle range</b><span class="legend"><span><i class="d"></i>Site-built baseline</span><span><i></i>Modular-built home</span></span></div>
+              <div class="chart-scroll"><div class="chart"><svg id="thChart" viewBox="0 0 600 250" role="img" aria-label="Line chart: the site-built baseline rises from $600,000 at 150 homes to $674,160 at 350 homes, while the modular-built home stays near $511,000 to $513,000."></svg></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes" aria-label="Notes for Throttle">
+        <div class="note"><h3>Data</h3><p>150, 250 and 350 are the modeled scenarios from the live proposal. Between them the figures are interpolated linearly, as the current console does.</p></div>
+        <div class="note"><h3>Motion</h3><p>On entry the slider sweeps 150 → 350 → 250 over 2.4s to show the range, then hands control to the visitor. The belt speed and spacing follow the throughput.</p></div>
+        <div class="note"><h3>New: cost chart</h3><p>The proposal showed only numbers. The chart makes the story visible: the site-built cost climbs with volume while modular holds near $511K, and the shaded gap is the saving per home.</p></div>
+      </aside>
+    </div>
+
+    <!-- 04 TIMELINE + BUDGET -->
+    <div class="row" id="timeline">
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>04 Timeline + budget</span><span class="tools"><span class="dims" data-dims></span><button class="replay" type="button" data-replay="timeline"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Replay</button></span></div>
+        <div class="frame">
+          <div class="sec sec-light">
+            <p class="eyebrow"><span class="mark"></span>Execution</p>
+            <h2 class="h2">From agreement to <em>factory production.</em></h2>
+            <p class="lede">The launch schedule runs from August 2026 through the start of DHHL factory production in January 2028.</p>
+
+            <div class="tl-wrap" id="tlWrap">
+              <div class="tl-nav">
+                <span class="now-pill"><b>Now</b>August 2026 · 12 milestones over 18 months</span>
+                <span class="arrows">
+                  <button type="button" id="tlPrev" aria-label="Previous milestone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+                  <button type="button" id="tlNext" aria-label="Next milestone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+                </span>
+              </div>
+              <div class="tl-scroll" id="tlScroll" tabindex="0" aria-label="Milestones, scroll sideways">
+                <ol class="tl-track" id="tlTrack" style="list-style:none;margin:0;padding-left:0"><li class="tl-rail" aria-hidden="true"><i></i></li></ol>
+              </div>
+            </div>
+
+            <div class="budget">
+              <div class="bud-head">
+                <div><p class="eyebrow" style="margin-bottom:10px"><span class="mark"></span>Startup budget</p><h3>From capital investment to <em>continuous production.</em></h3></div>
+                <div class="bud-total"><span class="cap">Total startup budget</span><b>$14,913,482</b></div>
+              </div>
+              <div class="bud-bar" id="budBar" role="img" aria-label="Startup budget of $14,913,482 split across eleven line items. Site infrastructure is the largest at $5,000,000."></div>
+              <ul class="bud-list" id="budList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes" aria-label="Notes for Timeline and budget">
+        <div class="note"><h3>Motion</h3><p>The rail draws left to right in 1.8s and each milestone rises in as the line reaches it, 110ms apart. The budget bar grows segment by segment, largest first.</p></div>
+        <div class="note"><h3>Interaction</h3><p>The timeline is a native sideways scroller that snaps to milestones. The arrow buttons and the keyboard's left and right arrows move one milestone at a time.</p></div>
+        <div class="note"><h3>Confirm before build</h3><p>On the live page the four budget groups ($5M, $2.9M, $3.8M, $2.7M) add up to $14.4M, but the line items add up to $14,913,482. This board charts the line items.</p></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fmt$ = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const players = {};
+
+  /* ---------- frame dimension badges ---------- */
+  const ro = new ResizeObserver((entries) => {
+    for (const e of entries) {
+      const badge = e.target.closest(".frame-wrap").querySelector("[data-dims]");
+      const r = e.target.getBoundingClientRect();
+      badge.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
+    }
+  });
+  document.querySelectorAll(".frame").forEach((f) => ro.observe(f));
+
+  /* ---------- 01 waitlist ---------- */
+  (() => {
+    const COLS = 20, ROWS = 29, N = COLS * ROWS, S1 = 319, S2 = 447;
+    const tower = document.getElementById("tower");
+    const cells = new Array(N);
+    const frag = document.createDocumentFragment();
+    for (let d = 0; d < N; d++) {
+      const r = Math.floor(d / COLS), c = d % COLS;
+      const fi = (ROWS - 1 - r) * COLS + c;
+      const el = document.createElement("i");
+      el.className = fi < S1 ? "c1" : fi < S2 ? "c2" : "c3";
+      cells[fi] = el;
+      frag.appendChild(el);
+    }
+    tower.appendChild(frag);
+    const labels = [...document.querySelectorAll("#waitlist .tl")];
+    const stacks = [...document.querySelectorAll("#bars .stack")].map((s) => {
+      const n = +s.dataset.n;
+      for (let i = 0; i < n; i++) s.appendChild(document.createElement("i"));
+      return [...s.children];
+    });
+    let lit = -1;
+    const setLit = (n) => {
+      n = Math.round(n);
+      if (n === lit) return;
+      const lo = Math.min(n, lit < 0 ? 0 : lit), hi = Math.max(n, lit < 0 ? N : lit);
+      for (let i = lo; i < hi; i++) cells[i].classList.toggle("on", i < n);
+      lit = n;
+      labels.forEach((l) => l.classList.toggle("pre", n < +l.dataset.at));
+    };
+    const setBars = (fracs) => stacks.forEach((blocks, k) => {
+      const on = Math.round(blocks.length * fracs[k]);
+      blocks.forEach((b, i) => b.classList.toggle("on", i < on));
+    });
+    const final = () => { setLit(N); setBars([1, 1, 1]); };
+    final();
+    let raf = 0;
+    players.waitlist = () => {
+      cancelAnimationFrame(raf);
+      if (reduce) return final();
+      setLit(0); setBars([0, 0, 0]);
+      const beats = [[0, 900, 0, S1], [1100, 600, S1, S2], [1900, 700, S2, N]];
+      const t0 = performance.now();
+      const step = (now) => {
+        const t = now - t0;
+        let n = 0;
+        for (const [start, dur, a, b] of beats) {
+          if (t >= start) n = a + (b - a) * ease(Math.min(1, (t - start) / dur));
+        }
+        setLit(n);
+        setBars([0, 1, 2].map((k) => ease(Math.min(1, Math.max(0, (t - 300 - k * 250) / 1500)))));
+        if (t < 2700) raf = requestAnimationFrame(step); else final();
+      };
+      raf = requestAnimationFrame(step);
+    };
+  })();
+
+  /* ---------- 02 production line ---------- */
+  (() => {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const stG = document.getElementById("stations");
+    const st = [];
+    for (let i = 0; i < 6; i++) {
+      const x = 100 + i * 200;
+      const ring = document.createElementNS(svgNS, "circle");
+      ring.setAttribute("cx", x); ring.setAttribute("cy", 206); ring.setAttribute("r", 11);
+      ring.setAttribute("class", "pl-station");
+      const dot = document.createElementNS(svgNS, "circle");
+      dot.setAttribute("cx", x); dot.setAttribute("cy", 206); dot.setAttribute("r", 3.5);
+      dot.setAttribute("class", "pl-dot");
+      stG.append(ring, dot);
+      st.push([ring, dot]);
+    }
+    const $ = (id) => document.getElementById(id);
+    const home = $("home"), parts = {
+      design: $("gDesign"), walls: $("gWalls"), truck: $("gTruck"), barge: $("gBarge"),
+      roof: $("gRoof"), site: $("gSite"), door: $("gDoor"), lit: $("gLit"),
+    };
+    const cards = [...document.querySelectorAll("#stages .stage")];
+    const scrub = $("lineScrub"), btn = $("linePlay"), btnText = $("linePlayText"), btnIcon = $("linePlayIcon");
+    const show = (el, on) => el.setAttribute("display", on ? "inline" : "none");
+    let p = 1;
+    const render = (v) => {
+      p = Math.max(0, Math.min(1, v));
+      const x = 100 + p * 1000;
+      const s = Math.min(5, Math.floor(p * 5 + 1e-6));
+      const sea = x > 506 && x < 694;
+      const bob = sea ? Math.sin(performance.now() / 380) * 2 : 0;
+      home.setAttribute("transform", `translate(${x.toFixed(1)} ${206 - (sea ? 2 : 0) + bob}) scale(1.3)`);
+      show(parts.design, s === 0);
+      show(parts.walls, s >= 1);
+      show(parts.truck, s === 2 && !sea && x < 520);
+      show(parts.barge, sea);
+      show(parts.roof, s >= 3);
+      show(parts.door, s >= 4);
+      show(parts.site, s >= 4);
+      show(parts.lit, s >= 5);
+      st.forEach(([ring, dot], i) => {
+        ring.classList.toggle("done", i < s || (i === s && s === 5));
+        dot.classList.toggle("done", i < s || (i === s && s === 5));
+        ring.classList.toggle("now", i === s);
+      });
+      cards.forEach((c, i) => { c.classList.toggle("done", i < s); c.classList.toggle("now", i === s); });
+      $("dawnLayer").setAttribute("opacity", (p * 1).toFixed(2));
+      $("stars").setAttribute("opacity", (1 - p * .9).toFixed(2));
+      $("sun").setAttribute("transform", `translate(0 ${(60 - p * 60).toFixed(1)})`);
+      scrub.value = Math.round(p * 1000);
+    };
+    let raf = 0, playing = false, t0 = 0, from = 0;
+    const DUR = 9000;
+    const setBtn = () => {
+      btnText.textContent = playing ? "Pause" : "Play";
+      btnIcon.setAttribute("d", playing ? "M4 2.5h3v11H4zM9 2.5h3v11H9z" : "M4 2.5v11l9-5.5z");
+    };
+    const stop = () => { playing = false; cancelAnimationFrame(raf); setBtn(); };
+    const run = (startP) => {
+      cancelAnimationFrame(raf);
+      if (reduce) { render(1); return; }
+      playing = true; setBtn();
+      from = startP >= 1 ? 0 : startP;
+      t0 = performance.now() - from * DUR;
+      const step = (now) => {
+        const u = Math.min(1, (now - t0) / DUR);
+        const k = Math.min(4, Math.floor(u * 5));
+        const local = u * 5 - k;
+        const dwell = Math.min(1, local / 0.78);
+        render((k + easeInOut(dwell)) / 5);
+        if (u < 1) raf = requestAnimationFrame(step); else stop();
+      };
+      raf = requestAnimationFrame(step);
+    };
+    btn.addEventListener("click", () => (playing ? stop() : run(p)));
+    scrub.addEventListener("input", () => { stop(); render(scrub.value / 1000); });
+    render(1);
+    players.line = () => run(0);
+  })();
+
+  /* ---------- 03 throttle ---------- */
+  (() => {
+    const pts = [
+      { h: 150, base: 600000, cost: 511482, save: 88518, annual: 13277640, wks: 10, pct: 14.8 },
+      { h: 250, base: 636000, cost: 511260, save: 124740, annual: 31184890, wks: 9, pct: 19.6 },
+      { h: 350, base: 674160, cost: 512687, save: 161473, annual: 56515649, wks: 8, pct: 24.0 },
+    ];
+    const at = (h) => {
+      const i = h <= 250 ? 0 : 1;
+      const a = pts[i], b = pts[i + 1], t = (h - a.h) / (b.h - a.h);
+      const o = {};
+      for (const k of Object.keys(a)) o[k] = a[k] + (b[k] - a[k]) * t;
+      return o;
+    };
+    const $ = (id) => document.getElementById(id);
+    const slider = $("thSlider"), ticks = [...document.querySelectorAll(".ticks button")];
+
+    // chart
+    const svg = $("thChart"), NS = "http://www.w3.org/2000/svg";
+    const X = (h) => 70 + (h - 150) / 200 * 490;
+    const Y = (v) => 210 - (v - 480000) / 220000 * 190;
+    const mk = (tag, attrs, parent = svg) => {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      parent.appendChild(el); return el;
+    };
+    for (const v of [500000, 550000, 600000, 650000, 700000]) {
+      mk("line", { x1: 70, x2: 560, y1: Y(v), y2: Y(v), class: "grid" });
+      mk("text", { x: 62, y: Y(v) + 4, "text-anchor": "end" }).textContent = "$" + v / 1000 + "K";
+    }
+    for (const h of [150, 200, 250, 300, 350]) {
+      mk("text", { x: X(h), y: 232, "text-anchor": "middle" }).textContent = h;
+    }
+    mk("text", { x: 315, y: 248, "text-anchor": "middle" }).textContent = "homes per year";
+    const poly = (key) => pts.map((d) => `${X(d.h)},${Y(d[key])}`).join(" ");
+    mk("polygon", { points: poly("base") + " " + pts.slice().reverse().map((d) => `${X(d.h)},${Y(d.cost)}`).join(" "), class: "gap" });
+    mk("polyline", { points: poly("base"), class: "base" });
+    mk("polyline", { points: poly("cost"), class: "mod" });
+    const cur = mk("line", { y1: 16, y2: 212, class: "cursor" });
+    const pb = mk("circle", { r: 5, class: "pt-b" });
+    const pm = mk("circle", { r: 5.5, class: "pt-m" });
+    const lb = mk("text", { class: "lbl-b" });
+    const lm = mk("text", { class: "lbl-m" });
+
+    // belt
+    const belt = $("belt");
+    const houseSVG = '<svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 12 L17 2 L32 12 Z" fill="#07353a"/><rect x="5" y="12" width="24" height="13" fill="#2f8c93"/><rect x="9" y="15" width="6" height="5" fill="#eaf4f3"/><rect x="19" y="15" width="6" height="5" fill="#eaf4f3"/></svg>';
+    let houses = [], homesNow = 250, offset = 0, last = 0, beltRaf = 0, beltOn = false;
+    const layoutBelt = () => {
+      const n = Math.round(homesNow / 25);
+      if (n !== houses.length) {
+        belt.innerHTML = houseSVG.repeat(n + 1);
+        houses = [...belt.children];
+      }
+    };
+    const drawBelt = () => {
+      const w = belt.clientWidth, n = houses.length - 1, gap = w / n;
+      houses.forEach((el, i) => {
+        const x = ((i * gap + offset) % (gap * (n + 1))) - gap;
+        el.style.transform = `translateX(${x.toFixed(1)}px)`;
+      });
+    };
+    const beltStep = (now) => {
+      const dt = last ? Math.min(64, now - last) : 16;
+      last = now;
+      offset += dt * homesNow * 0.00024 * (belt.clientWidth / 700);
+      drawBelt();
+      if (beltOn) beltRaf = requestAnimationFrame(beltStep);
+    };
+
+    const update = (h) => {
+      h = Math.max(150, Math.min(350, h));
+      homesNow = h;
+      const d = at(h);
+      const r = Math.round(h);
+      $("thHomes").textContent = r;
+      $("thPct").textContent = d.pct.toFixed(1) + "%";
+      $("mSave").textContent = fmt$(d.save);
+      $("mSaveSub").textContent = "vs. " + fmt$(d.base) + " site-built";
+      $("mAnnual").textContent = fmt$(d.annual);
+      $("mAnnualSub").textContent = `savings per home × ${r} homes`;
+      $("mCost").textContent = fmt$(d.cost);
+      const wk = Math.round(d.wks);
+      $("mWeeks").textContent = `${wk} weeks`;
+      $("wkBar").style.width = (d.wks / 24 * 100).toFixed(1) + "%";
+      ticks.forEach((t) => t.classList.toggle("on", +t.dataset.set === r));
+      const x = X(h);
+      cur.setAttribute("x1", x); cur.setAttribute("x2", x);
+      pb.setAttribute("cx", x); pb.setAttribute("cy", Y(d.base));
+      pm.setAttribute("cx", x); pm.setAttribute("cy", Y(d.cost));
+      const right = x > 420;
+      lb.setAttribute("x", right ? x - 10 : x + 10); lb.setAttribute("y", Y(d.base) - 10);
+      lb.setAttribute("text-anchor", right ? "end" : "start");
+      lb.textContent = fmt$(d.base);
+      lm.setAttribute("x", right ? x - 10 : x + 10); lm.setAttribute("y", Y(d.cost) + 22);
+      lm.setAttribute("text-anchor", right ? "end" : "start");
+      lm.textContent = fmt$(d.cost);
+      if (+slider.value !== r) slider.value = r;
+      layoutBelt();
+      if (!beltOn) drawBelt();
+    };
+    slider.addEventListener("input", () => { cancelAnimationFrame(sweepRaf); update(+slider.value); });
+    ticks.forEach((t) => t.addEventListener("click", () => { cancelAnimationFrame(sweepRaf); update(+t.dataset.set); }));
+    update(250);
+
+    const io = new IntersectionObserver(([e]) => {
+      beltOn = e.isIntersecting && !reduce;
+      if (beltOn) { last = 0; beltRaf = requestAnimationFrame(beltStep); } else cancelAnimationFrame(beltRaf);
+    });
+    io.observe(belt);
+    window.addEventListener("resize", drawBelt);
+
+    let sweepRaf = 0;
+    players.throttle = () => {
+      cancelAnimationFrame(sweepRaf);
+      if (reduce) return update(250);
+      const t0 = performance.now();
+      const step = (now) => {
+        const t = (now - t0) / 2400;
+        let h;
+        if (t < .45) h = 150 + 200 * easeInOut(t / .45);
+        else h = 350 - 100 * easeInOut(Math.min(1, (t - .45) / .55));
+        update(t < 0.02 ? 150 : h);
+        if (t < 1) sweepRaf = requestAnimationFrame(step); else update(250);
+      };
+      sweepRaf = requestAnimationFrame(step);
+    };
+  })();
+
+  /* ---------- 04 timeline + budget ---------- */
+  (() => {
+    const ms = [
+      ["2026", "August 2026", "Sign the operating agreement and place the Sprung Structure order"],
+      ["", "October 2026", "Finalize the site plan and factory layout"],
+      ["", "November 2026", "Start site work and infrastructure"],
+      ["", "December 2026", "Finalize the 2028 annual production plan"],
+      ["2027", "April 2027", "Begin Sprung Structure setup"],
+      ["", "June 2027", "Complete Sprung Structure setup"],
+      ["", "July 2027", "Factory hiring"],
+      ["", "August 2027", "Begin core unit production and production staff training in Colorado"],
+      ["", "October 2027", "Continue production staff training"],
+      ["", "November 2027", "Ship core units to Honolulu"],
+      ["", "December 2027", "Core units arrive in Honolulu; production staff training continues"],
+      ["2028", "January 2028", "Begin full DHHL factory production"],
+    ];
+    const track = document.getElementById("tlTrack");
+    ms.forEach(([yr, d, t], i) => {
+      const li = document.createElement("li");
+      li.className = "ms" + (i === 0 ? " now" : "") + (i === ms.length - 1 ? " end" : "");
+      li.style.setProperty("--i", i);
+      li.innerHTML = (yr ? `<span class="yr">${yr}</span>` : "") + `<span class="d">${d}</span><b>${t}</b>`;
+      track.appendChild(li);
+    });
+    const scroller = document.getElementById("tlScroll");
+    const by = (dir) => scroller.scrollBy({ left: dir * 200, behavior: reduce ? "auto" : "smooth" });
+    document.getElementById("tlPrev").addEventListener("click", () => by(-1));
+    document.getElementById("tlNext").addEventListener("click", () => by(1));
+    scroller.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); by(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); by(-1); }
+    });
+
+    const items = [
+      ["Site infrastructure", 5000000], ["Sprung Structure", 2900000], ["Production-system licensing fee", 2500000],
+      ["Factory equipment", 1985000], ["Pre-agreement management fee", 1600000], ["Model unit set + stage", 391482],
+      ["Software + licensing", 150000], ["Travel, training + expenses", 140000], ["Legal", 125000],
+      ["Office setup", 62000], ["Temporary office", 60000],
+    ];
+    const total = items.reduce((s, [, v]) => s + v, 0);
+    const tones = ["#07353a", "#0e656e", "#2f8c93", "#5aa7ab", "#86bfc0", "#a9d3d2", "#d9a441", "#e3bb6c", "#ecd09a", "#f3e1bf", "#f6ead2"];
+    const bar = document.getElementById("budBar"), list = document.getElementById("budList");
+    items.forEach(([name, v], i) => {
+      const pct = v / total * 100;
+      const seg = document.createElement("i");
+      seg.style.setProperty("--w", pct + "%");
+      seg.style.setProperty("--i", i);
+      seg.style.background = tones[i];
+      seg.title = `${name}: ${fmt$(v)}`;
+      bar.appendChild(seg);
+      const li = document.createElement("li");
+      li.innerHTML = `<i style="background:${tones[i]}"></i><span>${name}</span><b>${fmt$(v)}</b><em>${pct.toFixed(1)}%</em>`;
+      list.appendChild(li);
+    });
+
+    const wrap = document.getElementById("tlWrap");
+    players.timeline = () => {
+      wrap.classList.remove("tl-play");
+      if (!reduce) scroller.scrollLeft = 0;
+      void wrap.offsetWidth;
+      if (!reduce) wrap.classList.add("tl-play");
+      if (reduce) return;
+      bar.classList.add("pre");
+      void bar.offsetWidth;
+      requestAnimationFrame(() => bar.classList.remove("pre"));
+    };
+  })();
+
+  /* ---------- play on first view, replay buttons, frame list ---------- */
+  const played = new Set();
+  const obs = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const id = e.target.id;
+      if (e.isIntersecting && !played.has(id) && players[id]) { played.add(id); players[id](); }
+    }
+  }, { threshold: 0.35 });
+  ["waitlist", "line", "throttle", "timeline"].forEach((id) => obs.observe(document.getElementById(id)));
+  document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => players[b.dataset.replay]()));
+  document.getElementById("replayAll").addEventListener("click", () => {
+    Object.values(players).forEach((fn) => fn());
+    document.getElementById("waitlist").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+
+  const links = [...document.querySelectorAll(".layers a")];
+  const navObs = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      links.forEach((a) => a.classList.toggle("on", a.dataset.frame === e.target.id));
+    }
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  links.forEach((a) => navObs.observe(document.getElementById(a.dataset.frame)));
+})();
+</script>
+
+</body>
+</html>
