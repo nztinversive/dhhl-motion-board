@@ -480,6 +480,11 @@ button { font: inherit; cursor: pointer; }
   .bud-total { text-align: left; }
   .tb-file span { display: none; }
 }
+@media (max-width: 600px) {
+  .chart { min-width: 0; }
+  #thChart text { font-size: 21px; }
+  #thChart text.foot { font-size: 17px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }

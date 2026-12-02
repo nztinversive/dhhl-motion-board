@@ -259,6 +259,11 @@
   .mhs .bud-list { grid-template-columns: minmax(0, 1fr); }
   .mhs .bud-total { text-align: left; }
 }
+@media (max-width: 600px) {
+  .mhs .chart { min-width: 0; }
+  .mhs #thChart text { font-size: 21px; }
+  .mhs #thChart text.foot { font-size: 17px; }
+}
 
 /* matched to the site's own sections: 1200px column, 88px bands, 44px headings */
 .mhs.sec { padding: 88px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
