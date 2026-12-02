@@ -325,8 +325,9 @@ button { font: inherit; cursor: pointer; }
 .th-pct span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dh-sea); }
 .slider { display: grid; gap: 8px; }
 .slider input { width: 100%; accent-color: var(--dh-teal); height: 28px; }
-.ticks { display: flex; justify-content: space-between; }
+.ticks { position: relative; height: 38px; }
 .ticks button {
+  position: absolute; top: 0; left: calc(var(--p) * 100%); transform: translateX(calc(var(--p) * -100%));
   border: 0; background: none; padding: 2px 0; display: grid; gap: 1px; text-align: center;
   font-family: var(--f-body); color: var(--dh-deep);
 }
@@ -365,6 +366,8 @@ button { font: inherit; cursor: pointer; }
 .chart .base { fill: none; stroke: var(--dh-muted); stroke-width: 2; stroke-dasharray: 5 4; }
 .chart .mod { fill: none; stroke: var(--dh-teal); stroke-width: 3; }
 .chart .gap { fill: var(--dh-sea); opacity: .35; }
+.chart .proj { fill: var(--dh-mist); }
+.chart text.proj-l { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
 .chart .cursor { stroke: var(--dh-gold); stroke-width: 2; }
 .chart .pt-b { fill: var(--dh-white); stroke: var(--dh-muted); stroke-width: 2; }
 .chart .pt-m { fill: var(--dh-teal); stroke: var(--dh-white); stroke-width: 2; }
@@ -683,7 +686,7 @@ button { font: inherit; cursor: pointer; }
           <div class="sec sec-mist">
             <p class="eyebrow"><span class="mark"></span>Throughput</p>
             <h2 class="h2">Grab the throttle. <em>Watch the economics move.</em></h2>
-            <p class="lede">Three scenarios were modeled at 150, 250, and 350 homes per year. Slide between them and the figures update live: savings, cost per home, and build time.</p>
+            <p class="lede">Slide from 100 to 350 homes per year and the figures update live: savings, cost per home, and build time. 150, 250 and 350 are the modeled scenarios.</p>
 
             <div class="console">
               <div class="th-top">
@@ -691,11 +694,12 @@ button { font: inherit; cursor: pointer; }
                 <div class="th-pct"><b id="thPct">19.6%</b><span>below site-built</span></div>
               </div>
               <div class="slider">
-                <input type="range" id="thSlider" min="150" max="350" step="1" value="250" aria-label="Annual throughput, homes per year">
+                <input type="range" id="thSlider" min="100" max="350" step="1" value="250" aria-label="Annual throughput, homes per year">
                 <div class="ticks">
-                  <button type="button" data-set="150"><b>150</b><span>modeled</span></button>
-                  <button type="button" data-set="250" class="on"><b>250</b><span>modeled</span></button>
-                  <button type="button" data-set="350"><b>350</b><span>modeled</span></button>
+                  <button type="button" data-set="100" style="--p:0"><b>100</b><span>projected</span></button>
+                  <button type="button" data-set="150" style="--p:.2"><b>150</b><span>modeled</span></button>
+                  <button type="button" data-set="250" style="--p:.6" class="on"><b>250</b><span>modeled</span></button>
+                  <button type="button" data-set="350" style="--p:1"><b>350</b><span>modeled</span></button>
                 </div>
               </div>
               <div class="belt" id="belt" aria-hidden="true"></div>
@@ -709,14 +713,15 @@ button { font: inherit; cursor: pointer; }
                 </div>
               </div>
               <div class="chart-title"><b>Cost per home across the throttle range</b><span class="legend"><span><i class="d"></i>Site-built baseline</span><span><i></i>Modular-built home</span></span></div>
-              <div class="chart-scroll"><div class="chart"><svg id="thChart" viewBox="0 0 600 250" role="img" aria-label="Line chart: the site-built baseline rises from $600,000 at 150 homes to $674,160 at 350 homes, while the modular-built home stays near $511,000 to $513,000."></svg></div></div>
+              <div class="chart-scroll"><div class="chart"><svg id="thChart" viewBox="0 0 600 250" role="img" aria-label="Line chart: the site-built baseline rises from about $582,000 at 100 homes (projected) and $600,000 at 150 homes to $674,160 at 350 homes, while the modular-built home stays near $511,000 to $513,000."></svg></div></div>
             </div>
           </div>
         </div>
       </div>
       <aside class="notes" aria-label="Notes for Throttle">
         <div class="note"><h3>Data</h3><p>150, 250 and 350 are the modeled scenarios from the live proposal. Between them the figures are interpolated linearly, as the current console does.</p></div>
-        <div class="note"><h3>Motion</h3><p>On entry the slider sweeps 150 → 350 → 250 over 2.4s to show the range, then hands control to the visitor. The belt speed and spacing follow the throughput.</p></div>
+        <div class="note flag"><h3>100 homes is projected</h3><p>There is no modeled 100-home scenario. Its figures extend the 150&ndash;250 trend line ($582,000 baseline, $511,593 home cost, $70,407 saving, 11 weeks). Replace them with modeled numbers before this goes on the site.</p></div>
+        <div class="note"><h3>Motion</h3><p>On entry the slider sweeps 100 → 350 → 250 over 2.4s to show the range, then hands control to the visitor. The belt speed and spacing follow the throughput.</p></div>
         <div class="note"><h3>New: cost chart</h3><p>The proposal showed only numbers. The chart makes the story visible: the site-built cost climbs with volume while modular holds near $511K, and the shaded gap is the saving per home.</p></div>
       </aside>
     </div>
@@ -922,12 +927,14 @@ button { font: inherit; cursor: pointer; }
   /* ---------- 03 throttle ---------- */
   (() => {
     const pts = [
+      // 100 is projected: the 150-250 segment extended, not a modeled scenario
+      { h: 100, base: 582000, cost: 511593, save: 70407, annual: 7040700, wks: 10.5, pct: 12.1 },
       { h: 150, base: 600000, cost: 511482, save: 88518, annual: 13277640, wks: 10, pct: 14.8 },
       { h: 250, base: 636000, cost: 511260, save: 124740, annual: 31184890, wks: 9, pct: 19.6 },
       { h: 350, base: 674160, cost: 512687, save: 161473, annual: 56515649, wks: 8, pct: 24.0 },
     ];
     const at = (h) => {
-      const i = h <= 250 ? 0 : 1;
+      const i = h <= 150 ? 0 : h <= 250 ? 1 : 2;
       const a = pts[i], b = pts[i + 1], t = (h - a.h) / (b.h - a.h);
       const o = {};
       for (const k of Object.keys(a)) o[k] = a[k] + (b[k] - a[k]) * t;
@@ -938,18 +945,20 @@ button { font: inherit; cursor: pointer; }
 
     // chart
     const svg = $("thChart"), NS = "http://www.w3.org/2000/svg";
-    const X = (h) => 70 + (h - 150) / 200 * 490;
+    const X = (h) => 70 + (h - 100) / 250 * 490;
     const Y = (v) => 210 - (v - 480000) / 220000 * 190;
     const mk = (tag, attrs, parent = svg) => {
       const el = document.createElementNS(NS, tag);
       for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
       parent.appendChild(el); return el;
     };
+    mk("rect", { x: X(100), y: 16, width: X(150) - X(100), height: 194, class: "proj" });
+    mk("text", { x: (X(100) + X(150)) / 2, y: 30, "text-anchor": "middle", class: "proj-l" }).textContent = "Projected";
     for (const v of [500000, 550000, 600000, 650000, 700000]) {
       mk("line", { x1: 70, x2: 560, y1: Y(v), y2: Y(v), class: "grid" });
       mk("text", { x: 62, y: Y(v) + 4, "text-anchor": "end" }).textContent = "$" + v / 1000 + "K";
     }
-    for (const h of [150, 200, 250, 300, 350]) {
+    for (const h of [100, 150, 200, 250, 300, 350]) {
       mk("text", { x: X(h), y: 232, "text-anchor": "middle" }).textContent = h;
     }
     mk("text", { x: 315, y: 248, "text-anchor": "middle" }).textContent = "homes per year";
@@ -990,7 +999,7 @@ button { font: inherit; cursor: pointer; }
     };
 
     const update = (h) => {
-      h = Math.max(150, Math.min(350, h));
+      h = Math.max(100, Math.min(350, h));
       homesNow = h;
       const d = at(h);
       const r = Math.round(h);
@@ -1039,9 +1048,9 @@ button { font: inherit; cursor: pointer; }
       const step = (now) => {
         const t = (now - t0) / 2400;
         let h;
-        if (t < .45) h = 150 + 200 * easeInOut(t / .45);
+        if (t < .45) h = 100 + 250 * easeInOut(t / .45);
         else h = 350 - 100 * easeInOut(Math.min(1, (t - .45) / .55));
-        update(t < 0.02 ? 150 : h);
+        update(t < 0.02 ? 100 : h);
         if (t < 1) sweepRaf = requestAnimationFrame(step); else update(250);
       };
       sweepRaf = requestAnimationFrame(step);
