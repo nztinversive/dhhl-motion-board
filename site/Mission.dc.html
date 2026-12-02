@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Mission — DHHL Modular Housing Program</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./sections/mh-sections.css">
+<script src="./sections/mh-sections.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F4;color:#0E4F57;font-family:"Noto Sans",system-ui,sans-serif}
+a{color:#1F5F3B}a:hover{color:#173D26}
+h1,h2,h3{font-family:"Noto Sans",system-ui,sans-serif;margin:0}
+p{margin:0}
+.fj-leg1,.fj-leg2,.fj-leg3{stroke-dasharray:1;stroke-dashoffset:1}
+.fj-leg1{animation:fjL1 14s linear infinite}.fj-leg2{animation:fjL2 14s linear infinite}.fj-leg3{animation:fjL3 14s linear infinite}
+@keyframes fjL1{0%,4%{stroke-dashoffset:1;opacity:1}36%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes fjL2{0%,38%{stroke-dashoffset:1;opacity:1}80%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes fjL3{0%,82%{stroke-dashoffset:1;opacity:1}88%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.fj-home{opacity:0;animation:fjHome 14s ease-out infinite}
+@keyframes fjHome{0%,87%{opacity:0;transform:translateY(-8px)}90%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.fj-leg1,.fj-leg2,.fj-leg3{animation:none;stroke-dashoffset:0}.fj-home{animation:none;opacity:1}.fj-mark{display:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-size: 16px; line-height: 1.55">
+
+<div style="background: #083A40; color: #C6DCDE; font-size: 13px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center">
+<span>Department of Hawaiian Home Lands · Modular Housing Program</span>
+<form role="search" style="display: flex; gap: 6px; align-items: center" onSubmit="{{noSubmit}}"><label for="site-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search this site</label><input id="site-search" type="search" placeholder="Search" style="font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid #2D6E76; background: #0E4F57; color: #FFFFFF; border-radius: 3px; width: 180px"></form>
+</div>
+</div>
+<header style="background: #FFFFFF; border-bottom: 1px solid #DCE2DE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #0E4F57">
+<img src="./assets/7451350d956d500ab214009464d3c1e6.png" alt="State of Hawaiʻi seal" width="76" height="76" style="width: 76px; height: 76px; flex-shrink: 0">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 800; line-height: 1.1">Department of Hawaiian Home Lands</span><span style="font-size: 14px; color: #4A5654; font-style: italic">Established by Prince Kūhiō &amp; the U.S. Congress</span></span>
+</a>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 14px">
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; color: #4A5654; text-align: right"><strong style="color: #1F5F3B; font-size: 16px">Modular Housing Program</strong><span>Powered by</span></span>
+<img src="./assets/6385fc0877462285f520a59f07a1e28e.png" alt="Fading West Pacific" width="168" height="53" style="width: 168px; height: auto">
+</div>
+</div>
+</header>
+<nav aria-label="Main" style="background: #0E4F57">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap">
+<a href="Mission.dc.html" aria-current="page" style="padding: 16px 20px; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; border-bottom: 4px solid #E0B44C">The Mission</a>
+<a href="Main.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">Cost &amp; Improvements</a>
+<a href="Factory.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">Factory Planning</a>
+<a href="Homes.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">Home Designs</a>
+</div>
+</nav>
+
+
+<section style="position: relative; background: #0E4F57; color: #FFFFFF; overflow: hidden">
+<img src="./assets/4c65819d967750046411631b2754d732.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(9, 58, 64, 0.78)"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #E8B07A">The Mission</p>
+<h1 style="font-size: 56px; line-height: 1.05; font-weight: 800; max-width: 680px; text-shadow: 0 2px 16px rgba(0,0,0,0.35)">Getting beneficiaries home, sooner.</h1>
+<p style="font-size: 20px; color: #E0EEEF; max-width: 640px">The DHHL Modular Housing Program builds quality, factory-made homes in Hawaiʻi for Hawaiian Home Lands beneficiaries, at lower cost and on a faster timeline, with an investment that stays in the islands.</p>
+</div>
+<figure style="flex: 0 1 360px; min-width: 0; margin: 0 auto; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #F5EFE3; padding: 14px; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,0.35); transform: rotate(-1.5deg)">
+<img src="./assets/dd952cf740ab89d2505cbe51c28f5a01.jpg" alt="Historic black-and-white portrait of Prince Jonah Kūhiō Kalanianaʻole" width="400" height="400" style="display: block; width: 100%; height: auto; max-width: 400px; filter: sepia(0.25)">
+</div>
+<figcaption style="font-size: 15px; color: #E0EEEF; text-align: center; line-height: 1.4"><strong style="color: #FFFFFF">Prince Jonah Kūhiō Kalanianaʻole</strong><br><span style="color: #C6DCDE">Founder of DHHL</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section aria-labelledby="about-title" style="padding: 80px 0; background: linear-gradient(180deg, #FBFAF6 0%, #E9F1EE 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1F5F3B">About</p>
+<h2 id="about-title" style="font-size: 44px; font-weight: 800; line-height: 1.1">A home-grown answer to housing on Hawaiian Home Lands</h2>
+<p style="font-size: 18px; color: #4A5654">The program pairs a DHHL-owned production facility with management by Fading West Pacific, so more beneficiary families can move into homes built to last.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px; background: #FFFFFF; border: 1px solid #DEDFD9; border-left: 6px solid #0E4F57; border-radius: 6px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #0E4F57">THE PROGRAM</span><h3 style="font-size: 21px; font-weight: 800">DHHL Modular Housing Program</h3><p style="font-size: 15px; color: #39433F">A DHHL-owned production facility at Kalaeloa, Oʻahu, building homes for beneficiaries with standard plans, island finishing and a 7-10 warranty on every home.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px; background: #FFFFFF; border: 1px solid #DEDFD9; border-left: 6px solid #1F5F3B; border-radius: 6px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #1F5F3B">DHHL</span><h3 style="font-size: 21px; font-weight: 800">Department of Hawaiian Home Lands</h3><p style="font-size: 15px; color: #39433F">Carries forward Prince Kūhiō’s vision. The Hawaiian Homes Commission Act, signed July 9, 1921, set aside about 200,000 acres as a permanent homeland for Native Hawaiians. Today: nearly 10,000 active leases across 58 homestead communities on six islands.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px; background: #FFFFFF; border: 1px solid #DEDFD9; border-left: 6px solid #9C4A1A; border-radius: 6px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #9C4A1A">MANAGEMENT</span><h3 style="font-size: 21px; font-weight: 800">Fading West Pacific</h3><p style="font-size: 15px; color: #39433F">Fading West Pacific, a subsidiary of Fading West Development, manages the DHHL-owned factory, using Fading West’s award-winning LEAN production management system and building on homes already shipped from Buena Vista, Colorado to Kapolei. Using this existing platform instead of starting from scratch saves up to $15M.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="need-title" style="padding: 80px 0; background: linear-gradient(180deg, #F6F0E3 0%, #FCFAF5 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9C4A1A">The need</p>
+<h2 id="need-title" style="font-size: 40px; font-weight: 800; line-height: 1.1">Too many families are still waiting</h2>
+<p style="font-size: 18px; color: #4A5654">Conventional construction can’t keep up with demand, and kūpuna are passing before they receive a home.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.05; color: #9C4A1A">29,000+</span><span style="font-size: 14px; color: #39433F">people on the DHHL waitlist</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.05; color: #9C4A1A">50%</span><span style="font-size: 14px; color: #39433F">of applicants are over age 65</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.05; color: #9C4A1A">Before 2000</span><span style="font-size: 14px; color: #39433F">when most people on the waitlist applied</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.05; color: #9C4A1A">$1.22M</span><span style="font-size: 14px; color: #39433F">median home price on Oʻahu (July 2026)</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.05; color: #0E4F57">53%</span><span style="font-size: 14px; color: #39433F">of Native Hawaiians live on the continent</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.05; color: #0E4F57">28%</span><span style="font-size: 14px; color: #39433F">of Hawaiʻi’s homeless population is Native Hawaiian</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.05; color: #0E4F57">$75,000</span><span style="font-size: 14px; color: #39433F">Native Hawaiian household income, vs. $96,300 state median</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.05; color: #0E4F57">6,000+</span><span style="font-size: 14px; color: #39433F">new leases DHHL will issue in the coming years</span></div>
+</div>
+<div style="background: #F5E6D8; border-radius: 6px; padding: 24px 26px; display: flex; flex-wrap: wrap; gap: 16px 40px">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 18px; color: #5C2A12">Why conventional construction falls short</strong><span style="font-size: 15px; color: #39433F">The result: unaffordable homes and long waits.</span></div>
+<ul style="flex: 2 1 480px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px">
+<li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #39433F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9C4A1A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>Slow timelines</span></li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #39433F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9C4A1A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>High cost</span></li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #39433F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9C4A1A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>Labor shortages</span></li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #39433F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9C4A1A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>Complex codes and approvals</span></li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #39433F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9C4A1A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>Hard to meet large-scale demand quickly</span></li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #39433F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9C4A1A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>Wasted materials add environmental and financial cost</span></li>
+</ul>
+</div>
+<p style="font-size: 13px; color: #5E6866">Source: DHHL, West Oʻahu Pilot Project orientation, August 2026. Median price per Honolulu Board of Realtors via Pacific Business News.</p>
+</div>
+</section>
+
+<div data-mhs="waitlist"></div>
+
+<section aria-label="Program at a glance" style="background: linear-gradient(90deg, #0B4249 0%, #0E4F57 50%, #11606A 100%); padding: 56px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 44px; font-weight: 800; line-height: 1; color: #FFFFFF">600</span><span style="font-size: 15px; color: #C6DCDE">homes in the first three years</span></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 44px; font-weight: 800; line-height: 1; color: #FFFFFF">16–24%</span><span style="font-size: 15px; color: #C6DCDE">lower cost per home</span></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 44px; font-weight: 800; line-height: 1; color: #FFFFFF">$20M</span><span style="font-size: 15px; color: #C6DCDE">total startup budget</span></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 44px; font-weight: 800; line-height: 1; color: #FFFFFF">Jan 2028</span><span style="font-size: 15px; color: #C6DCDE">factory production start</span></div>
+</div>
+</section>
+
+<section aria-labelledby="pilot-title" style="padding: 80px 0; background: linear-gradient(180deg, #EEF4EF 0%, #F9F7F0 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1F5F3B">West Oʻahu Pilot Project</p>
+<h2 id="pilot-title" style="font-size: 40px; font-weight: 800; line-height: 1.1">24 homes. More space, for less.</h2>
+<p style="font-size: 18px; color: #4A5654">The first modular homes for DHHL beneficiaries, delivered as project leases across two West Oʻahu communities.</p>
+</div>
+<div style="display: flex; gap: 12px">
+<div style="background: #0E4F57; color: #FFFFFF; border-radius: 6px; padding: 16px 22px; display: flex; flex-direction: column"><span style="font-size: 38px; font-weight: 800; line-height: 1">16</span><span style="font-size: 14px; color: #C6DCDE">homes in Kapolei</span></div>
+<div style="background: #1F5F3B; color: #FFFFFF; border-radius: 6px; padding: 16px 22px; display: flex; flex-direction: column"><span style="font-size: 38px; font-weight: 800; line-height: 1">8</span><span style="font-size: 14px; color: #E1EFE3">homes in Waiʻanae</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<article style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h4 style="margin: 0; font-size: 24px; font-weight: 800">ʻAʻaliʻi</h4><span style="font-size: 14px; color: #4A5654">3 bed · 2 bath · 1,216 sq ft livable</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #E1EFE3; border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #1B4A2C">PILOT PRICE</span><strong style="font-size: 19px; color: #1B4A2C">$445,000–$495,000</strong></div>
+<div style="background: #F5F6F4; border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #4A5654">CURRENT PRICING</span><strong style="font-size: 19px; color: #39433F">$600,000</strong><span style="font-size: 12px; color: #5E6866">for 1,110 sq ft</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px"><span><strong style="color: #1F5F3B">$100,000</strong> lower purchase price</span><span><strong style="color: #1F5F3B">$321.64</strong> lower monthly payment*</span></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h4 style="margin: 0; font-size: 24px; font-weight: 800">Pōhinahina</h4><span style="font-size: 14px; color: #4A5654">4 bed · 3 bath · 1,600 sq ft livable</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #E1EFE3; border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #1B4A2C">PILOT PRICE</span><strong style="font-size: 19px; color: #1B4A2C">$545,600–$595,600</strong></div>
+<div style="background: #F5F6F4; border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #4A5654">CURRENT PRICING</span><strong style="font-size: 19px; color: #39433F">$670,000</strong><span style="font-size: 12px; color: #5E6866">for 1,685 sq ft</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px"><span><strong style="color: #1F5F3B">$85,000</strong> lower purchase price</span><span><strong style="color: #1F5F3B">$273.39</strong> lower monthly payment*</span></div>
+</article>
+</div>
+<p style="font-size: 13px; color: #5E6866; margin-top: -12px">*DHHL estimate comparing pilot pricing with current pricing, at 1% over a 360-month term through NAHASDA financing. Final terms depend on eligibility.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 48px">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="font-size: 20px; font-weight: 800">Pilot timeline</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 14px">
+<li style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; border-top: 4px solid #E0B44C; padding-top: 10px"><span style="font-size: 13px; font-weight: 800; color: #8A6410">AUG 29, 2026</span><span style="font-size: 15px; font-weight: 600">Beneficiary orientation</span></li><li style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; border-top: 4px solid #E0B44C; padding-top: 10px"><span style="font-size: 13px; font-weight: 800; color: #8A6410">SEPT 25, 2026</span><span style="font-size: 15px; font-weight: 600">Response &amp; pre-qualification deadline</span></li><li style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; border-top: 4px solid #E0B44C; padding-top: 10px"><span style="font-size: 13px; font-weight: 800; color: #8A6410">OCT 2026</span><span style="font-size: 15px; font-weight: 600">Estimated unit arrival (2nd week)</span></li><li style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; border-top: 4px solid #E0B44C; padding-top: 10px"><span style="font-size: 13px; font-weight: 800; color: #8A6410">OCT 24, 2026</span><span style="font-size: 15px; font-weight: 600">Awards &amp; lot selection</span></li>
+</ol>
+</div>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="font-size: 20px; font-weight: 800">Project team</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<li style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px"><div style="height: 48px; display: flex; align-items: center"><img src="./assets/68eec1849bf0f090b47f18b6e9fcaea6.png" alt="Fading West logo" style="display: block; max-height: 48px; max-width: 120px; width: auto; height: auto"></div><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Fading West</strong><span style="font-size: 13px; color: #4A5654">Manufacturer</span></div></li><li style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px"><div style="height: 48px; display: flex; align-items: center"><img src="./assets/6d52ff986d8b03ad878bff9861ac8795.png" alt="Hāloa Construction logo" style="display: block; max-height: 48px; max-width: 120px; width: auto; height: auto"></div><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Hāloa Construction</strong><span style="font-size: 13px; color: #4A5654">General contractor</span></div></li><li style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px"><div style="height: 48px; display: flex; align-items: center"><img src="./assets/6663109bfef4baf1a9c2ad3a0798cdd0.png" alt="Bowers + Kubota logo" style="display: block; max-height: 48px; max-width: 120px; width: auto; height: auto"></div><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Bowers + Kubota</strong><span style="font-size: 13px; color: #4A5654">Design &amp; engineering</span></div></li>
+</ul>
+</div>
+</div>
+<p style="font-size: 13px; color: #5E6866">Source: DHHL, West Oʻahu Pilot Project orientation, August 2026.</p>
+</div>
+</section>
+
+<section aria-labelledby="home-journey-title" style="padding: 80px 0; background: linear-gradient(180deg, #FBFAF6 0%, #E9F1EE 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1F5F3B">The journey home</p>
+<h2 id="home-journey-title" style="font-size: 30px; font-weight: 800; line-height: 1.15">From the Rockies to the Pacific</h2>
+</div>
+<p style="font-size: 16px; font-weight: 700; color: #0E4F57">Built in Buena Vista. <span style="color: #1F5F3B">Home in Kapolei.</span></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; max-width: 720px; border-radius: 6px; overflow: hidden; border: 1px solid #0E4F57; background: #0B3E45">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 0 1700 1060" width="100%" role="img" aria-label="Animated map of the home journey: by truck from Buena Vista, Colorado over the Rockies through Grand Junction, Salt Lake City, Boise and Pendleton to the Port of Seattle; by barge across the Pacific to Barbers Point Harbor at Kalaeloa, Oʻahu; then by truck to Kapolei, where the homes are set." style="display: block; width: 100%; height: auto; font-family: inherit">
+<rect x="300" y="0" width="1700" height="1060" fill="#0B3E45"></rect>
+<path d="M397.0 1159.2 L397.0 -128.8 M664.0 1159.2 L664.0 -128.8 M931.0 1159.2 L931.0 -128.8 M1198.0 1159.2 L1198.0 -128.8 M1465.0 1159.2 L1465.0 -128.8 M1732.0 1159.2 L1732.0 -128.8 M1999.0 1159.2 L1999.0 -128.8 M-3.5 998.2 L2132.5 998.2 M-3.5 676.2 L2132.5 676.2 M-3.5 354.2 L2132.5 354.2 M-3.5 32.2 L2132.5 32.2 " fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"></path>
+<path d="M1264.8 -32.2 L1291.5 -6.4 L1326.2 19.3 L1358.2 38.6 L1379.6 58.0 L1392.9 67.6 L1398.2 83.7 L1402.3 109.5 L1398.2 122.4 L1387.6 125.6 L1384.9 109.5 L1391.6 93.4 L1371.5 92.7 L1339.0 84.4 L1355.5 132.0 L1359.5 154.6 L1356.9 206.1 L1343.5 262.8 L1352.9 312.3 L1347.5 340.0 L1366.2 386.4 L1398.2 425.0 L1414.3 463.7 L1449.0 529.7 L1486.4 542.6 L1507.7 550.6 L1539.8 589.3 L1555.8 627.9 L1574.5 666.5 L1609.2 740.6 L1622.5 769.6 L1673.3 824.3 L1689.3 856.5 L1724.0 898.4 L1734.7 904.8 L1718.6 863.0 L1689.3 805.0 L1657.2 743.8 L1619.9 669.8 L1603.8 624.7 L1635.9 634.3 L1657.2 660.1 L1705.3 714.8 L1742.7 779.2 L1780.1 827.5 L1828.1 895.2 L1849.5 940.2 L1857.5 985.3 L1884.2 1027.2 L1918.9 1056.2 L1959.0 1075.5 L1999.0 1110.9 L2266.0 1320.2 L2266.0 -161.0 L1264.8 -161.0 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2.5"></path><path d="M1376.9 83.7 L1347.5 78.9 L1310.1 59.6 L1272.8 32.2 L1240.7 6.4 L1256.7 1.6 L1291.5 14.5 L1326.2 32.2 L1352.9 51.5 L1374.2 70.8 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M391.7 938.6 L394.9 934.4 L395.7 940.9 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M402.9 932.2 L407.7 926.4 L415.7 927.4 L415.7 935.4 L410.3 937.7 L404.5 935.4 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M442.9 948.3 L447.7 942.8 L451.7 944.1 L459.7 956.3 L454.4 957.6 L447.7 956.3 L444.3 951.5 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M469.1 959.6 L474.4 962.1 L485.1 961.2 L483.8 964.1 L470.4 963.4 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M477.1 970.8 L481.1 969.2 L482.4 974.1 L478.4 974.7 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M485.1 967.6 L491.8 968.6 L503.8 972.4 L501.1 978.9 L491.8 979.5 L490.4 972.4 L486.4 972.4 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M507.0 989.5 L514.5 994.3 L527.8 1003.0 L535.8 1014.3 L514.5 1033.0 L506.5 1027.2 L502.2 1006.9 L507.0 998.2 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2"></path>
+<g fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="8 7"><path d="M1383.6 64.4 L2132.5 64.4"></path><path d="M1358.2 153.0 L1384.9 156.2 L1406.3 173.9 L1433.0 172.3 L1465.0 169.1 L1491.7 162.6 L1547.2 161.0"></path><path d="M1547.2 161.0 L1558.5 177.1 L1550.4 193.2 L1539.8 215.7 L1545.1 231.8 L1544.3 289.8"></path><path d="M1544.0 161.0 L1544.0 64.4"></path><path d="M1352.9 289.8 L1704.0 289.8"></path><path d="M1465.0 289.8 L1465.0 386.4 L1609.2 515.2 L1606.5 589.3"></path><path d="M1623.9 289.8 L1623.9 476.6"></path><path d="M1704.0 289.8 L1704.0 193.2"></path><path d="M1704.0 209.3 L1657.2 212.5 L1638.5 193.2 L1611.8 173.9 L1614.5 141.7 L1579.8 115.9 L1570.5 96.6 L1570.5 64.4"></path><path d="M1704.0 322.0 L1757.4 322.0 L1757.4 633.4"></path><path d="M1757.4 322.0 L1944.3 322.0 L1944.3 466.9"></path><path d="M1757.4 450.8 L1944.3 450.8"></path><path d="M1704.0 193.2 L1890.9 193.2"></path><path d="M1890.9 322.0 L1890.9 64.4"></path><path d="M1542.4 594.1 L1606.5 589.3 L1705.3 633.4 L1780.1 633.4 L1780.1 618.9 L1825.5 618.9"></path><path d="M1623.9 476.6 L1609.2 515.2"></path><path d="M1757.4 633.4 L1757.4 450.8"></path><path d="M1944.3 466.9 L1918.9 611.8 L1825.5 618.9"></path></g>
+<text x="984" y="483" text-anchor="middle" font-size="22" letter-spacing="8" fill="rgba(198,220,222,0.5)">PACIFIC OCEAN</text>
+<text x="1679" y="531" text-anchor="middle" font-size="22" letter-spacing="8" fill="rgba(198,220,222,0.5)">NORTH AMERICA</text>
+<text x="488" y="882" text-anchor="middle" font-size="22" letter-spacing="8" fill="rgba(198,220,222,0.5)">HAWAIʻI</text>
+<circle cx="1770.7" cy="384.5" r="5" fill="#E0EEEF"></circle><text x="1759" y="372" font-size="17" fill="#C6DCDE" text-anchor="end">Grand Junction</text>
+<circle cx="1681.5" cy="329.7" r="5" fill="#E0EEEF"></circle><text x="1670" y="336" font-size="17" fill="#C6DCDE" text-anchor="end">Salt Lake City</text>
+<circle cx="1566.5" cy="237.6" r="5" fill="#E0EEEF"></circle><text x="1578" y="260" font-size="17" fill="#C6DCDE" text-anchor="start">Boise</text>
+<circle cx="1497.3" cy="171.6" r="5" fill="#E0EEEF"></circle><text x="1509" y="178" font-size="17" fill="#C6DCDE" text-anchor="start">Pendleton</text>
+<circle cx="1400.4" cy="426.0" r="5" fill="#E0EEEF"></circle><text x="1412" y="432" font-size="17" fill="#C6DCDE" text-anchor="start">San Francisco</text>
+<circle cx="1512.0" cy="545.8" r="5" fill="#E0EEEF"></circle><text x="1524" y="552" font-size="17" fill="#C6DCDE" text-anchor="start">Los Angeles</text>
+<circle cx="1865.8" cy="362.6" r="5" fill="#E0EEEF"></circle><text x="1878" y="367" font-size="17" fill="#C6DCDE" text-anchor="start">Denver</text>
+<path d="M1835.3 391.6 L1835.0 390.3 L1834.5 388.6 L1834.0 386.6 L1833.5 384.8 L1832.9 383.3 L1832.3 381.9 L1831.7 380.3 L1831.1 378.4 L1830.5 375.6 L1830.1 372.4 L1829.5 369.3 L1828.7 367.1 L1827.5 365.9 L1826.2 365.5 L1824.7 365.4 L1822.8 365.5 L1820.4 365.6 L1817.6 366.1 L1814.7 366.6 L1812.1 367.1 L1810.0 367.4 L1808.1 367.8 L1806.1 368.2 L1803.6 368.7 L1800.2 369.2 L1796.4 369.6 L1792.2 370.4 L1788.1 371.9 L1783.9 374.6 L1779.7 378.2 L1775.3 381.7 L1770.7 384.5 L1766.0 386.1 L1761.1 387.1 L1756.0 387.7 L1750.7 388.0 L1744.9 388.3 L1738.7 388.4 L1732.7 388.0 L1727.7 386.7 L1723.9 384.1 L1720.8 380.4 L1718.3 376.6 L1716.0 373.5 L1714.0 371.5 L1712.5 370.2 L1711.0 368.9 L1709.3 367.1 L1707.2 364.5 L1705.0 361.4 L1702.5 358.3 L1700.0 355.8 L1697.0 354.3 L1693.8 353.5 L1690.6 352.5 L1687.9 350.7 L1685.8 347.2 L1684.0 342.8 L1682.6 338.3 L1681.5 334.9 L1681.1 333.1 L1681.3 332.2 L1681.5 331.4 L1681.5 329.7 L1681.2 326.7 L1680.8 323.0 L1680.2 318.9 L1679.4 314.9 L1678.5 310.9 L1677.5 306.6 L1676.1 302.6 L1674.1 299.1 L1671.2 296.6 L1667.7 294.6 L1663.7 292.8 L1659.6 290.8 L1655.6 288.2 L1651.3 285.5 L1646.6 282.7 L1641.2 280.1 L1634.7 278.0 L1627.3 276.1 L1619.8 274.1 L1612.9 271.8 L1606.9 269.1 L1601.4 266.3 L1596.1 263.1 L1590.5 259.2 L1584.5 254.3 L1578.3 248.5 L1572.2 242.7 L1566.5 237.6 L1560.9 233.7 L1555.5 230.3 L1550.6 227.3 L1546.2 224.4 L1542.6 221.7 L1539.7 219.3 L1537.1 216.9 L1534.4 214.1 L1531.4 211.0 L1528.4 207.6 L1525.5 204.1 L1522.9 200.3 L1521.2 196.0 L1519.9 191.4 L1518.5 186.9 L1516.0 182.9 L1512.0 179.5 L1507.1 176.5 L1501.9 173.9 L1497.3 171.6 L1493.5 170.0 L1490.0 168.9 L1486.8 167.8 L1484.0 166.2 L1481.7 163.6 L1480.0 160.4 L1478.2 157.2 L1475.7 154.6 L1472.0 152.6 L1467.7 151.0 L1463.3 149.6 L1459.7 148.1 L1456.9 146.7 L1454.6 145.3 L1452.8 143.7 L1451.4 141.7 L1450.9 138.8 L1451.1 135.3 L1451.2 131.9 L1450.3 129.1 L1448.0 127.4 L1444.9 126.3 L1441.5 125.3 L1438.3 124.0 L1435.6 122.0 L1433.0 119.8 L1430.4 117.7 L1427.6 115.9 L1424.4 114.8 L1421.0 114.0 L1417.5 113.4 L1414.3 112.7 L1411.0 111.8 L1407.7 110.7 L1404.8 109.8 L1402.8 109.2" fill="none" stroke="rgba(224,180,76,0.3)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"></path><path d="M1402.8 108.8 L1402.5 107.6 L1402.1 106.0 L1401.7 104.0 L1401.1 101.9 L1400.4 99.9 L1399.6 98.2 L1398.7 96.7 L1397.8 95.3 L1396.8 94.0 L1395.5 92.8 L1393.8 91.7 L1391.6 90.8 L1388.7 90.2 L1385.4 89.8 L1381.6 89.6 L1377.6 89.4 L1373.3 89.1 L1368.9 88.6 L1364.4 87.3 L1359.8 85.5 L1355.0 83.5 L1349.9 81.9 L1344.3 81.3 L1338.2 82.1 L1332.2 83.9 L1326.5 86.0 L1320.4 89.2 L1313.1 93.7 L1303.7 100.3 L1291.5 109.5 L1277.1 120.8 L1261.3 133.9 L1243.5 149.0 L1223.0 166.4 L1199.1 186.4 L1171.3 209.3 L1138.0 235.5 L1099.6 265.0 L1057.8 297.0 L1014.6 331.1 L971.7 366.4 L931.0 402.5 L891.6 440.5 L851.9 481.2 L812.5 523.2 L774.3 565.3 L737.9 606.0 L704.0 644.0 L672.6 680.2 L642.8 715.9 L614.9 750.3 L589.0 782.5 L565.3 811.7 L543.8 837.2 L524.9 858.6 L508.3 876.4 L493.9 891.3 L481.4 903.9 L470.5 914.6 L461.1 924.1 L453.5 931.8 L448.1 936.9 L444.3 940.2 L441.7 942.5 L439.9 944.4 L438.4 946.7 L437.5 949.2 L437.7 951.2 L438.7 953.0 L440.0 954.4 L441.4 955.5 L442.4 956.3 L443.2 956.8 L444.1 956.9 L445.0 956.6 L445.9 956.2 L446.7 955.9 L447.2 955.7" fill="none" stroke="rgba(224,180,76,0.3)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"></path>
+<path class="fj-leg1" pathLength="1" d="M1835.3 391.6 L1835.0 390.3 L1834.5 388.6 L1834.0 386.6 L1833.5 384.8 L1832.9 383.3 L1832.3 381.9 L1831.7 380.3 L1831.1 378.4 L1830.5 375.6 L1830.1 372.4 L1829.5 369.3 L1828.7 367.1 L1827.5 365.9 L1826.2 365.5 L1824.7 365.4 L1822.8 365.5 L1820.4 365.6 L1817.6 366.1 L1814.7 366.6 L1812.1 367.1 L1810.0 367.4 L1808.1 367.8 L1806.1 368.2 L1803.6 368.7 L1800.2 369.2 L1796.4 369.6 L1792.2 370.4 L1788.1 371.9 L1783.9 374.6 L1779.7 378.2 L1775.3 381.7 L1770.7 384.5 L1766.0 386.1 L1761.1 387.1 L1756.0 387.7 L1750.7 388.0 L1744.9 388.3 L1738.7 388.4 L1732.7 388.0 L1727.7 386.7 L1723.9 384.1 L1720.8 380.4 L1718.3 376.6 L1716.0 373.5 L1714.0 371.5 L1712.5 370.2 L1711.0 368.9 L1709.3 367.1 L1707.2 364.5 L1705.0 361.4 L1702.5 358.3 L1700.0 355.8 L1697.0 354.3 L1693.8 353.5 L1690.6 352.5 L1687.9 350.7 L1685.8 347.2 L1684.0 342.8 L1682.6 338.3 L1681.5 334.9 L1681.1 333.1 L1681.3 332.2 L1681.5 331.4 L1681.5 329.7 L1681.2 326.7 L1680.8 323.0 L1680.2 318.9 L1679.4 314.9 L1678.5 310.9 L1677.5 306.6 L1676.1 302.6 L1674.1 299.1 L1671.2 296.6 L1667.7 294.6 L1663.7 292.8 L1659.6 290.8 L1655.6 288.2 L1651.3 285.5 L1646.6 282.7 L1641.2 280.1 L1634.7 278.0 L1627.3 276.1 L1619.8 274.1 L1612.9 271.8 L1606.9 269.1 L1601.4 266.3 L1596.1 263.1 L1590.5 259.2 L1584.5 254.3 L1578.3 248.5 L1572.2 242.7 L1566.5 237.6 L1560.9 233.7 L1555.5 230.3 L1550.6 227.3 L1546.2 224.4 L1542.6 221.7 L1539.7 219.3 L1537.1 216.9 L1534.4 214.1 L1531.4 211.0 L1528.4 207.6 L1525.5 204.1 L1522.9 200.3 L1521.2 196.0 L1519.9 191.4 L1518.5 186.9 L1516.0 182.9 L1512.0 179.5 L1507.1 176.5 L1501.9 173.9 L1497.3 171.6 L1493.5 170.0 L1490.0 168.9 L1486.8 167.8 L1484.0 166.2 L1481.7 163.6 L1480.0 160.4 L1478.2 157.2 L1475.7 154.6 L1472.0 152.6 L1467.7 151.0 L1463.3 149.6 L1459.7 148.1 L1456.9 146.7 L1454.6 145.3 L1452.8 143.7 L1451.4 141.7 L1450.9 138.8 L1451.1 135.3 L1451.2 131.9 L1450.3 129.1 L1448.0 127.4 L1444.9 126.3 L1441.5 125.3 L1438.3 124.0 L1435.6 122.0 L1433.0 119.8 L1430.4 117.7 L1427.6 115.9 L1424.4 114.8 L1421.0 114.0 L1417.5 113.4 L1414.3 112.7 L1411.0 111.8 L1407.7 110.7 L1404.8 109.8 L1402.8 109.2" fill="none" stroke="#E0B44C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path class="fj-leg2" pathLength="1" d="M1402.8 108.8 L1402.5 107.6 L1402.1 106.0 L1401.7 104.0 L1401.1 101.9 L1400.4 99.9 L1399.6 98.2 L1398.7 96.7 L1397.8 95.3 L1396.8 94.0 L1395.5 92.8 L1393.8 91.7 L1391.6 90.8 L1388.7 90.2 L1385.4 89.8 L1381.6 89.6 L1377.6 89.4 L1373.3 89.1 L1368.9 88.6 L1364.4 87.3 L1359.8 85.5 L1355.0 83.5 L1349.9 81.9 L1344.3 81.3 L1338.2 82.1 L1332.2 83.9 L1326.5 86.0 L1320.4 89.2 L1313.1 93.7 L1303.7 100.3 L1291.5 109.5 L1277.1 120.8 L1261.3 133.9 L1243.5 149.0 L1223.0 166.4 L1199.1 186.4 L1171.3 209.3 L1138.0 235.5 L1099.6 265.0 L1057.8 297.0 L1014.6 331.1 L971.7 366.4 L931.0 402.5 L891.6 440.5 L851.9 481.2 L812.5 523.2 L774.3 565.3 L737.9 606.0 L704.0 644.0 L672.6 680.2 L642.8 715.9 L614.9 750.3 L589.0 782.5 L565.3 811.7 L543.8 837.2 L524.9 858.6 L508.3 876.4 L493.9 891.3 L481.4 903.9 L470.5 914.6 L461.1 924.1 L453.5 931.8 L448.1 936.9 L444.3 940.2 L441.7 942.5 L439.9 944.4 L438.4 946.7 L437.5 949.2 L437.7 951.2 L438.7 953.0 L440.0 954.4 L441.4 955.5 L442.4 956.3 L443.2 956.8 L444.1 956.9 L445.0 956.6 L445.9 956.2 L446.7 955.9 L447.2 955.7" fill="none" stroke="#E0B44C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(1835.3 391.6) scale(1.2)"><path d="M0 0 C-10 -14 -18 -22 -18 -33 A18 18 0 0 1 18 -33 C18 -22 10 -14 0 0 Z" fill="#E0B44C" stroke="#0B3E45" stroke-width="3"></path><circle cx="0" cy="-33" r="6" fill="#0B3E45"></circle></g><g transform="translate(1402.8 109.2) scale(1.1)"><path d="M0 0 C-10 -14 -18 -22 -18 -33 A18 18 0 0 1 18 -33 C18 -22 10 -14 0 0 Z" fill="#E0B44C" stroke="#0B3E45" stroke-width="3"></path><circle cx="0" cy="-33" r="6" fill="#0B3E45"></circle></g><g transform="translate(447.5 956.0) scale(1.0)"><path d="M0 0 C-10 -14 -18 -22 -18 -33 A18 18 0 0 1 18 -33 C18 -22 10 -14 0 0 Z" fill="#E0B44C" stroke="#0B3E45" stroke-width="3"></path><circle cx="0" cy="-33" r="6" fill="#0B3E45"></circle></g>
+<text x="1845" y="428" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="middle">Buena Vista, CO</text><text x="1845" y="450" font-size="16" fill="#C6DCDE" text-anchor="middle">Fading West factory</text>
+<text x="1431" y="63" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="start">Port of Seattle</text><text x="1431" y="85" font-size="16" fill="#C6DCDE" text-anchor="start">Load barge</text>
+<text x="441" y="994" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="start">Barbers Point Harbor</text><text x="441" y="1016" font-size="16" fill="#C6DCDE" text-anchor="start">Kalaeloa, Oʻahu</text>
+<g class="fj-mark"><g><rect x="-22" y="-9" width="30" height="16" rx="2" fill="#FFFFFF" stroke="#0B3E45" stroke-width="2.5"></rect><path d="M8 7 V-6 H16 L22 0 V7 Z" fill="#E0B44C" stroke="#0B3E45" stroke-width="2.5"></path><circle cx="-14" cy="9" r="4" fill="#0B3E45"></circle><circle cx="14" cy="9" r="4" fill="#0B3E45"></circle></g><animateMotion dur="14s" repeatCount="indefinite" path="M1835.3 391.6 L1835.0 390.3 L1834.5 388.6 L1834.0 386.6 L1833.5 384.8 L1832.9 383.3 L1832.3 381.9 L1831.7 380.3 L1831.1 378.4 L1830.5 375.6 L1830.1 372.4 L1829.5 369.3 L1828.7 367.1 L1827.5 365.9 L1826.2 365.5 L1824.7 365.4 L1822.8 365.5 L1820.4 365.6 L1817.6 366.1 L1814.7 366.6 L1812.1 367.1 L1810.0 367.4 L1808.1 367.8 L1806.1 368.2 L1803.6 368.7 L1800.2 369.2 L1796.4 369.6 L1792.2 370.4 L1788.1 371.9 L1783.9 374.6 L1779.7 378.2 L1775.3 381.7 L1770.7 384.5 L1766.0 386.1 L1761.1 387.1 L1756.0 387.7 L1750.7 388.0 L1744.9 388.3 L1738.7 388.4 L1732.7 388.0 L1727.7 386.7 L1723.9 384.1 L1720.8 380.4 L1718.3 376.6 L1716.0 373.5 L1714.0 371.5 L1712.5 370.2 L1711.0 368.9 L1709.3 367.1 L1707.2 364.5 L1705.0 361.4 L1702.5 358.3 L1700.0 355.8 L1697.0 354.3 L1693.8 353.5 L1690.6 352.5 L1687.9 350.7 L1685.8 347.2 L1684.0 342.8 L1682.6 338.3 L1681.5 334.9 L1681.1 333.1 L1681.3 332.2 L1681.5 331.4 L1681.5 329.7 L1681.2 326.7 L1680.8 323.0 L1680.2 318.9 L1679.4 314.9 L1678.5 310.9 L1677.5 306.6 L1676.1 302.6 L1674.1 299.1 L1671.2 296.6 L1667.7 294.6 L1663.7 292.8 L1659.6 290.8 L1655.6 288.2 L1651.3 285.5 L1646.6 282.7 L1641.2 280.1 L1634.7 278.0 L1627.3 276.1 L1619.8 274.1 L1612.9 271.8 L1606.9 269.1 L1601.4 266.3 L1596.1 263.1 L1590.5 259.2 L1584.5 254.3 L1578.3 248.5 L1572.2 242.7 L1566.5 237.6 L1560.9 233.7 L1555.5 230.3 L1550.6 227.3 L1546.2 224.4 L1542.6 221.7 L1539.7 219.3 L1537.1 216.9 L1534.4 214.1 L1531.4 211.0 L1528.4 207.6 L1525.5 204.1 L1522.9 200.3 L1521.2 196.0 L1519.9 191.4 L1518.5 186.9 L1516.0 182.9 L1512.0 179.5 L1507.1 176.5 L1501.9 173.9 L1497.3 171.6 L1493.5 170.0 L1490.0 168.9 L1486.8 167.8 L1484.0 166.2 L1481.7 163.6 L1480.0 160.4 L1478.2 157.2 L1475.7 154.6 L1472.0 152.6 L1467.7 151.0 L1463.3 149.6 L1459.7 148.1 L1456.9 146.7 L1454.6 145.3 L1452.8 143.7 L1451.4 141.7 L1450.9 138.8 L1451.1 135.3 L1451.2 131.9 L1450.3 129.1 L1448.0 127.4 L1444.9 126.3 L1441.5 125.3 L1438.3 124.0 L1435.6 122.0 L1433.0 119.8 L1430.4 117.7 L1427.6 115.9 L1424.4 114.8 L1421.0 114.0 L1417.5 113.4 L1414.3 112.7 L1411.0 111.8 L1407.7 110.7 L1404.8 109.8 L1402.8 109.2" keyPoints="0;0;1;1" keyTimes="0;0.04;0.36;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.04;0.36;0.4;1"></animate></g>
+<g class="fj-mark"><g><path d="M-26 2 H22 L28 -6 H-30 Z" fill="#FFFFFF" stroke="#0B3E45" stroke-width="2.5"></path><rect x="-22" y="-16" width="12" height="10" fill="#E0EEEF" stroke="#0B3E45" stroke-width="2"></rect><rect x="-7" y="-16" width="12" height="10" fill="#E0EEEF" stroke="#0B3E45" stroke-width="2"></rect><rect x="9" y="-18" width="9" height="12" fill="#E0B44C" stroke="#0B3E45" stroke-width="2"></rect></g><animateMotion dur="14s" repeatCount="indefinite" path="M1402.8 108.8 L1402.5 107.6 L1402.1 106.0 L1401.7 104.0 L1401.1 101.9 L1400.4 99.9 L1399.6 98.2 L1398.7 96.7 L1397.8 95.3 L1396.8 94.0 L1395.5 92.8 L1393.8 91.7 L1391.6 90.8 L1388.7 90.2 L1385.4 89.8 L1381.6 89.6 L1377.6 89.4 L1373.3 89.1 L1368.9 88.6 L1364.4 87.3 L1359.8 85.5 L1355.0 83.5 L1349.9 81.9 L1344.3 81.3 L1338.2 82.1 L1332.2 83.9 L1326.5 86.0 L1320.4 89.2 L1313.1 93.7 L1303.7 100.3 L1291.5 109.5 L1277.1 120.8 L1261.3 133.9 L1243.5 149.0 L1223.0 166.4 L1199.1 186.4 L1171.3 209.3 L1138.0 235.5 L1099.6 265.0 L1057.8 297.0 L1014.6 331.1 L971.7 366.4 L931.0 402.5 L891.6 440.5 L851.9 481.2 L812.5 523.2 L774.3 565.3 L737.9 606.0 L704.0 644.0 L672.6 680.2 L642.8 715.9 L614.9 750.3 L589.0 782.5 L565.3 811.7 L543.8 837.2 L524.9 858.6 L508.3 876.4 L493.9 891.3 L481.4 903.9 L470.5 914.6 L461.1 924.1 L453.5 931.8 L448.1 936.9 L444.3 940.2 L441.7 942.5 L439.9 944.4 L438.4 946.7 L437.5 949.2 L437.7 951.2 L438.7 953.0 L440.0 954.4 L441.4 955.5 L442.4 956.3 L443.2 956.8 L444.1 956.9 L445.0 956.6 L445.9 956.2 L446.7 955.9 L447.2 955.7" keyPoints="0;0;1;1" keyTimes="0;0.38;0.8;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.37;0.4;0.8;0.84;1"></animate></g>
+<circle cx="450" cy="951" r="24" fill="none" stroke="rgba(224,180,76,0.85)" stroke-width="2"></circle><path d="M474 947 L860 760" stroke="rgba(224,180,76,0.7)" stroke-width="2" stroke-dasharray="5 5" fill="none"></path>
+<clipPath id="fj-clip"><rect x="860" y="700" width="440" height="320" rx="8"></rect></clipPath>
+<rect x="860" y="700" width="440" height="320" rx="8" fill="#08343A"></rect>
+<g clip-path="url(#fj-clip)">
+<path d="M899.2 732.0 L927.2 780.0 L949.6 804.0 L966.4 822.0 L983.2 840.0 L994.4 858.0 L997.8 872.4 L993.3 878.4 L998.9 880.8 L995.5 886.8 L1001.1 889.2 L1002.2 894.0 L1007.8 892.8 L1011.2 898.8 L1004.5 903.6 L1007.8 912.0 L1016.8 924.0 L1022.4 928.8 L1039.2 926.4 L1072.8 921.6 L1106.4 915.6 L1140.0 912.0 L1168.0 907.2 L1184.8 904.8 L1218.4 912.0 L1274.4 918.0 L1274.4 732.0 Z" fill="#17565E" stroke="#3E8C8A" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M1168.0 909.6 L1175.8 909.6 L1179.2 882.0 L1196.0 870.0 L1207.2 846.0 L1190.4 834.0 L1168.0 840.0 L1151.2 852.0 L1128.8 840.0 L1100.8 834.0 L1095.2 852.0 L1117.6 864.0 L1145.6 870.0 L1162.4 888.0 Z" fill="#08343A" stroke="#3E8C8A" stroke-width="2"></path>
+<path d="M994.4 840.0 L1005.6 852.0 L1050.4 861.6 L1095.2 852.0 L1140.0 822.0 L1196.0 816.0 L1274.4 816.0" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"></path>
+<path d="M1005.6 852.0 L983.2 837.6 L960.8 813.6 L927.2 774.0 L904.8 732.0" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"></path>
+<path d="M1007.8 894.0 L1019.0 876.0 L1028.0 856.8" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"></path>
+<path d="M1050.4 924.0 L1047.0 858.0" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"></path>
+<path d="M1016.8 879.6 L1072.8 880.8 L1117.6 876.0 L1151.2 870.0" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"></path>
+<path class="fj-leg3" pathLength="1" d="M1004.5 897.6 L1005.4 897.0 L1006.8 896.1 L1008.4 895.0 L1010.0 893.9 L1011.2 892.8 L1012.1 891.7 L1012.7 890.6 L1013.2 889.4 L1013.8 888.2 L1014.6 886.8 L1015.5 885.1 L1016.5 883.2 L1017.7 881.3 L1018.9 879.6 L1020.2 878.4 L1021.5 877.9 L1023.0 877.8 L1024.5 878.0 L1026.2 878.2 L1028.0 878.4 L1030.0 878.5 L1032.1 878.6 L1034.3 878.7 L1036.7 878.9 L1039.2 879.0 L1042.0 879.1 L1045.0 879.2 L1048.1 879.2 L1051.1 879.4 L1053.8 879.6 L1056.2 880.0 L1058.6 880.5 L1060.7 881.1 L1062.5 881.6 L1063.8 882.0" fill="none" stroke="#E0B44C" stroke-width="5" stroke-linecap="round"></path>
+<g transform="translate(1004.5 897.6) scale(0.8)"><path d="M0 0 C-10 -14 -18 -22 -18 -33 A18 18 0 0 1 18 -33 C18 -22 10 -14 0 0 Z" fill="#E0B44C" stroke="#0B3E45" stroke-width="3"></path><circle cx="0" cy="-33" r="6" fill="#0B3E45"></circle></g><g transform="translate(1063.8 882.0) scale(0.9)"><path d="M0 0 C-10 -14 -18 -22 -18 -33 A18 18 0 0 1 18 -33 C18 -22 10 -14 0 0 Z" fill="#E0B44C" stroke="#0B3E45" stroke-width="3"></path><circle cx="0" cy="-33" r="6" fill="#0B3E45"></circle></g>
+<g class="fj-home" style="animation-delay:0.00s"><rect x="1088" y="848" width="16" height="10" fill="#FFFFFF"></rect><path d="M1086 848 l10 -7 l10 7 Z" fill="#4C8A5A"></path></g>
+<g class="fj-home" style="animation-delay:0.15s"><rect x="1110" y="848" width="16" height="10" fill="#FFFFFF"></rect><path d="M1108 848 l10 -7 l10 7 Z" fill="#4C8A5A"></path></g>
+<g class="fj-home" style="animation-delay:0.30s"><rect x="1132" y="848" width="16" height="10" fill="#FFFFFF"></rect><path d="M1130 848 l10 -7 l10 7 Z" fill="#4C8A5A"></path></g>
+<g class="fj-home" style="animation-delay:0.45s"><rect x="1088" y="866" width="16" height="10" fill="#FFFFFF"></rect><path d="M1086 866 l10 -7 l10 7 Z" fill="#4C8A5A"></path></g>
+<g class="fj-home" style="animation-delay:0.60s"><rect x="1110" y="866" width="16" height="10" fill="#FFFFFF"></rect><path d="M1108 866 l10 -7 l10 7 Z" fill="#4C8A5A"></path></g>
+<g class="fj-home" style="animation-delay:0.75s"><rect x="1132" y="866" width="16" height="10" fill="#FFFFFF"></rect><path d="M1130 866 l10 -7 l10 7 Z" fill="#4C8A5A"></path></g>
+<text x="984" y="926" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Barbers Point</text>
+<text x="1112" y="908" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">Kapolei</text>
+<text x="878" y="730" font-size="14" font-weight="700" letter-spacing="3" fill="#E0B44C">OʻAHU · FINAL MILES</text>
+<text x="1282" y="1004" font-size="13" fill="rgba(198,220,222,0.6)" text-anchor="end">Pacific Ocean</text></g>
+<rect x="860" y="700" width="440" height="320" rx="8" fill="none" stroke="#3E8C8A" stroke-width="2"></rect>
+</svg>
+</div>
+<ol style="flex: 1 1 280px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #E4E5E0">
+<span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E4F57; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: #9C4A1A">BY TRUCK</span><strong style="font-size: 15px">Buena Vista, CO → Port of Seattle</strong><span style="font-size: 14px; color: #4A5654">Over the Rockies via Grand Junction, Salt Lake City, Boise and Pendleton.</span></div>
+</li>
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #E4E5E0">
+<span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E4F57; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: #9C4A1A">BY BARGE</span><strong style="font-size: 15px">Seattle → Barbers Point Harbor, Oʻahu</strong><span style="font-size: 14px; color: #4A5654">Across the Pacific to Barbers Point Harbor at Kalaeloa.</span></div>
+</li>
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #E4E5E0">
+<span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E4F57; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: #9C4A1A">FINAL MILES</span><strong style="font-size: 15px">Barbers Point → Kapolei</strong><span style="font-size: 14px; color: #4A5654">A short truck run to each lot, where the home is set.</span><span style="font-size: 12px; font-weight: 600; color: #7E2C5A">Kalaeloa is also the planned site of the HI finishing shop (projected Q1 2028).</span></div>
+</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="impact-title" style="padding: 80px 0; background: linear-gradient(180deg, #F6F0E3 0%, #FCFAF5 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1F5F3B">Impact</p>
+<h2 id="impact-title" style="font-size: 44px; font-weight: 800; line-height: 1.1">Who the program serves</h2>
+<p style="font-size: 18px; color: #4A5654">One factory, four groups who benefit: the department, the families it serves, the people who build the homes, and the developers who bring more of them to market.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; align-items: stretch">
+<article style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 8px solid #0E4F57; border-radius: 8px; padding: 30px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #0E4F57">FOR DHHL</span><h3 style="font-size: 28px; font-weight: 800; line-height: 1.15">More homes, delivered sooner</h3><p style="font-size: 16px; color: #4A5654">A department-owned way to move beneficiaries off the waitlist and onto the land.</p></div>
+<div style="background: #0E4F5714; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 34px; font-weight: 800; line-height: 1.1; color: #0E4F57">600 homes</span><span style="font-size: 14px; color: #39433F">planned in three years: 150 · 200 · 250</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #0E4F571F; color: #0E4F57; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h4l1 14z"></path><path d="M3 20h18"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">A DHHL-owned factory</strong><span style="font-size: 15px; color: #39433F">The production facility at Kalaeloa, Oʻahu belongs to DHHL and is managed by Fading West Pacific. Building on the existing Fading West platform saves up to $15M versus starting from scratch.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #0E4F571F; color: #0E4F57; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Lower cost per home</strong><span style="font-size: 15px; color: #39433F">A 16–24% cost reduction from an optimized production system.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #0E4F571F; color: #0E4F57; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M4 21v-7l4-3 4 3v7"></path><path d="M12 21v-9l4-3 4 3v9"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Predictable delivery</strong><span style="font-size: 15px; color: #39433F">Standard plans and a steady production schedule, starting January 2028.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #0E4F571F; color: #0E4F57; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M17.5 14v7M14 17.5h7"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">A scalable model</strong><span style="font-size: 15px; color: #39433F">The same plans and factory serve developments and bare-land lots.</span></div>
+</li>
+</ul>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 8px solid #1F5F3B; border-radius: 8px; padding: 30px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #1F5F3B">FOR BENEFICIARIES</span><h3 style="font-size: 28px; font-weight: 800; line-height: 1.15">A quality home to pass down</h3><p style="font-size: 16px; color: #4A5654">Homes built to set families up for success for generations to come.</p></div>
+<div style="background: #1F5F3B14; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 34px; font-weight: 800; line-height: 1.1; color: #1F5F3B">7-10</span><span style="font-size: 14px; color: #39433F">year warranty on every home</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #1F5F3B1F; color: #1F5F3B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Built to code, backed by warranty</strong><span style="font-size: 15px; color: #39433F">IRC code, with 7 years on systems (including appliances) and 10 years on structure.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #1F5F3B1F; color: #1F5F3B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Quality finishes as standard</strong><span style="font-size: 15px; color: #39433F">Quartz countertops, LVP flooring and mini-split AC in every home.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #1F5F3B1F; color: #1F5F3B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"></path><path d="M6 20v-8h6v8"></path><path d="M14 20v-5h4v5"></path><path d="M16 9v4M14 11h4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Room to grow</strong><span style="font-size: 15px; color: #39433F">Bolt-ons and ʻohana ADUs to add space over time (coming soon).</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #1F5F3B1F; color: #1F5F3B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18c3-2 6-2 9 0s6 2 9 0"></path><path d="M8 14V9l4-3 4 3v5"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Support on bare land</strong><span style="font-size: 15px; color: #39433F">A path to build for beneficiaries who received bare land.</span></div>
+</li>
+<li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #1F5F3B1F; color: #1F5F3B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Financing help through NAHASDA</strong><span style="font-size: 15px; color: #39433F">Eligible families may qualify for no down payment, minimal closing costs and below-market rates of up to 1%.</span></div>
+</li>
+</ul>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 8px solid #9C4A1A; border-radius: 8px; padding: 30px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #9C4A1A">FOR WORKFORCE &amp; UNIONS</span><h3 style="font-size: 28px; font-weight: 800; line-height: 1.15">Skilled jobs in Hawaiʻi</h3><p style="font-size: 16px; color: #4A5654">Homebuilding moves indoors, with steady work for island crews.</p></div>
+<div style="background: #9C4A1A14; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 34px; font-weight: 800; line-height: 1.1; color: #9C4A1A">Hundreds</span><span style="font-size: 14px; color: #39433F">of local jobs from a modular factory</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #9C4A1A1F; color: #9C4A1A; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 0 0-5 5L3 17l4 4 6-6a4 4 0 0 0 5-5l-3 3-3-3z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Factory and finishing jobs</strong><span style="font-size: 15px; color: #39433F">Production at Kalaeloa, plus HI finish work projected for Q1 2028.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #9C4A1A1F; color: #9C4A1A; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5"></path><path d="M14 20c0-2.5 1.5-4 3-4s3 1.5 3 4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Training in LEAN production</strong><span style="font-size: 15px; color: #39433F">Hands-on experience in Fading West’s production system. [Program details TBD]</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #9C4A1A1F; color: #9C4A1A; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Investment that stays local</strong><span style="font-size: 15px; color: #39433F">Supports local contractors, manufacturers and transportation services.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #9C4A1A1F; color: #9C4A1A; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l3-3 3 2 4-4 3 3-6 6-4-2-3 3z"></path><path d="M3 14l4 4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Union jobs</strong><span style="font-size: 15px; color: #39433F">Employing union workers and training future generations. [Union partners and agreements TBD]</span></div>
+</li>
+</ul>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 8px solid #8A6410; border-radius: 8px; padding: 30px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #8A6410">FOR DEVELOPERS</span><h3 style="font-size: 28px; font-weight: 800; line-height: 1.15">Build more without fronting the whole project</h3><p style="font-size: 16px; color: #4A5654">Grow volume and take on larger projects without putting up the money for every home at the start.</p></div>
+<div style="background: #8A641014; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 34px; font-weight: 800; line-height: 1.1; color: #8A6410">More volume</span><span style="font-size: 14px; color: #39433F">without the full project cost up front</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #8A64101F; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><circle cx="16.5" cy="14.5" r="1.5"></circle></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Scale without fronting the full cost</strong><span style="font-size: 15px; color: #39433F">Take on more homes without carrying the entire project cost up front, as part of DHHL’s new approach where developers shape the capital stack. [Payment terms TBD]</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #8A64101F; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6-6 4 4 6-8"></path><path d="M14 8h6v6"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Increase volume</strong><span style="font-size: 15px; color: #39433F">A factory planned for 600 homes in its first three years, with capacity to grow with your pipeline.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #8A64101F; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path><path d="M10 14l2 2 4-4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Ready-to-build standard plans</strong><span style="font-size: 15px; color: #39433F">Pōhinahina and ʻAʻaliʻi, built to IRC code with a 7-10 warranty.</span></div>
+</li><li style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #8A64101F; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 17px">Predictable delivery</strong><span style="font-size: 15px; color: #39433F">Factory production on a steady schedule, starting January 2028.</span></div>
+</li>
+</ul>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<div style="background: #8A641014; border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 26px; font-weight: 800; line-height: 1.05; color: #8A6410">300+</span><strong style="font-size: 14px">Inspections per home</strong><span style="font-size: 13px; color: #39433F; line-height: 1.45">Every home goes through more than 300 inspections before it leaves the factory.</span></div>
+<div style="background: #8A641014; border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 26px; font-weight: 800; line-height: 1.05; color: #8A6410">3rd-party</span><strong style="font-size: 14px">Approved before arrival</strong><span style="font-size: 13px; color: #39433F; line-height: 1.45">Homes are approved by a third party before they arrive on site, so there’s no work stoppage for on-site inspections.</span></div>
+<div style="background: #8A641014; border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 26px; font-weight: 800; line-height: 1.05; color: #8A6410">50%</span><strong style="font-size: 14px">Faster than site-built</strong><span style="font-size: 13px; color: #39433F; line-height: 1.45">The time to build a home is cut in half compared with a site-built home.</span></div>
+</div>
+<span style="font-size: 14px; font-weight: 600; color: #8A6410">Partner with us: call DHHL at <a href="tel:+18086209500" style="color: inherit; font-weight: 700">(808) 620-9500</a> (Mon–Fri, 7:45am–4:30pm)</span>
+</article>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #EEF4EF 0%, #F9F7F0 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+<div style="background: #EEF2EF; border-radius: 8px; padding: 40px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 600px"><h2 style="font-size: 30px; font-weight: 800; line-height: 1.15">See how the mission comes together</h2><p style="font-size: 17px; color: #4A5654">Follow the cost, the factory and the homes behind the program.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 12px 20px; border-radius: 4px; background: #0E4F57; color: #FFFFFF; font-weight: 700; text-decoration: none">Cost &amp; Improvements <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="Factory.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 12px 20px; border-radius: 4px; background: #FFFFFF; border: 2px solid #0E4F57; color: #0E4F57; font-weight: 700; text-decoration: none">Factory Planning</a>
+<a href="Homes.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 12px 20px; border-radius: 4px; background: #FFFFFF; border: 2px solid #0E4F57; color: #0E4F57; font-weight: 700; text-decoration: none">Home Designs</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background: #0E4F57; color: #D5E6E7; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">Contact</h3>
+<span>Main line: <a href="tel:+18086209500" style="color: inherit; font-weight: 700">(808) 620-9500</a></span>
+<span>Hours: Monday–Friday, 7:45am–4:30pm</span>
+<span>91-5420 Kapolei Parkway<br>Kapolei, HI 96707</span>
+<span>Building partner: Fading West Pacific</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">Links</h3>
+<a href="Mission.dc.html" style="color: #D5E6E7">The Mission</a>
+<a href="Main.dc.html" style="color: #D5E6E7">Cost &amp; Improvements</a>
+<a href="Factory.dc.html" style="color: #D5E6E7">Factory Planning</a>
+<a href="Homes.dc.html" style="color: #D5E6E7">Home Designs</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">About</h3>
+<span>The Modular Housing Program brings factory-built homes to Hawaiian home lands communities, built with partner Fading West Pacific, a subsidiary of Fading West Development.</span>
+</div>
+</div>
+<div style="border-top: 1px solid #2D6E76">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: #A9C9CC">
+<span>© 2026 Department of Hawaiian Home Lands</span>
+<span>Accessibility · Privacy</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7300}}'>
+class Component extends DCLogic {
+renderVals() {
+return { noSubmit: (e) => e.preventDefault() };
+}
+}
+</script>
+</body>
+</html>

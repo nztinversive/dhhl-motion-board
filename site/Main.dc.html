@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cost Breakdowns &amp; Improvements — DHHL Modular Housing Program</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./sections/mh-sections.css">
+<script src="./sections/mh-sections.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F4;color:#0E4F57;font-family:"Noto Sans",system-ui,sans-serif}
+a{color:#1F5F3B}a:hover{color:#173D26}
+h1,h2,h3{font-family:"Noto Sans",system-ui,sans-serif;margin:0}
+p{margin:0}
+.fw-in{animation:fwIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fwIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fw-track{position:relative;flex:1 1 24px;min-width:24px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.fw-track::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:4px;border-radius:2px;background:#E0B44C;animation:fwMove 2.2s linear infinite}
+@keyframes fwMove{to{left:100%}}
+.fw-pulse{animation:fwPulse 1.8s ease-in-out infinite}
+@keyframes fwPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,180,76,.55)}50%{box-shadow:0 0 0 10px rgba(224,180,76,0)}}
+.fw-tab:hover{background:rgba(255,255,255,.14)}
+@media (prefers-reduced-motion: reduce){.fw-in,.fw-track::after,.fw-pulse{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-size: 16px; line-height: 1.55">
+
+<div style="background: #083A40; color: #C6DCDE; font-size: 13px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center">
+<span>Department of Hawaiian Home Lands · Modular Housing Program</span>
+<form role="search" style="display: flex; gap: 6px; align-items: center" onSubmit="{{noSubmit}}"><label for="site-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search this site</label><input id="site-search" type="search" placeholder="Search" style="font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid #2D6E76; background: #0E4F57; color: #FFFFFF; border-radius: 3px; width: 180px"></form>
+</div>
+</div>
+<header style="background: #FFFFFF; border-bottom: 1px solid #DCE2DE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #0E4F57">
+<img src="./assets/7451350d956d500ab214009464d3c1e6.png" alt="State of Hawaiʻi seal" width="76" height="76" style="width: 76px; height: 76px; flex-shrink: 0">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 800; line-height: 1.1">Department of Hawaiian Home Lands</span><span style="font-size: 14px; color: #4A5654; font-style: italic">Established by Prince Kūhiō &amp; the U.S. Congress</span></span>
+</a>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 14px">
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; color: #4A5654; text-align: right"><strong style="color: #1F5F3B; font-size: 16px">Modular Housing Program</strong><span>Powered by</span></span>
+<img src="./assets/6385fc0877462285f520a59f07a1e28e.png" alt="Fading West Pacific" width="168" height="53" style="width: 168px; height: auto">
+</div>
+</div>
+</header>
+<nav aria-label="Main" style="background: #0E4F57">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap">
+<a href="Mission.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">The Mission</a>
+<a href="Main.dc.html" aria-current="page" style="padding: 16px 20px; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; border-bottom: 4px solid #E0B44C">Cost &amp; Improvements</a>
+<a href="Factory.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">Factory Planning</a>
+<a href="Homes.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">Home Designs</a>
+</div>
+</nav>
+
+
+<section style="position: relative; overflow: hidden; background: #0E4F57; color: #FFFFFF; min-height: 560px; display: flex; align-items: flex-end">
+<img src="./assets/3cd8c69fa84def8272ba6c5c7a6d8b7b.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(8, 58, 64, 0.66)"></div>
+<div style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 96px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #E8B07A">Cost breakdowns &amp; improvements</p>
+<h1 style="font-size: 56px; line-height: 1.05; font-weight: 800; max-width: 860px; text-shadow: 0 2px 16px rgba(0,0,0,0.35)">Homes our beneficiaries can afford, built with factory precision.</h1>
+<p style="font-size: 20px; color: #C6DCDE; max-width: 720px">Where every dollar goes in a home delivered to the islands, across four stages: from today's demo home to homes finished in Hawaiʻi.</p>
+</div>
+</section>
+<div data-mhs="throttle"></div>
+
+<section aria-labelledby="journey-title" style="background: linear-gradient(180deg, #0A3A41 0%, #0D4A52 100%); color: #FFFFFF; padding: 88px 0; border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E0B44C">Step through the stages</p>
+<h2 id="journey-title" style="font-size: 44px; font-weight: 800; line-height: 1.1">The path to a lower-cost home</h2>
+<p style="font-size: 18px; color: #D5E6E7">Pick a stage to see what changes and how each improvement lowers cost and adds value for Hawaiʻi.</p>
+</div>
+
+<div role="tablist" aria-label="Cost stages" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" class="fw-tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="font: inherit; text-align: left; cursor: pointer; border: 0; border-radius: 6px; padding: 14px 16px; min-height: 64px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: inset 0 -4px 0 {{t.bar}}; transition: background .35s, color .35s, box-shadow .35s; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: {{t.sub}}">STAGE {{t.num}}</span>
+<span style="font-size: 16px; font-weight: 700">{{t.name}}</span>
+<sc-if value="{{t.proj}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: {{t.projColor}}">Projected Q1 2028</span></sc-if>
+</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #C6DCDE">COST PER HOME · STAGE {{curNum}}</span>
+<span style="font-size: 56px; font-weight: 800; line-height: 1">{{costTotal}}</span>
+<span style="font-size: 16px; color: #D5E6E7">Cost index <strong style="color: #E0B44C; font-size: 22px">{{costIndex}}</strong> <span style="color: #C6DCDE">(Stage 1 = 100)</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center">
+<div role="img" aria-label="{{curPie.aria}}" class="fw-in" style="width: 220px; height: 220px; border-radius: 50%; position: relative; flex-shrink: 0; background: {{curPie.grad}}">
+<div style="position: absolute; inset: 58px; border-radius: 50%; background: #0B3E45; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C6DCDE">STAGE {{curNum}}</span><span style="font-size: 18px; font-weight: 800; color: #FFFFFF">{{curPie.total}}</span><span style="font-size: 11px; color: #C6DCDE">per home</span></div>
+</div>
+<ul style="flex: 1 1 200px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #E0EEEF">
+<sc-for list="{{curPie.slices}}" as="sl" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 10px; font-weight: {{sl.weight}}"><span style="width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; background: {{sl.color}}"></span><span style="flex-grow: 1">{{sl.name}}</span><span>{{sl.label}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C6DCDE">ALL STAGES</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{miniPies}}" as="mp" hint-placeholder-count="4">
+<button type="button" onClick="{{mp.pick}}" aria-label="{{mp.aria}}" aria-pressed="{{mp.pressed}}" style="font: inherit; cursor: pointer; background: transparent; border: 2px solid {{mp.ring}}; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #FFFFFF; min-width: 72px">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 50%; position: relative; background: {{mp.grad}}"><span style="position: absolute; inset: 13px; border-radius: 50%; background: #0B3E45"></span></span>
+<span style="font-size: 12px; font-weight: 700">{{mp.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{illustrative}}" hint-placeholder-val="{{ true }}"><p style="font-size: 13px; color: #F0D9A3">Slice sizes and cost index are illustrative until cost figures are entered.</p></sc-if>
+<div style="display: flex; gap: 10px; margin-top: 4px">
+<button type="button" onClick="{{prev}}" disabled="{{atStart}}" aria-label="Previous stage" style="font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.6); background: transparent; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg> Previous</button>
+<button type="button" onClick="{{next}}" disabled="{{atEnd}}" aria-label="Next stage" style="font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 4px; border: 0; background: #E0B44C; color: #0B3238">Next stage <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+<div aria-live="polite" style="flex: 1 1 440px; min-width: 0">
+<sc-if value="{{is0}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="fw-in" style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 26px; font-weight: 800; color: #FFFFFF">{{impHeadline}}</h3><p style="font-size: 16px; color: #D5E6E7">{{impIntro}}</p></div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div class="fw-in" style="animation-delay: {{it.delay}}; background: #FFFFFF; color: #0E4F57; border-radius: 6px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; border-left: 6px solid {{it.color}}">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">{{it.catName}}</span><sc-if value="{{it.hasStatus}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #F5E6D8; color: #7A3A12">{{it.status}}</span></sc-if></span>
+<strong style="font-size: 17px">{{it.title}}</strong>
+<span style="font-size: 15px; color: #39433F">{{it.body}}</span>
+<sc-if value="{{it.hasImpact}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; font-weight: 600; color: #1F5F3B">{{it.impact}}</span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{is1}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="fw-in" style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 26px; font-weight: 800; color: #FFFFFF">{{impHeadline}}</h3><p style="font-size: 16px; color: #D5E6E7">{{impIntro}}</p></div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div class="fw-in" style="animation-delay: {{it.delay}}; background: #FFFFFF; color: #0E4F57; border-radius: 6px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; border-left: 6px solid {{it.color}}">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">{{it.catName}}</span><sc-if value="{{it.hasStatus}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #F5E6D8; color: #7A3A12">{{it.status}}</span></sc-if></span>
+<strong style="font-size: 17px">{{it.title}}</strong>
+<span style="font-size: 15px; color: #39433F">{{it.body}}</span>
+<sc-if value="{{it.hasImpact}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; font-weight: 600; color: #1F5F3B">{{it.impact}}</span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{is2}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="fw-in" style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 26px; font-weight: 800; color: #FFFFFF">{{impHeadline}}</h3><p style="font-size: 16px; color: #D5E6E7">{{impIntro}}</p></div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div class="fw-in" style="animation-delay: {{it.delay}}; background: #FFFFFF; color: #0E4F57; border-radius: 6px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; border-left: 6px solid {{it.color}}">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">{{it.catName}}</span><sc-if value="{{it.hasStatus}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #F5E6D8; color: #7A3A12">{{it.status}}</span></sc-if></span>
+<strong style="font-size: 17px">{{it.title}}</strong>
+<span style="font-size: 15px; color: #39433F">{{it.body}}</span>
+<sc-if value="{{it.hasImpact}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; font-weight: 600; color: #1F5F3B">{{it.impact}}</span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{is3}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="fw-in" style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 26px; font-weight: 800; color: #FFFFFF">{{impHeadline}}</h3><p style="font-size: 16px; color: #D5E6E7">{{impIntro}}</p></div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div class="fw-in" style="animation-delay: {{it.delay}}; background: #FFFFFF; color: #0E4F57; border-radius: 6px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; border-left: 6px solid {{it.color}}">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">{{it.catName}}</span><sc-if value="{{it.hasStatus}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #F5E6D8; color: #7A3A12">{{it.status}}</span></sc-if></span>
+<strong style="font-size: 17px">{{it.title}}</strong>
+<span style="font-size: 15px; color: #39433F">{{it.body}}</span>
+<sc-if value="{{it.hasImpact}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; font-weight: 600; color: #1F5F3B">{{it.impact}}</span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #FBFAF6 0%, #E9F1EE 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="background: #FFFFFF; border: 2px solid #A33E78; border-radius: 6px; overflow: hidden; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 380px; min-width: 0; background: #F7E6EF; padding: 36px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #7E2C5A">STAGE 4 · HI FINISH · PROJECTED Q1 2028</span>
+<h3 style="font-size: 30px; font-weight: 800; line-height: 1.15">An investment back into Hawaiʻi</h3>
+<p style="font-size: 17px; color: #39433F">In Stage 4, projected for Q1 2028 (details TBD), modules arrive ready for finishing and the final work is done in Hawaiʻi. That share of every home's cost stays in the islands, paying local crews and suppliers.</p>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4A5654">HI finish per home</span><span style="font-size: 30px; font-weight: 800; color: #7E2C5A">$19,200</span><span style="font-size: 13px; color: #4A5654">3.0% of Stage 4 cost</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4A5654">Invested across program</span><span style="font-size: 30px; font-weight: 800; color: #7E2C5A">$11.5M</span><span style="font-size: 13px; color: #4A5654">over 600 homes in the first three years</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4A5654">Local jobs supported</span><span style="font-size: 30px; font-weight: 800; color: #7E2C5A">[—]</span><span style="font-size: 13px; color: #4A5654">Hawaiʻi finish crews</span></div>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 420px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="text-align: left; border-bottom: 2px solid #0E4F57"><th scope="col" style="padding: 10px 12px">HI finish item</th><th scope="col" style="padding: 10px 12px">Per home</th><th scope="col" style="padding: 10px 12px">Spent in Hawaiʻi on</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 12px; text-align: left; font-weight: 600">Finishing at the Kalaeloa factory ($12 per sq ft × 1,600 sq ft)</th><td style="padding: 10px 12px">$19,200</td><td style="padding: 10px 12px; color: #4A5654">Local labor and materials</td></tr>
+<tr style="border-top: 2px solid #0E4F57; font-weight: 700"><th scope="row" style="padding: 10px 12px; text-align: left">Total HI finish</th><td style="padding: 10px 12px">$19,200</td><td style="padding: 10px 12px"></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #F6F0E3 0%, #FCFAF5 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<h2 style="font-size: 40px; font-weight: 800; line-height: 1.1">Cost per home, stage by stage</h2>
+<p style="font-size: 18px; color: #4A5654">Every cost from our Colorado factory to a finished home in Hawaiʻi, and how each one changes as volume grows and finish work moves to the islands.</p>
+</div>
+
+<div style="background: #FFFFFF; border: 2px solid #0E4F57; border-radius: 8px; overflow: hidden">
+<div style="background: #0E4F57; color: #FFFFFF; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 2px"><h3 style="font-size: 22px; font-weight: 800">Cost breakdown by category</h3><span style="font-size: 14px; color: #C6DCDE">Compare any two stages line by line, or see all four.</span></div>
+<div role="group" aria-label="Table view" style="display: flex; background: #FFFFFF; border-radius: 6px; padding: 4px; gap: 4px">
+<button type="button" aria-pressed="{{modeCompareP}}" onClick="{{setCompare}}" style="font: inherit; font-weight: 700; font-size: 14px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 4px; cursor: pointer; background: {{modeCompareBg}}; color: {{modeCompareFg}}">Compare two stages</button>
+<button type="button" aria-pressed="{{modeAllP}}" onClick="{{setAll}}" style="font: inherit; font-weight: 700; font-size: 14px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 4px; cursor: pointer; background: {{modeAllBg}}; color: {{modeAllFg}}">All stages</button>
+</div>
+</div>
+<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{isCompare}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end">
+<div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<label for="cmp-a" style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #4A5654; display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #9AA39F"></span>COMPARE</label>
+<select id="cmp-a" value="{{cmpAVal}}" onChange="{{pickA}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #0E4F57; min-height: 48px; padding: 10px 12px; border: 2px solid #0E4F57; border-radius: 4px; background: #FFFFFF; cursor: pointer">
+<sc-for list="{{cmpOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for>
+</select>
+</div>
+<button type="button" onClick="{{swapCmp}}" aria-label="Swap the two stages" style="font: inherit; min-width: 48px; min-height: 48px; border-radius: 4px; border: 1px solid #DEDFD9; background: #F5F6F4; color: #0E4F57; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg></button>
+<div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<label for="cmp-b" style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #4A5654; display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #0E4F57"></span>WITH</label>
+<select id="cmp-b" value="{{cmpBVal}}" onChange="{{pickB}}" style="font: inherit; font-size: 16px; font-weight: 600; color: #0E4F57; min-height: 48px; padding: 10px 12px; border: 2px solid #0E4F57; border-radius: 4px; background: #FFFFFF; cursor: pointer">
+<sc-for list="{{cmpOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for>
+</select>
+</div>
+</div>
+<sc-if value="{{cmpSame}}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; font-weight: 600; color: #7A3A12; background: #F5E6D8; padding: 8px 12px; border-radius: 4px">Pick two different stages to see a difference.</p></sc-if>
+</div>
+</sc-if>
+</div>
+<div style="overflow-x: auto; padding: 16px 0 0">
+<div role="table" aria-label="Cost per home by category and stage" style="min-width: 760px; font-size: 15px">
+<div role="row" style="display: grid; grid-template-columns: {{tblGrid}}; background: #0E4F57; color: #FFFFFF">
+<div role="columnheader" style="padding: 12px 14px; font-weight: 700; display: flex; align-items: flex-end">Category</div>
+<sc-for list="{{tblHead}}" as="h" hint-placeholder-count="2">
+<div role="columnheader" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #A9D3B2"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{h.dot}}"></span>{{h.stage}}</span>
+<span style="font-weight: 700">{{h.name}}</span>
+<sc-if value="{{h.proj}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #E8B07A">Projected Q1 2028</span></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{isCompare}}" hint-placeholder-val="{{ false }}"><div role="columnheader" style="padding: 12px 14px; font-weight: 700; display: flex; align-items: flex-end">Change</div></sc-if>
+</div>
+<sc-for list="{{tblRows}}" as="r" hint-placeholder-count="12">
+<div role="row" style="display: grid; grid-template-columns: {{tblGrid}}; background: {{r.bg}}; border-top: 1px solid #E4E5E0; font-weight: {{r.weight}}">
+<div role="rowheader" style="padding: 12px 14px 12px {{r.pad}}; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 8px"><sc-if value="{{r.swatch}}" hint-placeholder-val="{{ false }}"><span style="width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; background: {{r.color}}"></span></sc-if>{{r.name}}<sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 500; font-size: 13px; color: #7E2C5A">· {{r.note}}</span></sc-if></span>
+<sc-if value="{{r.bars}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="display: flex; flex-direction: column; gap: 3px; max-width: 200px">
+<div style="height: 6px; border-radius: 2px; background: #C9CFCB; width: {{r.aW}}%; transition: width .6s cubic-bezier(.2,.7,.2,1)"></div>
+<div style="height: 6px; border-radius: 2px; background: {{r.color}}; width: {{r.bW}}%; transition: width .6s cubic-bezier(.2,.7,.2,1)"></div>
+</div></sc-if>
+</div>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="2"><div role="cell" style="padding: 12px 14px">{{c.text}}</div></sc-for>
+<sc-if value="{{isCompare}}" hint-placeholder-val="{{ false }}"><div role="cell" style="padding: 12px 14px; font-weight: 700; color: {{r.chColor}}">{{r.chText}}</div></sc-if>
+</div>
+</sc-for>
+<div role="row" style="display: grid; grid-template-columns: {{tblGrid}}; border-top: 3px solid #0E4F57; font-weight: 800; font-size: 17px">
+<div role="rowheader" style="padding: 16px 14px">Total per home</div>
+<sc-for list="{{tblTotals}}" as="c" hint-placeholder-count="2"><div role="cell" style="padding: 16px 14px">{{c.text}}</div></sc-for>
+<sc-if value="{{isCompare}}" hint-placeholder-val="{{ false }}"><div role="cell" style="padding: 16px 14px; color: {{totChColor}}">{{totCh}}</div></sc-if>
+</div>
+<sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
+<div role="row" style="display: grid; grid-template-columns: {{tblGrid}}; border-top: 1px solid #E4E5E0; color: #4A5654">
+<div role="rowheader" style="padding: 12px 14px; font-weight: 600">Change vs. Stage 1</div>
+<sc-for list="{{vsStage1}}" as="c" hint-placeholder-count="4"><div role="cell" style="padding: 12px 14px">{{c.text}}</div></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<div style="padding: 14px 24px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: #4A5654; border-top: 1px solid #E4E5E0">
+<sc-if value="{{isCompare}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 8px 20px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 6px; border-radius: 2px; background: #C9CFCB"></span>First stage (top bar)</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 6px; border-radius: 2px; background: #0E4F57"></span>Second stage (bottom bar)</span></span></sc-if>
+<sc-if value="{{tblIllustrative}}" hint-placeholder-val="{{ true }}"><span style="color: #7A3A12; font-weight: 600">Dollar figures to come; bar lengths are illustrative.</span></sc-if><span style="color: #4A5654">Per-home costs for the 1,600 sq ft model, from the 11/29 stage cost sheet. Transportation is per home (two boxes). Sitework covers all on-island site and setting work, including supervision, general conditions, overhead &amp; profit and contingency. HI Finish is the added Stage 4 mod cost ($232 vs. $220 per sq ft) invested in the Hawaiʻi factory.</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border-top: 6px solid #1F5F3B">
+<h3 style="font-size: 19px; font-weight: 700">Mod Cost</h3>
+<p style="font-size: 14px; color: #4A5654">Factory price per home: $239 → $220 per sq ft (the Stage 4 increase is shown as HI Finish)</p>
+<p style="font-weight: 600; margin-top: auto">Stage 1 → 4: −$30,400 (−7.9%)</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border-top: 6px solid #9C4A1A">
+<h3 style="font-size: 19px; font-weight: 700">Sitework</h3>
+<p style="font-size: 14px; color: #4A5654">Site prep and laterals, transport to site, setting and structural connect, roof, exterior and interior finish, MEP connections and site finishes, plus supervision, general conditions, overhead &amp; profit and contingency</p>
+<p style="font-weight: 600; margin-top: auto">Stage 1 → 4: −$68,151 (−26.1%)</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border-top: 6px solid #1C5D8C">
+<h3 style="font-size: 19px; font-weight: 700">Transportation &amp; Logistics</h3>
+<p style="font-size: 14px; color: #4A5654">Insurance, transport to the barge, barge, fuel surcharge, and delivery and unloading at laydown</p>
+<p style="font-weight: 600; margin-top: auto">Stage 1 → 4: −$69,151 (−49.7%)</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #EEF4EF 0%, #F9F7F0 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 style="font-size: 40px; font-weight: 800; line-height: 1.1">Improvements underway</h2>
+<p style="font-size: 18px; color: #4A5654">The changes the team is making to lower cost per home, from the pilot onward.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">New loading apparatus</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #DCE7D3; color: #2F5418; white-space: nowrap">In use</span></div>
+<p style="color: #4A5654">A $50K loading apparatus loads homes onto the barge without a crane. Tested and certified, it loaded the last three homes.</p>
+<p style="font-weight: 600">Est. savings: not broken out in the cost sheet yet</p>
+</article>
+<article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">Three-high stacking</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Pending strap rating</span></div>
+<p style="color: #4A5654">Stacking modules three high fits 80 boxes on one barge instead of 44, at the same barge price.</p>
+<p style="font-weight: 600">Barge: $91,136 → $50,125 per home (Stage 2 → 3)</p>
+</article>
+<article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">14′ boxes with a wood finish</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #D8ECEA; color: #0B4A4D; white-space: nowrap">In development</span></div>
+<p style="color: #4A5654">Narrower modules with a wood interior finish cut drywall and painting labor.</p>
+<p style="font-weight: 600">Transport to barge −$14,167 and interior finish −$8,035 per home (Stage 2 → 3)</p>
+</article>
+<article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">Better-orchestrated crane placements</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Planned</span></div>
+<p style="color: #4A5654">Planning crane placements for each community reduces crane time and increases setting time.</p>
+<p style="font-weight: 600">Crane: $8,600 → $4,000 per home (Stage 1 → 2)</p>
+</article>
+<article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">Componentized garages</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Under evaluation</span></div>
+<p style="color: #4A5654">Garages built as components at the factory, simplifying installation on site.</p>
+<p style="font-weight: 600">Est. savings: not broken out in the cost sheet yet</p>
+</article>
+<article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">Hawaiʻi finishing</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Projected Q1 2028</span></div>
+<p style="color: #4A5654">Finish work moves to the Kalaeloa finishing shop, so more of every dollar stays in the islands.</p>
+<p style="font-weight: 600">$19,200 per home invested in Hawaiʻi · total $641,882 → $633,954 (Stage 3 → 4)</p>
+</article>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="future-title" style="padding: 80px 0; background: linear-gradient(180deg, #FBFAF6 0%, #E9F1EE 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between; border-top: 1px solid #C9CFCB; padding-top: 56px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6410">Looking ahead</p>
+<h2 id="future-title" style="font-size: 36px; font-weight: 800; line-height: 1.1">Potential future cost improvements</h2>
+<p style="font-size: 18px; color: #4A5654">Options being evaluated to lower cost per home further. None are committed yet.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<article style="background: #FFFFFF; border: 1px dashed #8A6410; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #F3EBD9; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18L12 6l10 12z"></path><path d="M7 12l5 6 5-6M12 6v12"></path></svg></span><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F3EBD9; color: #5C4208; white-space: nowrap">Under consideration</span></div>
+<h3 style="font-size: 21px; font-weight: 700">Truss packages from the mainland</h3>
+<p style="color: #4A5654">Ship truss packages to the island from the mainland along with the modules, instead of sourcing them locally.</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid #E4E5E0; font-size: 14px"><span><strong>Cost area:</strong> Materials · Transportation</span><span><strong>Potential savings:</strong> [$ — / home]</span></div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px dashed #8A6410; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #F3EBD9; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2 4H5z"></path><path d="M6 15v-4h5v4M12 15V9h5v6"></path><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"></path></svg></span><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F3EBD9; color: #5C4208; white-space: nowrap">Under consideration</span></div>
+<h3 style="font-size: 21px; font-weight: 700">DHHL-owned barge</h3>
+<p style="color: #4A5654">DHHL purchases a barge to control shipments: scheduling, capacity and freight cost.</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid #E4E5E0; font-size: 14px"><span><strong>Cost area:</strong> Transportation &amp; logistics</span><span><strong>Potential savings:</strong> [$ — / home]</span></div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px dashed #8A6410; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #F3EBD9; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h13v9H2z"></path><path d="M15 13h5l2 3H15"></path><circle cx="6" cy="18" r="2"></circle><circle cx="11" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle></svg></span><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F3EBD9; color: #5C4208; white-space: nowrap">Under consideration</span></div>
+<h3 style="font-size: 21px; font-weight: 700">Additional trailers</h3>
+<p style="color: #4A5654">Purchase more trailers to move modules, reducing reliance on rented equipment and its effect on transportation rates.</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid #E4E5E0; font-size: 14px"><span><strong>Cost area:</strong> Transportation &amp; logistics</span><span><strong>Potential savings:</strong> [$ — / home]</span></div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px dashed #8A6410; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #F3EBD9; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12z"></path><path d="M9 21v-6h6v6"></path><path d="M3 9h18"></path></svg></span><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F3EBD9; color: #5C4208; white-space: nowrap">Under consideration</span></div>
+<h3 style="font-size: 21px; font-weight: 700">Lower-cost floor plans</h3>
+<p style="color: #4A5654">Fewer bathrooms for the highest level of affordability: a 4 bed / 2 bath, and a 3 bed / 1 bath with a larger bathroom and a separate toilet room. Same quality, livable homes that can grow later with a primary-suite bolt-on.</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid #E4E5E0; font-size: 14px"><span><strong>Cost area:</strong> Design · Modules</span><span><strong>Potential savings:</strong> [$ — / home]</span></div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #F6F0E3 0%, #FCFAF5 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h2 style="font-size: 36px; font-weight: 800; line-height: 1.1">See where these homes get built.</h2>
+<p style="font-size: 18px; color: #4A5654">Our planned island factory is the biggest single lever on cost.</p>
+</div>
+<a href="Factory.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 4px; background: {{accent}}; color: #FFFFFF; font-weight: 600; text-decoration: none; font-size: 17px">View factory plans
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+
+<footer style="background: #0E4F57; color: #D5E6E7; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">Contact</h3>
+<span>Main line: <a href="tel:+18086209500" style="color: inherit; font-weight: 700">(808) 620-9500</a></span>
+<span>Hours: Monday–Friday, 7:45am–4:30pm</span>
+<span>91-5420 Kapolei Parkway<br>Kapolei, HI 96707</span>
+<span>Building partner: Fading West Pacific</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">Links</h3>
+<a href="Mission.dc.html" style="color: #D5E6E7">The Mission</a>
+<a href="Main.dc.html" style="color: #D5E6E7">Cost &amp; Improvements</a>
+<a href="Factory.dc.html" style="color: #D5E6E7">Factory Planning</a>
+<a href="Homes.dc.html" style="color: #D5E6E7">Home Designs</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">About</h3>
+<span>The Modular Housing Program brings factory-built homes to Hawaiian home lands communities, built with partner Fading West Pacific, a subsidiary of Fading West Development.</span>
+</div>
+</div>
+<div style="border-top: 1px solid #2D6E76">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: #A9C9CC">
+<span>© 2026 Department of Hawaiian Home Lands</span>
+<span>Accessibility · Privacy</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F5F3B","options":["#1F5F3B","#0E4F57","#9C4A1A"]},"$preview":{"width":1440,"height":6300}}'>
+const CATS = {
+  modules:   { name: 'Mod Cost', color: '#2A64A8' },
+  logistics: { name: 'Transportation & Logistics', color: '#C2702E' },
+  modfinish: { name: 'Mod Finish', color: '#3E9466' },
+  site:      { name: 'Sitework', color: '#D6A83A' },
+  hifinish:  { name: 'HI Finish', color: '#A33E78' }
+};
+// Per-home cost by stage, from Hmodel_cost1129.xlsx (1,600 sq ft home). [key, dollars, illustrative weight]
+// HI finish = Stage 4 mod cost minus Stage 3 mod cost ($232 vs $220 per sq ft): the added cost invested in the HI factory.
+const STAGES = [
+  { stage: 'STAGE 1', name: 'Two model homes', parts: [['modules', 382400, 0], ['logistics', 139094, 0], ['site', 260962, 0]] },
+  { stage: 'STAGE 2', name: '22 pilot homes', parts: [['modules', 382400, 0], ['logistics', 158134, 0], ['site', 231452, 0]] },
+  { stage: 'STAGE 3', name: '40-home February barge', parts: [['modules', 352000, 0], ['logistics', 83692, 0], ['site', 206190, 0]] },
+  { stage: 'STAGE 4', name: '8-station HI finishing factory', parts: [['modules', 352000, 0], ['logistics', 69943, 0], ['site', 192811, 0], ['hifinish', 19200, 0]] }
+];
+// Improvements introduced at each stage. DRAFT copy for team review; impact values are placeholders.
+const IMPROVEMENTS = [
+  { headline: 'The baseline', intro: 'The first demo home proves the route from our factory to an island home site and sets the cost baseline every later stage is measured against.', items: [
+    { cat: 'logistics', title: 'One home, one sailing', body: 'The demo home ships on its own, with crane time and staging arranged one-off.' },
+    { cat: 'modules', title: 'Built on the mainland', body: 'Modules are built and fully finished at the Fading West factory in Buena Vista, Colorado.' },
+    { cat: 'site', title: 'Lessons logged', body: 'Every step, from port handling to setting, is timed and costed to target improvements.' } ] },
+  { headline: 'Faster loading and setting', intro: 'Lessons from the 22 pilot homes cut crane time and moved more work into the factory.', items: [
+    { cat: 'logistics', title: 'New loading apparatus', body: 'A $50K loading apparatus loads homes onto the barge without a crane. It was tested, certified and used to load the last three homes.', status: 'In use' },
+    { cat: 'site', title: 'Better-orchestrated crane placements', body: 'Planning crane placements for each community reduces crane time and increases setting time.', status: 'Planned', impact: 'Crane: $8,600 → $4,000 per home (−$4,600 vs. Stage 1)' },
+    { cat: 'site', title: 'Plumbing and electrical installed in the factory', body: 'Water and sewer lines under the house are installed at the factory, and wiring to the garage is partly done there.', status: 'In use', impact: 'MEP connections: $13,250 → $3,000 per home (−$10,250)' } ] },
+  { headline: 'Smaller boxes, smarter shipping', intro: 'The 14′ design and new shipping methods bring down the cost of every home.', items: [
+    { cat: 'modules', title: '14′ boxes with a wood finish', body: 'Narrower modules ship at a lower rate, and a wood interior finish cuts drywall and painting labor.', status: 'In development', impact: 'Transport to barge −$14,167 and interior finish −$8,035 per home (vs. Stage 2)' },
+    { cat: 'logistics', title: 'Three-high stacking', body: 'Stacking modules three high fits 80 boxes (40 homes) on a barge for the same price that carried 44 boxes.', status: 'Pending strap rating', impact: 'Barge: $91,136 → $50,125 per home (−$41,011)' },
+    { cat: 'logistics', title: 'Hydraulic truck at laydown', body: 'A hydraulic truck delivers and unloads modules at the laydown yard.', impact: 'Delivery and unload: $10,682 → $1,250 per home (−$9,432)' },
+    { cat: 'modules', title: 'Componentized garages', body: 'Garages built as components at the factory, simplifying installation on site.', status: 'Under evaluation' } ] },
+  { headline: 'Finished in Hawaiʻi (projected)', intro: 'Projected for Q1 2028: $633,954 per home, $7,928 below Stage 3. Finish work moves to the DHHL-owned finishing shop at Kalaeloa, so more of every dollar stays in the islands.', items: [
+    { cat: 'hifinish', title: 'Kalaeloa finishing shop', body: 'Stitch, paint and siding move to Oʻahu instead of the mainland. Projected Q1 2028.', impact: 'HI finish: $19,200 per home invested in Hawaiʻi ($232 vs. $220 per sq ft)' },
+    { cat: 'hifinish', title: 'Investment back into Hawaiʻi', body: 'Finish work pays local crews and suppliers, building Hawaiʻi jobs with every home.' },
+    { cat: 'logistics', title: 'Lighter, simpler shipping', body: 'Modules ship before finishing, and the last leg runs from Kalaeloa to the home site.', impact: 'Transport to barge: $30,000 → $16,250 per home (−$13,750 vs. Stage 3)' } ] }
+];
+const ROUTE = {
+  factory: [0, 0, 1, 0], port: [0, 1, 0, 0], barge: [0, 0, 1, 0], harbor: [0, 0, 0, 0], finish: [0, 0, 0, 1], site: [0, 1, 1, 1]
+};
+const BADGES = {
+  factory: ['', '', '14′ boxes', ''], port: ['', 'Loading apparatus', '', ''], barge: ['', '', '3-high stacking', ''],
+  harbor: ['', '', '', ''], finish: ['', '', '', 'Projected Q1 2028'], site: ['', 'Crane plan', 'Garages', 'Shorter haul']
+};
+class Component extends DCLogic {
+renderVals() {
+let illustrative = false;
+const stages = STAGES.map((st) => {
+  const real = st.parts.every((p) => typeof p[1] === 'number');
+  if (!real) illustrative = true;
+  const vals = st.parts.map((p) => (real ? p[1] : p[2]));
+  const sum = vals.reduce((a, b) => a + b, 0) || 1;
+  let at = 0;
+  const stops = [];
+  const slices = st.parts.map((p, i) => {
+    const c = CATS[p[0]];
+    const pct = (vals[i] / sum) * 100;
+    const a0 = at, a1 = at + pct * 3.6; at = a1;
+    stops.push('#FFFFFF ' + a0.toFixed(2) + 'deg ' + (a0 + 1.2).toFixed(2) + 'deg', c.color + ' ' + (a0 + 1.2).toFixed(2) + 'deg ' + a1.toFixed(2) + 'deg');
+    const label = real ? '$' + Math.round(p[1]).toLocaleString() + ' · ' + Math.round(pct) + '%' : '[— %]';
+    return { name: c.name, color: c.color, label, weight: p[0] === 'hifinish' ? '700' : '400' };
+  });
+  const total = real ? '$' + Math.round(sum).toLocaleString() : '[$ —]';
+  return {
+    stage: st.stage, name: st.name, slices, total, proj: st.stage === 'STAGE 4',
+    grad: 'conic-gradient(' + stops.join(', ') + ')',
+    border: st.parts.some((p) => p[0] === 'hifinish') ? '2px solid #A33E78' : '1px solid #DEDFD9',
+    aria: st.stage + ' cost breakdown: ' + slices.map((s) => s.name + ' ' + s.label).join(', ')
+  };
+});
+const cur = (this.state && typeof this.state.stage === 'number') ? this.state.stage : 0;
+const go = (i) => this.setState({ stage: Math.max(0, Math.min(3, i)) });
+const maxSum = Math.max(...STAGES.map((st) => st.parts.reduce((a, p) => a + (typeof p[1] === 'number' ? p[1] : p[2]), 0)));
+const curSt = STAGES[cur];
+const curReal = curSt.parts.every((p) => typeof p[1] === 'number');
+const curVals = curSt.parts.map((p) => (curReal ? p[1] : p[2]));
+const curSum = curVals.reduce((a, b) => a + b, 0);
+const baseSum = STAGES[0].parts.reduce((a, p) => a + (typeof p[1] === 'number' ? p[1] : p[2]), 0);
+const order = ['modules', 'logistics', 'modfinish', 'site', 'hifinish'];
+const segs = order.map((k) => {
+  const idx = curSt.parts.findIndex((p) => p[0] === k);
+  const v = idx >= 0 ? curVals[idx] : 0;
+  return { color: CATS[k].color, w: (curSum ? (v / curSum) * 100 : 0).toFixed(2), name: CATS[k].name, show: v > 0 };
+});
+const tabs = STAGES.map((st, i) => ({
+  num: i + 1, name: st.name, pick: () => go(i), selected: i === cur ? 'true' : 'false',
+  bg: i === cur ? '#FFFFFF' : 'transparent', fg: i === cur ? '#0E4F57' : '#FFFFFF', sub: i === cur ? '#4A5654' : '#C6DCDE',
+  bar: i === cur ? '#E0B44C' : 'transparent', done: i < cur, proj: i === 3, projColor: i === cur ? '#7E2C5A' : '#F0D9A3'
+}));
+const node = (k) => {
+  const on = ROUTE[k][cur] === 1;
+  const hidden = k === 'finish' && cur < 3;
+  return { ring: on ? '#E0B44C' : 'rgba(255,255,255,0.35)', bg: on ? '#E0B44C' : (hidden ? 'transparent' : 'rgba(255,255,255,0.10)'),
+    fg: on ? '#0B3238' : '#FFFFFF', op: hidden ? '0.4' : '1', pulse: on ? 'fw-pulse' : '', badge: BADGES[k][cur], hasBadge: !!BADGES[k][cur],
+    dash: (hidden || k === 'finish') ? 'dashed' : 'solid' };
+};
+// Cost table: per-home dollars by line item and stage. null = not entered yet; 'na' = not part of that stage.
+const NA = 'na';
+const blank = () => [null, null, null, null];
+// One line per category (cost table simplified); line items stay in TABLE for later.
+const ONE_LINE = true;
+const TABLE = [
+  { key: 'modules', name: 'Mod Cost', items: [['Factory pricing', [382400, 382400, 352000, 352000]]] },
+  { key: 'logistics', name: 'Transportation & Logistics', items: [['Mainland to laydown (2 boxes per home)', [139094, 158134, 83692, 69943]]] },
+  { key: 'site', name: 'Sitework', items: [['All on-island site and setting work', [260962, 231452, 206190, 192811]]] },
+  { key: 'hifinish', name: 'HI Finish', note: 'invested in Hawaiʻi', items: [['HI finish', [NA, NA, NA, 19200]]] }
+];
+const WIDTHS = [16, 16, 14, 14];
+const mode = (this.state && this.state.tblMode) || 'all';
+const cA = (this.state && typeof this.state.cmpA === 'number') ? this.state.cmpA : 0;
+const cB = (this.state && typeof this.state.cmpB === 'number') ? this.state.cmpB : 3;
+const cols = mode === 'all' ? [0, 1, 2, 3] : [cA, cB];
+const showChange = mode !== 'all';
+const money = (v) => '$' + Math.round(v).toLocaleString();
+const sumVals = (vals) => {
+  if (vals.every((v) => v === NA)) return NA;
+  if (vals.some((v) => v === null)) return null;
+  const nums = vals.filter((v) => typeof v === 'number');
+  if (!nums.length) return vals.find((v) => typeof v === 'string' && v !== NA) || NA;
+  return nums.reduce((a, b) => a + b, 0);
+};
+const cellText = (v) => (v === NA ? '—' : (typeof v === 'number' ? money(v) : (typeof v === 'string' ? v : '[$ —]')));
+const changeOf = (a, b) => {
+  if (a === NA && b !== NA) return { text: 'Only in Stage ' + (cB + 1), color: '#7E2C5A' };
+  if (b === NA && a !== NA) return { text: 'Not in Stage ' + (cB + 1), color: '#4A5654' };
+  if (a === NA && b === NA) return { text: '—', color: '#4A5654' };
+  if (typeof a === 'string' || typeof b === 'string') return { text: '—', color: '#4A5654' };
+  if (typeof a !== 'number' || typeof b !== 'number') return { text: '[$ —] · [— %]', color: '#4A5654' };
+  if (a === b) return { text: 'No change', color: '#4A5654' };
+  const d = b - a, pct = a ? Math.round((d / a) * 100) : 0;
+  return { text: (d < 0 ? '−' : '+') + money(Math.abs(d)) + ' (' + (d < 0 ? '' : '+') + pct + '%)', color: d < 0 ? '#1F5F3B' : '#9C4A1A' };
+};
+const weight = (si, k) => { const p = STAGES[si].parts.find((x) => x[0] === k); return p ? (typeof p[1] === 'number' ? p[1] : p[2]) : 0; };
+const maxW = Math.max(1, ...TABLE.map((g) => Math.max(weight(cA, g.key), weight(cB, g.key))));
+const tblRows = [];
+// Mod Spec: text specs per stage (not costs)
+const SPECS = [['Mod Width', ['16′', '16′', '14′', '14′']], ['Sq Footage (Pōhinahina / ʻAʻaliʻi)', ['1,600 / 1,216', '1,600 / 1,216', '1,600 / 1,216', '1,600 / 1,216']], ['Interior Finish', ['Drywall finish', 'Drywall finish', 'Shiplap finish', 'Shiplap finish']], ['Cost per sq ft (1,600 sq ft home)', ['$489', '$482', '$401', '$396']], ['Stick-built price today (4 bed / 3 bed)', ['$670,000 / $600,000', '$670,000 / $600,000', '$670,000 / $600,000', '$670,000 / $600,000']]];
+tblRows.push({ group: true, name: 'Mod Spec', note: '', hasNote: false, bg: '#EEF2EF', weight: '700', pad: '16px', color: '#0E4F57', swatch: true,
+  cells: cols.map(() => ({ text: '' })), chText: '', chColor: '#4A5654', bars: false, aW: '0', bW: '0' });
+SPECS.forEach(([label, vals]) => {
+  const same = vals[cA] === vals[cB];
+  tblRows.push({ group: false, name: label, note: '', hasNote: false, bg: '#FFFFFF', weight: '600', pad: '40px', color: 'transparent', swatch: false,
+    cells: cols.map((si) => ({ text: vals[si] })), chText: same ? 'Same' : vals[cA] + ' → ' + vals[cB], chColor: same ? '#4A5654' : '#1F5F3B', bars: false, aW: '0', bW: '0' });
+});
+const groupTotals = [0, 1, 2, 3].map(() => []);
+TABLE.forEach((g) => {
+  const gv = [0, 1, 2, 3].map((si) => sumVals(g.items.map((it) => it[1][si])));
+  gv.forEach((v, si) => groupTotals[si].push(v));
+  const ch = changeOf(gv[cA], gv[cB]);
+  tblRows.push({ group: true, name: g.name, note: g.note || '', hasNote: !!g.note, bg: '#EEF2EF', weight: '700', pad: '16px', color: CATS[g.key].color, swatch: true,
+    cells: cols.map((si) => ({ text: cellText(gv[si]) })), chText: ch.text, chColor: ch.color,
+    bars: showChange, aW: (weight(cA, g.key) / maxW * 100).toFixed(1), bW: (weight(cB, g.key) / maxW * 100).toFixed(1) });
+  if (!ONE_LINE) g.items.forEach((it) => {
+    const c2 = changeOf(it[1][cA], it[1][cB]);
+    tblRows.push({ group: false, name: it[0], note: '', hasNote: false, bg: '#FFFFFF', weight: '400', pad: '40px', color: 'transparent', swatch: false,
+      cells: cols.map((si) => ({ text: cellText(it[1][si]) })), chText: c2.text, chColor: c2.color, bars: false, aW: '0', bW: '0' });
+  });
+});
+const totals = groupTotals.map((vals) => sumVals(vals));
+const totCh = changeOf(totals[cA], totals[cB]);
+const tblHead = cols.map((si, i) => ({ stage: 'STAGE ' + (si + 1), name: STAGES[si].name, width: WIDTHS[si] + '′ modules', proj: si === 3,
+  dot: showChange ? (i === 0 ? '#9AA39F' : '#0E4F57') : 'transparent' }));
+const tblTotals = cols.map((si) => ({ text: cellText(totals[si]) }));
+const vsStage1 = cols.map((si) => ({ text: si === 0 ? '—' : (typeof totals[si] === 'number' && typeof totals[0] === 'number' ? Math.round((totals[si] - totals[0]) / totals[0] * 100) + '%' : '[— %]') }));
+const tblGrid = showChange ? '240px repeat(2, minmax(120px, 1fr)) 180px' : '240px repeat(4, minmax(120px, 1fr))';
+const anyReal = TABLE.some((g) => g.items.some((it) => it[1].some((v) => typeof v === 'number')));
+const cmpOpts = STAGES.map((st, i) => ({ v: String(i), label: 'Stage ' + (i + 1) + ' · ' + st.name + (i === 3 ? ' (projected)' : '') }));
+const curPie = stages[cur];
+const miniPies = stages.map((st, i) => ({ grad: st.grad, label: 'Stage ' + (i + 1), pick: () => go(i), ring: i === cur ? '#E0B44C' : 'rgba(255,255,255,0.2)', pressed: i === cur ? 'true' : 'false', aria: 'Show Stage ' + (i + 1) + ' cost breakdown' }));
+const imp = IMPROVEMENTS[cur];
+const items = imp.items.map((it, i) => ({ ...it, hasImpact: !!it.impact, impact: it.impact || '', color: CATS[it.cat].color, catName: CATS[it.cat].name, delay: (0.08 + i * 0.12).toFixed(2) + 's', hasStatus: !!it.status, status: it.status || '' }));
+return {
+  accent: this.props.accent ?? '#1F5F3B', noSubmit: (e) => e.preventDefault(), stages, illustrative,
+  curPie, miniPies, tabs, segs, items, impHeadline: imp.headline, impIntro: imp.intro,
+  curNum: cur + 1, curName: curSt.name,
+  is0: cur === 0, is1: cur === 1, is2: cur === 2, is3: cur === 3,
+  barW: ((curSum / maxSum) * 100).toFixed(2), costIndex: Math.round((curSum / baseSum) * 100),
+  costReal: curReal, costTotal: curReal ? '$' + Math.round(curSum).toLocaleString() : '[$ —]',
+  prev: () => go(cur - 1), next: () => go(cur + 1), atStart: cur === 0, atEnd: cur === 3, notStart: cur > 0, notEnd: cur < 3,
+  nFactory: node('factory'), nPort: node('port'), nBarge: node('barge'), nHarbor: node('harbor'), nFinish: node('finish'), nSite: node('site'),
+  cmpOpts, cmpAVal: String(cA), cmpBVal: String(cB),
+  widthA: WIDTHS[cA] + '′', widthB: WIDTHS[cB] + '′', labA: 'Stage ' + (cA + 1), labB: 'Stage ' + (cB + 1),
+  widthNote: WIDTHS[cA] === WIDTHS[cB] ? 'Same module width' : (WIDTHS[cB] < WIDTHS[cA] ? 'Narrower modules' : 'Wider modules'),
+  isCompare: showChange, isAll: !showChange, cmpSame: showChange && cA === cB,
+  tblRows, tblHead, tblTotals, vsStage1, tblGrid, totCh: totCh.text, totChColor: totCh.color, tblIllustrative: !anyReal,
+  modeCompareBg: showChange ? '#0E4F57' : '#FFFFFF', modeCompareFg: showChange ? '#FFFFFF' : '#0E4F57', modeCompareP: showChange ? 'true' : 'false',
+  modeAllBg: showChange ? '#FFFFFF' : '#0E4F57', modeAllFg: showChange ? '#0E4F57' : '#FFFFFF', modeAllP: showChange ? 'false' : 'true',
+  setCompare: () => this.setState({ tblMode: 'compare' }), setAll: () => this.setState({ tblMode: 'all' }),
+  pickA: (e) => this.setState({ cmpA: Number(e.target.value) }),
+  pickB: (e) => this.setState({ cmpB: Number(e.target.value) }),
+  swapCmp: () => this.setState({ cmpA: cB, cmpB: cA })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory Layout &amp; Planning — DHHL Modular Housing Program</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./sections/mh-sections.css">
+<script src="./sections/mh-sections.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F4;color:#0E4F57;font-family:"Noto Sans",system-ui,sans-serif}
+a{color:#1F5F3B}a:hover{color:#173D26}
+h1,h2,h3{font-family:"Noto Sans",system-ui,sans-serif;margin:0}
+p{margin:0}
+.fl-chip{position:absolute;top:0;right:12px;width:40px;height:80px;animation:flMove 24s linear infinite}
+@keyframes flMove{0%{transform:translateY(-100px);opacity:0}2%{opacity:1}4.00%{transform:translateY(-12px)}12.50%{transform:translateY(-12px)}16.50%{transform:translateY(74px)}25.00%{transform:translateY(74px)}29.00%{transform:translateY(160px)}37.50%{transform:translateY(160px)}41.50%{transform:translateY(246px)}50.00%{transform:translateY(246px)}54.00%{transform:translateY(332px)}62.50%{transform:translateY(332px)}66.50%{transform:translateY(418px)}75.00%{transform:translateY(418px)}79.00%{transform:translateY(504px)}87.50%{transform:translateY(504px)}91.50%{transform:translateY(590px)}98.50%{transform:translateY(590px);opacity:1}100%{transform:translateY(688px);opacity:0}}
+.fl-stn{animation:flStn 3s linear infinite}
+@keyframes flStn{0%,80%,100%{box-shadow:0 0 0 0 rgba(224,180,76,0)}5%,72%{box-shadow:0 0 0 4px rgba(224,180,76,.85)}}
+.fl-door{animation:flDoor 2s ease-in-out infinite}
+@keyframes flDoor{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.fl-paused .fl-chip,.fl-paused .fl-stn,.fl-paused .fl-door{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.fl-chip,.fl-door{animation:none;display:none}.fl-stn{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-size: 16px; line-height: 1.55">
+
+<div style="background: #083A40; color: #C6DCDE; font-size: 13px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center">
+<span>Department of Hawaiian Home Lands · Modular Housing Program</span>
+<form role="search" style="display: flex; gap: 6px; align-items: center" onSubmit="{{noSubmit}}"><label for="site-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search this site</label><input id="site-search" type="search" placeholder="Search" style="font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid #2D6E76; background: #0E4F57; color: #FFFFFF; border-radius: 3px; width: 180px"></form>
+</div>
+</div>
+<header style="background: #FFFFFF; border-bottom: 1px solid #DCE2DE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #0E4F57">
+<img src="./assets/7451350d956d500ab214009464d3c1e6.png" alt="State of Hawaiʻi seal" width="76" height="76" style="width: 76px; height: 76px; flex-shrink: 0">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 800; line-height: 1.1">Department of Hawaiian Home Lands</span><span style="font-size: 14px; color: #4A5654; font-style: italic">Established by Prince Kūhiō &amp; the U.S. Congress</span></span>
+</a>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 14px">
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; color: #4A5654; text-align: right"><strong style="color: #1F5F3B; font-size: 16px">DHHL Modular Housing Program</strong><span>Powered by</span></span>
+<img src="./assets/6385fc0877462285f520a59f07a1e28e.png" alt="Fading West Pacific" width="168" height="53" style="width: 168px; height: auto">
+</div>
+</div>
+</header>
+<nav aria-label="Main" style="background: #0E4F57">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap">
+<a href="Mission.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">The Mission</a>
+<a href="Main.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">Cost &amp; Improvements</a>
+<a href="Factory.dc.html" aria-current="page" style="padding: 16px 20px; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; border-bottom: 4px solid #E0B44C">Factory Planning</a>
+<a href="Homes.dc.html" style="padding: 16px 20px; color: #E0EEEF; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 4px solid transparent">Home Designs</a>
+</div>
+</nav>
+
+
+<section style="position: relative; overflow: hidden; background: #1F4A2E; color: #FFFFFF; min-height: 600px; display: flex; align-items: flex-end">
+<img src="./assets/cdc61514f57419e08199886fd5559d99.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(10, 38, 30, 0.6)"></div>
+<div style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A9D3B2">Future factory layout &amp; planning</p>
+<p style="font-size: 22px; font-weight: 700; color: #E0B44C">DHHL: Powered by Fading West Pacific</p>
+<h1 style="font-size: 56px; line-height: 1.05; font-weight: 800; max-width: 900px; text-shadow: 0 2px 16px rgba(0,0,0,0.4)">World-class systems, powered by a local union workforce.</h1>
+<p style="font-size: 20px; color: #EAF3EC; max-width: 720px">A DHHL-owned plant at Kalaeloa, Oʻahu, managed by Fading West Pacific, moves homebuilding indoors: steady work for local crews, homes built to island conditions, and shorter trips from factory to site.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 8px; font-size: 15px; color: #EAF3EC">
+<span><strong style="color: #FFFFFF">Site:</strong> Kalaeloa, Oʻahu</span>
+<span><strong style="color: #FFFFFF">Footprint:</strong> 30,000 sq ft (100′ × 300′)</span>
+<span><strong style="color: #FFFFFF">Production start:</strong> January 2028</span>
+<span><strong style="color: #FFFFFF">Startup budget:</strong> $20M</span>
+<span><strong style="color: #FFFFFF">3-year output:</strong> 600 homes</span>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #FBFAF6 0%, #E9F1EE 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1F5F3B">An island factory, built for island homes</p>
+<h2 style="font-size: 40px; font-weight: 800; line-height: 1.1">Factory production at a glance</h2>
+<p style="font-size: 18px; color: #4A5654">Owned by DHHL and managed by Fading West Pacific at Kalaeloa, Oʻahu.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #1F5F3B; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">Total budget</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.1; color: #0E4F57">$20M</span>
+<span style="font-size: 15px; color: #39433F">$19,975,000 Phase 1 launch budget (8 stations) · $49.9M through full production (18 stations)</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #1F5F3B; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">Factory ownership</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.1; color: #0E4F57">DHHL-owned</span>
+<span style="font-size: 15px; color: #39433F">Production facility in Kalaeloa, Oʻahu</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #1F5F3B; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">Workforce</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.1; color: #0E4F57">Local union</span>
+<span style="font-size: 15px; color: #39433F">Staffed by a local Hawaiian union workforce</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #1F5F3B; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">Management</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.1; color: #0E4F57">Fading West Pacific</span>
+<span style="font-size: 15px; color: #39433F">A subsidiary of Fading West Development, using its award-winning LEAN production management system</span>
+<span style="font-size: 14px; font-weight: 700; color: #1F5F3B; background: #E1EFE3; padding: 6px 10px; border-radius: 4px; align-self: flex-start">Saves up to $15M by using the existing Fading West platform instead of starting from scratch</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #E0B44C; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">Three-year output</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.1; color: #0E4F57">600 homes</span>
+<span style="font-size: 15px; color: #39433F">Year 1: 150 · Year 2: 200 · Year 3: 250</span>
+<div style="display: flex; gap: 6px; margin-top: 4px" aria-label="Year 1: 150 homes, Year 2: 200 homes, Year 3: 250 homes">
+<div style="flex: 150 1 0; display: flex; flex-direction: column; gap: 4px"><div style="height: 10px; background: #9CC7A4; border-radius: 2px"></div><span style="font-size: 13px; color: #4A5654">Y1 · 150</span></div>
+<div style="flex: 200 1 0; display: flex; flex-direction: column; gap: 4px"><div style="height: 10px; background: #4C8A5A; border-radius: 2px"></div><span style="font-size: 13px; color: #4A5654">Y2 · 200</span></div>
+<div style="flex: 250 1 0; display: flex; flex-direction: column; gap: 4px"><div style="height: 10px; background: #1F5F3B; border-radius: 2px"></div><span style="font-size: 13px; color: #4A5654">Y3 · 250</span></div>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #E0B44C; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">Lower-cost homes</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.1; color: #0E4F57">16–24%</span>
+<span style="font-size: 15px; color: #39433F">Cost reduction from an optimized production system</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #1F5F3B; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5654">Production start</span>
+<span style="font-size: 36px; font-weight: 800; line-height: 1.1; color: #0E4F57">January 2028</span>
+<span style="font-size: 15px; color: #39433F">First modular units produced</span>
+</div>
+</div>
+</div>
+</section>
+
+<div data-mhs="line"></div>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #F6F0E3 0%, #FCFAF5 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 style="font-size: 40px; font-weight: 800; line-height: 1.1">See the factory: digital fly-through and drone footage</h2>
+<p style="font-size: 18px; color: #4A5654">A walk from the site entrance through the finishing shop: truck staging, the two drive-through finishing lines, roofing, flashing and final QC, and finished homes heading out.</p>
+</div>
+<span style="font-size: 14px; font-weight: 600; color: #4A5654">1 min 40 sec · no audio</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #0E4F57; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9">
+<video src="./assets/factory-tour.mp4" poster="./assets/81bab346ff90534f913de60b4e53dfea.jpg" controls="{{ true }}" preload="metadata" playsInline="{{ true }}" aria-label="Fly-through video of the proposed DHHL finishing shop and factory site" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
+</div>
+<figcaption style="font-size: 15px; color: #4A5654"><strong style="color: #0E4F57">Digital fly-through:</strong> the proposed Kalaeloa finishing shop.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="aspect-ratio: 16 / 9; border-radius: 6px; border: 2px dashed #8A9A96; background: repeating-linear-gradient(45deg, #EEF2EF 0 12px, #E4EAE6 12px 14px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #4A5654; font-size: 15px; font-weight: 600">[Factory drone footage: video to come]</div>
+<figcaption style="font-size: 15px; color: #4A5654"><strong style="color: #0E4F57">Drone footage:</strong> the proven Fading West factory in operation.</figcaption>
+</figure>
+</div>
+<figure style="margin: 0; position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 21 / 9; background: #0E4F57">
+<img src="./assets/4045e6c4b9f5d0320bfa2ecc028bc126.jpg" alt="A tug guides a barge loaded with white-wrapped Fading West home modules into harbor on Oʻahu at dusk, with a full moon rising, palm trees and Ko Olina towers in the background" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 58%">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 28px 22px; background: linear-gradient(180deg, rgba(9,58,64,0) 0%, rgba(9,58,64,0.85) 100%); color: #FFFFFF; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #E0B44C">ALREADY PROVEN</span><strong style="font-size: 24px; line-height: 1.2">Fading West homes arriving by barge on Oʻahu</strong><span style="font-size: 15px; color: #D5E6E7">Homes built in Buena Vista, Colorado are already being shipped to the islands and set for DHHL beneficiaries.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #EEF4EF 0%, #F9F7F0 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 style="font-size: 40px; font-weight: 800; line-height: 1.1">Inside the finishing shop</h2>
+<p style="font-size: 18px; color: #4A5654">Renderings of the proposed Kalaeloa facility, where island crews finish each home before it ships.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<figure style="margin: 0; flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="./assets/87f4e22a28917fa157b5c3b8318fc519.jpg" alt="Rendering of the finishing shop interior: crews on scaffolding install wood siding on a module at a numbered station under a white fabric dome" style="display: block; width: 100%; height: 400px; object-fit: cover; border-radius: 6px">
+<figcaption style="font-size: 15px; color: #4A5654">Crews install siding and exterior finishes at numbered stations along the line.</figcaption>
+</figure>
+<figure style="margin: 0; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="./assets/953956a52a23892d6ff0821eb85e7110.jpg" alt="Rendering of finished modules with lap siding, board-and-batten and metal roofs inside the dome, with green mountains visible through the open end" style="display: block; width: 100%; height: 400px; object-fit: cover; border-radius: 6px">
+<figcaption style="font-size: 15px; color: #4A5654">Modules get their siding, trim and roofing before they leave the shop.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #FBFAF6 0%, #E9F1EE 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<h2 style="font-size: 40px; font-weight: 800; line-height: 1.1">8-station finishing shop floor layout</h2>
+<p style="font-size: 18px; color: #4A5654">A 100′ × 300′ building (30,000 sq ft) with two lines of eight finishing stations running the length of the floor. Modules come off the trailers and move through the stations on the floor, which saves building platforms. Offices, tools and equipment run down the left side, and materials come in on the right. The second line shows how production expands toward full production at 18 stations. Conceptual layout, not to scale.</p>
+</div>
+<button type="button" onClick="{{toggleFlow}}" aria-pressed="{{flowPausedP}}" style="min-height: 44px; padding: 10px 18px; border-radius: 4px; border: 2px solid #0E4F57; background: #FFFFFF; color: #0E4F57; font-weight: 700; font-size: 15px; cursor: pointer">{{flowLabel}}</button>
+</div>
+<div style="overflow-x: auto; border-radius: 6px">
+<div class="{{flowClass}}" role="img" aria-label="Animated floor layout of a 100 by 300 foot finishing shop: two parallel lines of eight finishing stations each. Modules come off the trailers at the receiving door, move down the floor through stations 1 to 8, and leave at the shipping door. Offices, tools and equipment run along the left wall; material laydown and material doors are on the right." style="min-width: 900px; display: flex; flex-direction: column; gap: 12px; border: 3px solid #0E4F57; border-radius: 6px; padding: 16px; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #4A5654"><span>← 100′ wide →</span><span>Building length: 300′ · 30,000 sq ft</span></div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #0E4F57; color: #FFFFFF; border-radius: 4px; padding: 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.08em"><span class="fl-door" style="display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></span>MODULES IN<span style="font-weight: 500; letter-spacing: 0; color: #C6DCDE">· off the trailer, onto the floor</span></div>
+<div style="display: flex; gap: 16px; align-items: stretch">
+<div style="flex: 0 0 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: repeating-linear-gradient(45deg, #EDE6D6 0 8px, #E4DAC4 8px 10px); border: 2px dashed #8A6410; border-radius: 4px; padding: 12px 6px; text-align: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 800; letter-spacing: .08em; color: #5C4208">OFFICES · TOOLS · EQUIPMENT</span><span style="font-size: 11px; font-weight: 600; color: #5C4208; line-height: 1.25">~20′ along the left wall</span></div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="text-align: center; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #0B4A4D; padding-bottom: 6px">LINE 1</div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px">
+<div class="fl-stn" style="animation-delay: 0.72s; height: 56px; display: flex; align-items: center; gap: 12px; background: #D9F1F3; border: 2px solid #0E7C86; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E7C86; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #0B4A4D">Station 1</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #0E7C86"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 0.72s; height: 56px; display: flex; align-items: center; gap: 12px; background: #D9F1F3; border: 2px solid #0E7C86; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E7C86; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #0B4A4D">Station 2</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #0E7C86"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 0.72s; height: 56px; display: flex; align-items: center; gap: 12px; background: #D9F1F3; border: 2px solid #0E7C86; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E7C86; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #0B4A4D">Station 3</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #0E7C86"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 0.72s; height: 56px; display: flex; align-items: center; gap: 12px; background: #D9F1F3; border: 2px solid #0E7C86; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E7C86; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #0B4A4D">Station 4</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #0E7C86"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 0.72s; height: 56px; display: flex; align-items: center; gap: 12px; background: #D9F1F3; border: 2px solid #0E7C86; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E7C86; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #0B4A4D">Station 5</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #0E7C86"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 0.72s; height: 56px; display: flex; align-items: center; gap: 12px; background: #D9F1F3; border: 2px solid #0E7C86; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E7C86; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">6</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #0B4A4D">Station 6</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #0E7C86"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 0.72s; height: 56px; display: flex; align-items: center; gap: 12px; background: #D9F1F3; border: 2px solid #0E7C86; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E7C86; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">7</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #0B4A4D">Station 7</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #0E7C86"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 0.72s; height: 56px; display: flex; align-items: center; gap: 12px; background: #D9F1F3; border: 2px solid #0E7C86; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #0E7C86; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">8</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #0B4A4D">Station 8</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div class="fl-chip" aria-hidden="true" style="animation-delay: 0.0s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0E7C86; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #0E7C86">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -3.0s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0E7C86; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #0E7C86">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -6.0s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0E7C86; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #0E7C86">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -9.0s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0E7C86; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #0E7C86">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -12.0s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0E7C86; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #0E7C86">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -15.0s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0E7C86; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #0E7C86">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -18.0s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0E7C86; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #0E7C86">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -21.0s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0E7C86; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #0E7C86">MODULE</span></div></div>
+</div></div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="text-align: center; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #24521F; padding-bottom: 6px">LINE 2</div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px">
+<div class="fl-stn" style="animation-delay: 2.22s; height: 56px; display: flex; align-items: center; gap: 12px; background: #E3F2DF; border: 2px solid #3F8F3A; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #3F8F3A; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #24521F">Station 1</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #3F8F3A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 2.22s; height: 56px; display: flex; align-items: center; gap: 12px; background: #E3F2DF; border: 2px solid #3F8F3A; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #3F8F3A; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #24521F">Station 2</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #3F8F3A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 2.22s; height: 56px; display: flex; align-items: center; gap: 12px; background: #E3F2DF; border: 2px solid #3F8F3A; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #3F8F3A; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #24521F">Station 3</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #3F8F3A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 2.22s; height: 56px; display: flex; align-items: center; gap: 12px; background: #E3F2DF; border: 2px solid #3F8F3A; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #3F8F3A; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #24521F">Station 4</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #3F8F3A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 2.22s; height: 56px; display: flex; align-items: center; gap: 12px; background: #E3F2DF; border: 2px solid #3F8F3A; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #3F8F3A; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #24521F">Station 5</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #3F8F3A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 2.22s; height: 56px; display: flex; align-items: center; gap: 12px; background: #E3F2DF; border: 2px solid #3F8F3A; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #3F8F3A; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">6</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #24521F">Station 6</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #3F8F3A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 2.22s; height: 56px; display: flex; align-items: center; gap: 12px; background: #E3F2DF; border: 2px solid #3F8F3A; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #3F8F3A; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">7</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #24521F">Station 7</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div aria-hidden="true" style="height: 22px; display: flex; justify-content: center; color: #3F8F3A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></div>
+<div class="fl-stn" style="animation-delay: 2.22s; height: 56px; display: flex; align-items: center; gap: 12px; background: #E3F2DF; border: 2px solid #3F8F3A; border-radius: 4px; padding: 0 64px 0 14px; box-sizing: border-box"><span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #3F8F3A; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">8</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700; color: #24521F">Station 8</span><span style="font-size: 12px; color: #5E6866">[Scope TBD]</span></span></div>
+<div class="fl-chip" aria-hidden="true" style="animation-delay: -1.5s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #3F8F3A; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3F8F3A">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -4.5s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #3F8F3A; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3F8F3A">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -7.5s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #3F8F3A; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3F8F3A">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -10.5s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #3F8F3A; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3F8F3A">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -13.5s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #3F8F3A; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3F8F3A">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -16.5s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #3F8F3A; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3F8F3A">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -19.5s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #3F8F3A; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3F8F3A">MODULE</span></div></div><div class="fl-chip" aria-hidden="true" style="animation-delay: -22.5s"><div style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #3F8F3A; border-radius: 3px; box-shadow: 0 6px 16px rgba(11,62,69,.28); display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #3F8F3A">MODULE</span></div></div>
+</div></div>
+<div style="flex: 0 0 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: repeating-linear-gradient(45deg, #EDE6D6 0 8px, #E4DAC4 8px 10px); border: 2px dashed #8A6410; border-radius: 4px; padding: 12px 6px; text-align: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 800; letter-spacing: .08em; color: #5C4208">MATERIAL LAYDOWN</span><span style="font-size: 11px; font-weight: 600; color: #5C4208; line-height: 1.25">Material doors on the right side</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #0E4F57; color: #FFFFFF; border-radius: 4px; padding: 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.08em"><span class="fl-door" style="display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></span>MODULES OUT<span style="font-weight: 500; letter-spacing: 0; color: #C6DCDE">· onto trailers at the outside pad</span></div>
+</div>
+</div>
+<p style="font-size: 14px; color: #4A5654">Animation is illustrative: station times and line speed are not to scale. Station scopes are being finalized. [Takt time TBD]</p>
+</div>
+</section>
+
+<section aria-labelledby="staffing-title" style="padding: 80px 0; background: linear-gradient(180deg, #F6F0E3 0%, #FCFAF5 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1F5F3B">Staffing plan</p>
+<h2 id="staffing-title" style="font-size: 40px; font-weight: 800; line-height: 1.1">Who runs the line</h2>
+<p style="font-size: 18px; color: #4A5654">A local Hawaiian union workforce staffs the finishing stations, with Fading West Pacific managing production. The team grows from 35 at launch to 131 at full production.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px"><div style="background: #0E4F57; color: #FFFFFF; border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 40px; font-weight: 800; line-height: 1">35</span><span style="font-size: 15px; color: #C6DCDE">staff at the Phase 1 launch (8 stations)</span></div><div style="background: #0E4F57; color: #FFFFFF; border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 40px; font-weight: 800; line-height: 1">131</span><span style="font-size: 15px; color: #C6DCDE">staff at full production (18 stations)</span></div><div style="background: #0E4F57; color: #FFFFFF; border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 40px; font-weight: 800; line-height: 1">114</span><span style="font-size: 15px; color: #C6DCDE">union production jobs at full production</span></div></div>
+<div style="overflow-x: auto; background: #FFFFFF; border-radius: 6px; border: 1px solid #DEDFD9">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="background: #0E4F57; color: #FFFFFF"><th scope="col" style="padding: 12px 16px; text-align: left">Role</th><th scope="col" style="padding: 12px 16px; text-align: left">Phase 1 · 8 stations</th><th scope="col" style="padding: 12px 16px; text-align: left">Full production · 18 stations</th></tr></thead>
+<tbody><tr style="background: #EEF2EF; font-weight: 700; border-top: 1px solid #DEDFD9"><th scope="rowgroup" style="padding: 12px 16px; text-align: left">Administration &amp; office</th><td style="padding: 10px 16px">4</td><td style="padding: 10px 16px">13</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Office support &amp; IT</th><td style="padding: 10px 16px">1</td><td style="padding: 10px 16px">2</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Engineering &amp; design</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">1</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Supply chain</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">2</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Human resources</th><td style="padding: 10px 16px">1</td><td style="padding: 10px 16px">1</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Project managers</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">2</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Accounting</th><td style="padding: 10px 16px">1</td><td style="padding: 10px 16px">2</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Quality &amp; safety manager</th><td style="padding: 10px 16px">1</td><td style="padding: 10px 16px">1</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Training &amp; continuous improvement</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">1</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Information technology</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">1</td></tr><tr style="background: #EEF2EF; font-weight: 700; border-top: 1px solid #DEDFD9"><th scope="rowgroup" style="padding: 12px 16px; text-align: left">Plant management</th><td style="padding: 10px 16px">2</td><td style="padding: 10px 16px">4</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Plant manager</th><td style="padding: 10px 16px">1</td><td style="padding: 10px 16px">1</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Plant director</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">1</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Maintenance</th><td style="padding: 10px 16px">1</td><td style="padding: 10px 16px">2</td></tr><tr style="background: #EEF2EF; font-weight: 700; border-top: 1px solid #DEDFD9"><th scope="rowgroup" style="padding: 12px 16px; text-align: left">Production (union)</th><td style="padding: 10px 16px">29</td><td style="padding: 10px 16px">114</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Production manager</th><td style="padding: 10px 16px">1</td><td style="padding: 10px 16px">1</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Production supervisor</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">1</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Material handling</th><td style="padding: 10px 16px">1</td><td style="padding: 10px 16px">4</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Station leads</th><td style="padding: 10px 16px">8</td><td style="padding: 10px 16px">18</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Production 2</th><td style="padding: 10px 16px">9</td><td style="padding: 10px 16px">36</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500; padding-left: 32px">Production 3</th><td style="padding: 10px 16px">10</td><td style="padding: 10px 16px">54</td></tr><tr style="border-top: 3px solid #0E4F57; font-weight: 800; font-size: 17px"><th scope="row" style="padding: 12px 16px; text-align: left">Total factory staff</th><td style="padding: 10px 16px">35</td><td style="padding: 10px 16px">131</td></tr></tbody>
+</table>
+</div>
+<p style="font-size: 14px; color: #4A5654">Headcount from the DHHL factory budget (ramp to full production, 11/30/2026).</p>
+</div>
+</section>
+
+<section aria-labelledby="quality-title" style="padding: 80px 0; background: linear-gradient(180deg, #EEF4EF 0%, #F9F7F0 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1F5F3B">Quality program</p>
+<h2 id="quality-title" style="font-size: 40px; font-weight: 800; line-height: 1.1">Quality built in, before the home ever ships</h2>
+<p style="font-size: 18px; color: #4A5654">Every home is checked at every step on the line and approved by a third party in the factory, so building on site keeps moving.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #E0B44C; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #0E4F57; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+<span style="font-size: 40px; font-weight: 800; line-height: 1; color: #0E4F57">300+</span>
+<strong style="font-size: 17px">Inspections per home</strong>
+<span style="font-size: 15px; color: #39433F">Every home goes through more than 300 inspections before it leaves the factory.</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #E0B44C; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #0E4F57; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M9 14l-2 7 5-3 5 3-2-7"></path><path d="M10 9l1.5 1.5L14.5 7.5"></path></svg></span>
+<span style="font-size: 40px; font-weight: 800; line-height: 1; color: #0E4F57">3rd-party</span>
+<strong style="font-size: 17px">Approved before arrival</strong>
+<span style="font-size: 15px; color: #39433F">Homes are approved by a third party before they arrive on site, so there’s no work stoppage for on-site inspections.</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 6px solid #E0B44C; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #0E4F57; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></span>
+<span style="font-size: 40px; font-weight: 800; line-height: 1; color: #0E4F57">50%</span>
+<strong style="font-size: 17px">Faster than site-built</strong>
+<span style="font-size: 15px; color: #39433F">The time to build a home is cut in half compared with a site-built home.</span>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="font-size: 20px; font-weight: 800">Build timeline, side by side</h3>
+<div role="img" aria-label="Build timeline comparison: a factory-built home takes about half the time of a site-built home." style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700"><span>Site-built home</span><span style="color: #7A3A12">100%</span></div>
+<div style="height: 30px; border-radius: 4px; background: repeating-linear-gradient(135deg, #E9C8B0 0 10px, #F5E6D8 10px 20px); border: 1px solid #D9A273"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; width: 50%; min-width: 200px"><span>Factory-built home</span><span style="color: #1F5F3B">50%</span></div>
+<div style="height: 30px; width: 50%; border-radius: 4px; background: #1F5F3B"></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700; color: #39433F">What the factory takes out of the schedule:</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: #F5E6D8; color: #7A3A12"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Waiting for materials</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: #F5E6D8; color: #7A3A12"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Scheduling trades and subs</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: #F5E6D8; color: #7A3A12"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Stopping for on-site inspections</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: #F5E6D8; color: #7A3A12"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Weather delays</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="budget-title" style="padding: 80px 0; background: linear-gradient(180deg, #FBFAF6 0%, #E9F1EE 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1F5F3B">Factory build budget</p>
+<h2 id="budget-title" style="font-size: 40px; font-weight: 800; line-height: 1.1">From an 8-station launch to full production</h2>
+<p style="font-size: 18px; color: #4A5654">The factory opens with eight finishing stations, then adds ten more to reach full production at 18 stations.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px"><div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 4px solid #1F5F3B; border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #4A5654; text-transform: uppercase">Phase 1 launch</span><span style="font-size: 36px; font-weight: 800; color: #0E4F57; line-height: 1.1">$19,975,000</span><span style="font-size: 15px; color: #39433F">8 finishing stations, opening January 2028</span></div><div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 4px solid #8A6410; border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #4A5654; text-transform: uppercase">Full production</span><span style="font-size: 36px; font-weight: 800; color: #0E4F57; line-height: 1.1">$29,950,000</span><span style="font-size: 15px; color: #39433F">Final 10 stations</span></div><div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-top: 4px solid #0E4F57; border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #4A5654; text-transform: uppercase">Total build-out</span><span style="font-size: 36px; font-weight: 800; color: #0E4F57; line-height: 1.1">$49,925,000</span><span style="font-size: 15px; color: #39433F">18 stations at full production</span></div></div>
+<div style="overflow-x: auto; background: #FFFFFF; border-radius: 6px; border: 1px solid #DEDFD9"><table style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px"><thead><tr style="background: #0E4F57; color: #FFFFFF"><th scope="col" style="padding: 12px 16px; text-align: left">Item</th><th scope="col" style="padding: 12px 16px; text-align: left">Phase 1 · 8 stations</th><th scope="col" style="padding: 12px 16px; text-align: left">Final 10 stations</th><th scope="col" style="padding: 12px 16px; text-align: left">Total · 18 stations</th></tr></thead><tbody><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Sprung structure (building)</th><td style="padding: 10px 16px">$3,500,000</td><td style="padding: 10px 16px">$4,500,000</td><td style="padding: 10px 16px; font-weight: 600">$8,000,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Site prep</th><td style="padding: 10px 16px">$4,000,000</td><td style="padding: 10px 16px">$3,500,000</td><td style="padding: 10px 16px; font-weight: 600">$7,500,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Office setup</th><td style="padding: 10px 16px">$150,000</td><td style="padding: 10px 16px">$250,000</td><td style="padding: 10px 16px; font-weight: 600">$400,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Model unit set and stage</th><td style="padding: 10px 16px">$475,000</td><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px; font-weight: 600">$475,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Setup &amp; equipment</th><td style="padding: 10px 16px">$2,750,000</td><td style="padding: 10px 16px">$10,800,000</td><td style="padding: 10px 16px; font-weight: 600">$13,550,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Software &amp; licensing</th><td style="padding: 10px 16px">$100,000</td><td style="padding: 10px 16px">$150,000</td><td style="padding: 10px 16px; font-weight: 600">$250,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Start-up fees until opening</th><td style="padding: 10px 16px">$1,500,000</td><td style="padding: 10px 16px">$750,000</td><td style="padding: 10px 16px; font-weight: 600">$2,250,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Fading West licensing launch fee</th><td style="padding: 10px 16px">$7,500,000</td><td style="padding: 10px 16px">$10,000,000</td><td style="padding: 10px 16px; font-weight: 600">$17,500,000</td></tr><tr style="border-top: 3px solid #0E4F57; font-weight: 800; font-size: 16px"><th scope="row" style="padding: 12px 16px; text-align: left">Total factory budget</th><td style="padding: 10px 16px">$19,975,000</td><td style="padding: 10px 16px">$29,950,000</td><td style="padding: 10px 16px">$49,925,000</td></tr></tbody></table></div>
+<details style="background: #FFFFFF; border: 1px solid #DEDFD9; border-radius: 6px; padding: 0 20px">
+<summary style="cursor: pointer; padding: 16px 0; font-weight: 700; color: #0E4F57; min-height: 24px">Setup &amp; equipment detail</summary>
+<div style="padding-bottom: 20px"><div style="overflow-x: auto; background: #FFFFFF; border-radius: 6px; border: 1px solid #DEDFD9"><table style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px"><thead><tr style="background: #0E4F57; color: #FFFFFF"><th scope="col" style="padding: 12px 16px; text-align: left">Item</th><th scope="col" style="padding: 12px 16px; text-align: left">Phase 1 · 8 stations</th><th scope="col" style="padding: 12px 16px; text-align: left">Final 10 stations</th><th scope="col" style="padding: 12px 16px; text-align: left">Total · 18 stations</th></tr></thead><tbody><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Compressors</th><td style="padding: 10px 16px">$350,000</td><td style="padding: 10px 16px">$500,000</td><td style="padding: 10px 16px; font-weight: 600">$850,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Trailers, trucks &amp; lifts</th><td style="padding: 10px 16px">$1,500,000</td><td style="padding: 10px 16px">$500,000</td><td style="padding: 10px 16px; font-weight: 600">$2,000,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Safety equipment</th><td style="padding: 10px 16px">$75,000</td><td style="padding: 10px 16px">$200,000</td><td style="padding: 10px 16px; font-weight: 600">$275,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Production stations</th><td style="padding: 10px 16px">$150,000</td><td style="padding: 10px 16px">$1,850,000</td><td style="padding: 10px 16px; font-weight: 600">$2,000,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Glue system</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">$500,000</td><td style="padding: 10px 16px; font-weight: 600">$500,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Cranes</th><td style="padding: 10px 16px">—</td><td style="padding: 10px 16px">$750,000</td><td style="padding: 10px 16px; font-weight: 600">$750,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Material handling equipment</th><td style="padding: 10px 16px">$150,000</td><td style="padding: 10px 16px">$1,750,000</td><td style="padding: 10px 16px; font-weight: 600">$1,900,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Supplies &amp; small tools</th><td style="padding: 10px 16px">$225,000</td><td style="padding: 10px 16px">$3,250,000</td><td style="padding: 10px 16px; font-weight: 600">$3,475,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Racking &amp; storage</th><td style="padding: 10px 16px">$200,000</td><td style="padding: 10px 16px">$750,000</td><td style="padding: 10px 16px; font-weight: 600">$950,000</td></tr><tr style="border-top: 1px solid #E4E5E0"><th scope="row" style="padding: 10px 16px; text-align: left; font-weight: 500">Misc.</th><td style="padding: 10px 16px">$100,000</td><td style="padding: 10px 16px">$750,000</td><td style="padding: 10px 16px; font-weight: 600">$850,000</td></tr><tr style="border-top: 3px solid #0E4F57; font-weight: 800; font-size: 16px"><th scope="row" style="padding: 12px 16px; text-align: left">Total setup &amp; equipment</th><td style="padding: 10px 16px">$2,750,000</td><td style="padding: 10px 16px">$10,800,000</td><td style="padding: 10px 16px">$13,550,000</td></tr></tbody></table></div></div>
+</details>
+<p style="font-size: 14px; color: #4A5654">Source: DHHL factory budget, ramp to full production (11/30/2026).</p>
+</div>
+</section>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #F6F0E3 0%, #FCFAF5 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-size: 32px; font-weight: 800; line-height: 1.15">Capacity plan</h2>
+<div style="overflow-x: auto; background: #FFFFFF; border-radius: 6px; border: 1px solid #DEDFD9">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="text-align: left; background: #E8EBE6"><th style="padding: 14px 20px">Metric</th><th style="padding: 14px 20px">Year 1</th><th style="padding: 14px 20px">Year 2</th><th style="padding: 14px 20px">Year 3</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #E4E5E0; font-weight: 700;"><td style="padding: 14px 20px; font-weight: 600">Homes per year</td><td style="padding: 14px 20px">150</td><td style="padding: 14px 20px">200</td><td style="padding: 14px 20px">250</td></tr>
+<tr style="border-top: 1px solid #E4E5E0;"><td style="padding: 14px 20px; font-weight: 600">Cumulative homes</td><td style="padding: 14px 20px">150</td><td style="padding: 14px 20px">350</td><td style="padding: 14px 20px">600</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size: 15px; color: #4A5654">The plant is designed to grow to full production at 18 stations if DHHL wants more volume.</p>
+<div style="background: #FFFFFF; border: 1px solid #DEDFD9; border-left: 4px solid #0E4F57; border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 20px; font-weight: 800">Management fee structure</h3><span style="font-size: 15px; color: #39433F">How Fading West Pacific is paid to launch and manage the DHHL-owned factory.</span><ul style="list-style: none; margin: 0; padding: 0"><li style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid #E4E5E0"><span style="font-weight: 600">Fading West management fee</span><span style="color: #0E4F57; font-weight: 700">8%–12% of total unit costs</span></li><li style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid #E4E5E0"><span style="font-weight: 600">Fading West licensing launch fee</span><span style="color: #0E4F57; font-weight: 700">$7.5M at the 8-station launch · $10M for the final 10 stations</span></li><li style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid #E4E5E0"><span style="font-weight: 600">Software, accounting &amp; admin fee</span><span style="color: #0E4F57; font-weight: 700">2% of total unit costs</span></li><li style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid #E4E5E0"><span style="font-weight: 600">Architecture, design &amp; engineering fee</span><span style="color: #0E4F57; font-weight: 700">2% of total unit costs</span></li></ul></div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-size: 32px; font-weight: 800; line-height: 1.15">Site selection criteria</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="background: #FFFFFF; border-radius: 4px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5F3B" stroke-width="2.2" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><span><strong>Harbor access</strong>, short haul from plant to port for interisland shipping</span></li>
+<li style="background: #FFFFFF; border-radius: 4px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5F3B" stroke-width="2.2" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><span><strong>Road clearances</strong> wide enough for oversize module transport</span></li>
+<li style="background: #FFFFFF; border-radius: 4px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5F3B" stroke-width="2.2" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><span><strong>Industrial zoning</strong> with room for yard staging and expansion</span></li>
+<li style="background: #FFFFFF; border-radius: 4px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5F3B" stroke-width="2.2" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><span><strong>Local workforce</strong> within commuting distance, plus a training partner</span></li>
+<li style="background: #FFFFFF; border-radius: 4px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5F3B" stroke-width="2.2" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><span><strong>Hazard siting</strong> outside tsunami and flood zones</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<div data-mhs="timeline"></div>
+
+<section style="padding: 80px 0; background: linear-gradient(180deg, #FBFAF6 0%, #E9F1EE 100%); border-top: 1px solid rgba(14,79,87,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h2 style="font-size: 36px; font-weight: 800; line-height: 1.1">See the homes this line will build.</h2>
+<p style="font-size: 18px; color: #4A5654">Floor plans and flows designed for island living.</p>
+</div>
+<a href="Homes.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 4px; background: {{accent}}; color: #FFFFFF; font-weight: 600; text-decoration: none; font-size: 17px">View home designs
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+
+<footer style="background: #0E4F57; color: #D5E6E7; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">Contact</h3>
+<span>Main line: <a href="tel:+18086209500" style="color: inherit; font-weight: 700">(808) 620-9500</a></span>
+<span>Hours: Monday–Friday, 7:45am–4:30pm</span>
+<span>91-5420 Kapolei Parkway<br>Kapolei, HI 96707</span>
+<span>Building partner: Fading West Pacific</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">Links</h3>
+<a href="Mission.dc.html" style="color: #D5E6E7">The Mission</a>
+<a href="Main.dc.html" style="color: #D5E6E7">Cost &amp; Improvements</a>
+<a href="Factory.dc.html" style="color: #D5E6E7">Factory Planning</a>
+<a href="Homes.dc.html" style="color: #D5E6E7">Home Designs</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">About</h3>
+<span>The Modular Housing Program brings factory-built homes to Hawaiian home lands communities, built with partner Fading West Pacific, a subsidiary of Fading West Development.</span>
+</div>
+</div>
+<div style="border-top: 1px solid #2D6E76">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: #A9C9CC">
+<span>© 2026 Department of Hawaiian Home Lands</span>
+<span>Accessibility · Privacy</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F5F3B","options":["#1F5F3B","#0E4F57","#9C4A1A"]},"$preview":{"width":1440,"height":9200}}'>
+class Component extends DCLogic {
+renderVals() {
+const flowPaused = !!(this.state && this.state.flowPaused);
+return { accent: this.props.accent ?? '#1F5F3B', noSubmit: (e) => e.preventDefault(),
+  flowClass: flowPaused ? 'fl-paused' : '', flowLabel: flowPaused ? 'Play animation' : 'Pause animation', flowPausedP: flowPaused ? 'true' : 'false',
+  toggleFlow: () => this.setState({ flowPaused: !flowPaused }) };
+}
+}
+</script>
+</body>
+</html>
