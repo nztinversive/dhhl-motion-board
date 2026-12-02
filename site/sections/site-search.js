@@ -17,11 +17,26 @@
   }
 
   async function loadIndex() {
-    const motion = fetchText('./sections/mh-sections.js').then((source) => {
+    const motionSource = fetchText('./sections/mh-sections.js').catch(() => '');
+    const motion = motionSource.then((source) => {
       // The generated script stores its markup as a JSON object. Read it without executing it.
       const object = source.match(/\bconst HTML = (\{[\s\S]*?^\});/m);
       return object ? JSON.parse(object[1]) : {};
     }).catch(() => ({}));
+    // The configurator builds its model cards in script, so read the models from its data instead.
+    const models = motionSource.then((source) => {
+      const found = [];
+      const pattern = /\{ id: "([a-z]+)", name: "([^"]+)", beds: (\d+), baths: (\d+), sqft: (\d+)[\s\S]*?feats: \[([^\]]*)\][\s\S]*?colors: \[\["([a-z-]+)"/g;
+      for (const m of source.matchAll(pattern)) {
+        const [, id, name, beds, baths, sqft, feats, color] = m;
+        const body = `${beds} bedrooms, ${baths} baths, ${Number(sqft).toLocaleString('en-US')} sq ft factory home. `
+          + `${feats.replace(/"/g, '').split(',').map((f) => f.trim()).join('. ')}. Configure the exterior, roof and options.`;
+        found.push({ file: 'Homes.dc.html', name: 'Home Designs', heading: name, body,
+          href: `./Homes.dc.html#configure=${id}.${color}:~:text=${encodeURIComponent(name)}`,
+          headingKey: fold(name), bodyKey: fold(body) });
+      }
+      return found;
+    }).catch(() => []);
 
     const results = await Promise.allSettled(pages.map(async (page) => {
       const [source, sections] = await Promise.all([fetchText(page.file), motion]);
@@ -68,7 +83,7 @@
       });
     }));
 
-    const index = results.flatMap((result) => result.status === 'fulfilled' ? result.value : []);
+    const index = results.flatMap((result) => result.status === 'fulfilled' ? result.value : []).concat(await models);
     if (!index.length) throw new Error('Could not load site search');
     return index;
   }
@@ -85,6 +100,12 @@
       offset += character.length;
     }
     const match = key.indexOf(query);
+    if (match < 0) {
+      const plain = document.createElement('span');
+      plain.className = 'site-search-snippet';
+      plain.textContent = text.length > 125 ? text.slice(0, 125) + '…' : text;
+      return plain;
+    }
     const from = offsets[match];
     const to = offsets[match + query.length] ?? text.length;
     const start = Math.max(0, from - 45);
@@ -168,7 +189,7 @@
     function resultLink(entry, query) {
       const link = document.createElement('a');
       const fragment = encodeURIComponent(entry.heading).replace(/-/g, '%2D');
-      link.href = `./${entry.file}#:~:text=${fragment}`;
+      link.href = entry.href || `./${entry.file}#:~:text=${fragment}`;
       link.className = 'site-search-link';
       const page = document.createElement('span');
       page.className = 'site-search-page';
@@ -176,12 +197,16 @@
       const title = document.createElement('span');
       title.className = 'site-search-title';
       title.textContent = entry.heading;
+      // highlight the whole query when it appears as typed, otherwise its first word that does
+      const words = query.split(' ');
+      const hit = [query, ...words].find((word) => entry.bodyKey.includes(word));
       let matchingText = entry.body;
-      if (!entry.bodyKey.includes(query)) {
-        const label = entry.headingKey.includes(query) ? entry.heading : entry.name;
+      if (!hit) {
+        const label = words.some((word) => entry.headingKey.includes(word)) ? entry.heading : entry.name;
         matchingText = entry.body ? `${label} · ${entry.body}` : label;
       }
-      link.append(page, title, snippet(matchingText, query));
+      const highlight = [query, ...words].find((word) => fold(matchingText).includes(word)) || query;
+      link.append(page, title, snippet(matchingText, highlight));
       if (entry.file === currentFile) {
         link.addEventListener('click', (event) => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -208,11 +233,16 @@
       const request = revision;
       const entries = await index;
       if (request !== revision) return;
-      const matches = (entries || []).map((entry) => ({
-        entry,
-        rank: entry.headingKey === query ? 4 : entry.headingKey.includes(query) ? 3 :
-          entry.bodyKey.includes(query) ? 2 : fold(entry.name).includes(query) ? 1 : 0,
-      })).filter(({ rank }) => rank > 0).sort((a, b) => b.rank - a.rank);
+      // the exact phrase ranks first; otherwise every word must appear somewhere in the entry
+      const words = query.split(' ');
+      const matches = (entries || []).map((entry) => {
+        const all = `${entry.headingKey} ${entry.bodyKey} ${fold(entry.name)}`;
+        const phrase = entry.headingKey === query ? 4 : entry.headingKey.includes(query) ? 3 :
+          entry.bodyKey.includes(query) ? 2 : fold(entry.name).includes(query) ? 1 : 0;
+        const everyWord = words.length > 1 && words.every((word) => all.includes(word));
+        const inHeading = words.filter((word) => entry.headingKey.includes(word)).length;
+        return { entry, rank: phrase || (everyWord ? 0.5 + inHeading * 0.1 : 0) };
+      }).filter(({ rank }) => rank > 0).sort((a, b) => b.rank - a.rank);
       const shown = matches.slice(0, 8);
       panel.replaceChildren(...shown.map(({ entry }) => resultLink(entry, query)));
       if (!shown.length) {
