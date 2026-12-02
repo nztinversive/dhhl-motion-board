@@ -300,14 +300,13 @@
 
 /* matched to the site's own sections: 1200px column, 88px bands, 44px headings */
 .mhs.sec { padding: 88px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
-.mhs .mhs-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.mhs .mhs-inner { box-sizing: content-box; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 .mhs.sec-light { background: linear-gradient(180deg, #EEF4EF 0%, #F9F7F0 100%); border-top-color: rgba(14, 79, 87, .08); }
 .mhs .eyebrow { font-size: 14px; letter-spacing: .12em; margin-bottom: 12px; }
 .mhs .h2 { font-size: clamp(32px, 3.7vw, 44px); line-height: 1.1; }
 .mhs .lede { font-size: 18px; }
 @media (max-width: 600px) {
   .mhs.sec { padding: 56px 0; }
-  .mhs .mhs-inner { padding: 0 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mhs *, .mhs *::before, .mhs *::after { animation: none !important; transition: none !important; }
