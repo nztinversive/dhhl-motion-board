@@ -199,12 +199,12 @@ button { font: inherit; cursor: pointer; }
 .sec { position: relative; padding: clamp(28px, 5vw, 72px) clamp(20px, 5vw, 64px); }
 .sec-light {
   background: var(--white);
-  --fg: var(--mh-dark); --em: var(--mh-green); --tx: var(--mh-ink); --mu: var(--mh-gray);
+  --fg: var(--mh-dark); --tx: var(--mh-ink); --mu: var(--mh-gray);
   --ln: var(--mh-rule); --eb: var(--mh-bronze);
 }
 .sec-band, .sec-dark {
   color: var(--white);
-  --fg: var(--white); --em: var(--mh-mint); --tx: #dbe7e8; --mu: var(--mh-sub);
+  --fg: var(--white); --tx: #dbe7e8; --mu: var(--mh-sub);
   --ln: var(--mh-line); --eb: var(--mh-gold);
 }
 .sec-band { background: linear-gradient(180deg, var(--mh-band), var(--mh-dark)); }
@@ -218,7 +218,7 @@ button { font: inherit; cursor: pointer; }
   margin: 0; font-weight: 800; font-size: clamp(32px, 3.9vw, 52px); line-height: 1.08;
   letter-spacing: -.01em; text-wrap: balance; color: var(--fg); max-width: 22ch;
 }
-.h2 em { font-style: normal; color: var(--em); }
+.h2 em { font-style: normal; }
 .lede { margin: 16px 0 0; max-width: 62ch; font-size: 19px; line-height: 1.55; color: var(--tx); }
 .cap { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mu); }
 .sec-band .cap, .sec-dark .cap { color: var(--mh-mint); }
@@ -343,7 +343,7 @@ button { font: inherit; cursor: pointer; }
 /* ---------- 03 throttle ---------- */
 .console { container-type: inline-size; margin-top: 36px; display: grid; gap: 22px; }
 .th-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.th-homes { display: flex; align-items: baseline; gap: 12px; }
+.th-homes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .th-homes b { font-size: clamp(56px, 6.8vw, 84px); font-weight: 800; line-height: .95; color: var(--white); font-variant-numeric: tabular-nums; }
 .th-homes span { font-size: 17px; color: var(--mh-sub); }
 .th-pct { background: var(--mh-fill); border: 1px solid #2d6e76; border-radius: 4px; padding: 12px 18px; display: grid; gap: 2px; }
@@ -355,20 +355,30 @@ button { font: inherit; cursor: pointer; }
 .ticks button {
   position: absolute; top: 0; left: calc(var(--p) * 100%); transform: translateX(calc(var(--p) * -100%));
   border: 0; background: none; border-radius: 4px; padding: 6px 12px 8px; display: grid; gap: 1px; text-align: left;
-  font-family: var(--f-sans); color: var(--white); transition: background var(--t-ui);
+  font-family: var(--f-sans); color: var(--white); white-space: nowrap; transition: background var(--t-ui);
 }
 .ticks button b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ticks button span { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mh-mint); }
-.ticks button[data-set="100"] span { color: var(--mh-gold-pale); }
+.ticks button span.proj { color: var(--mh-gold-pale); }
 .ticks button.on { background: var(--white); box-shadow: inset 0 -4px 0 var(--mh-gold); }
 .ticks button.on b { color: var(--mh-teal); }
 .ticks button.on span { color: var(--mh-gray); }
-.belt { position: relative; height: 46px; background: var(--mh-fill); border-radius: 4px; overflow: hidden; }
-.belt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; border-top: 1px solid var(--mh-sub); opacity: .5; }
-.belt svg { position: absolute; bottom: 10px; left: 0; width: 34px; height: 26px; }
-.belt-cap { font-size: 13px; color: var(--mh-sub); margin-top: -12px; }
+.cbar-wrap { position: relative; padding: 28px 0; }
+.cbar { display: flex; height: 44px; background: rgba(255, 255, 255, .06); border-radius: 4px; overflow: hidden; }
+.cbar i { display: block; height: 100%; width: 0; transition: width 600ms var(--ease-out); }
+.cbar i + i { box-shadow: inset 2px 0 0 var(--mh-dark); }
+.cbar [data-k="mod"] { background: var(--mh-blue); }
+.cbar [data-k="transport"] { background: var(--mh-copper); }
+.cbar [data-k="site"] { background: var(--mh-ochre); }
+.cbar [data-k="finish"] { background: var(--mh-mint); }
+.cbar-mark { position: absolute; top: 20px; bottom: 20px; left: calc(var(--x) * 100%); border-left: 2px dashed var(--mh-gold-pale); }
+.cbar-mark span { position: absolute; right: 8px; white-space: nowrap; font-size: 12.5px; color: var(--mh-sub); }
+.cbar-mark span b { color: var(--white); font-weight: 700; }
+.cbar-mark.a span { top: -20px; }
+.cbar-mark.b span { bottom: -20px; }
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .metric { border: 1px solid var(--mh-line); border-radius: 4px; padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.metric > span:first-child i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; background: var(--c); }
 .metric > span:first-child { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mh-mint); }
 .metric b { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; color: var(--white); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .metric.hl b { color: var(--mh-gold); }
@@ -379,35 +389,29 @@ button { font: inherit; cursor: pointer; }
 @container (max-width: 420px) {
   .metrics { grid-template-columns: minmax(0, 1fr); }
   .ticks { height: 36px; }
-  .ticks button { padding: 5px 8px 7px; }
+  .ticks button { padding: 5px 7px 7px; }
+  .ticks button b { font-size: 14px; }
   .ticks button span { display: none; }
 }
-.wks { display: grid; gap: 5px; margin-top: 4px; }
-.wks div { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; font-size: 12px; color: var(--mh-sub); }
-.wks i { display: block; height: 8px; border-radius: 1px; background: var(--mh-gold); transition: width 300ms var(--ease-out); }
-.wks div:last-child i { background: var(--mh-line); }
 .chart-card { --edge: var(--mh-gold); }
 .chart-scroll { overflow-x: auto; }
 .chart { min-width: 520px; }
 .chart svg { display: block; width: 100%; height: auto; }
 .chart text { font-family: var(--f-sans); font-size: 12px; fill: var(--mh-gray); font-variant-numeric: tabular-nums; }
 .chart .grid { stroke: var(--mh-rule); stroke-width: 1; }
-.chart .base { fill: none; stroke: #6b7a7b; stroke-width: 2; stroke-dasharray: 5 4; }
-.chart .mod { fill: none; stroke: var(--mh-teal); stroke-width: 3; }
-.chart .gap { fill: var(--mh-mint); opacity: .4; }
-.chart .proj { fill: #f3f7f7; }
-.chart text.proj-l { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; fill: var(--mh-bronze); }
-.chart .cursor { stroke: #b8861f; stroke-width: 2; }
-.chart .pt-b { fill: var(--white); stroke: #6b7a7b; stroke-width: 2; }
-.chart .pt-m { fill: var(--mh-teal); stroke: var(--white); stroke-width: 2; }
-.chart .lbl-b { fill: var(--mh-gray); font-weight: 700; }
-.chart .lbl-m { fill: var(--mh-teal); font-weight: 700; }
+.chart .band { fill: var(--mh-gold-pale); opacity: .5; }
+.chart .col { fill: #c9dcdd; transition: fill 300ms; }
+.chart .col.proj { stroke: var(--mh-teal); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.chart .col.on { fill: var(--mh-teal); }
+.chart .val { font-weight: 700; fill: var(--mh-ink); }
+.chart text.foot { font-size: 11px; }
 .chart-title { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--mh-gray); }
 .chart-title b { color: var(--mh-teal); font-size: 17px; font-weight: 700; }
 .legend { display: flex; gap: 16px; align-items: center; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--mh-teal); }
 .legend i.d { border-top: 2px dashed #6b7a7b; }
+.legend i.band { width: 14px; height: 10px; border: 0; background: var(--mh-gold-pale); }
 
 /* ---------- 04 timeline + budget ---------- */
 .tl-wrap { margin-top: 36px; display: grid; gap: 12px; }
@@ -444,7 +448,7 @@ button { font: inherit; cursor: pointer; }
 .bud-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 .bud-head .eyebrow { color: var(--mh-bronze); }
 .bud-head h3 { margin: 0; font-weight: 800; font-size: clamp(24px, 2.8vw, 34px); color: var(--mh-dark); line-height: 1.12; max-width: 22ch; }
-.bud-head h3 em { font-style: normal; color: var(--mh-green); }
+.bud-head h3 em { font-style: normal; }
 .bud-total { margin-left: auto; text-align: right; display: grid; gap: 2px; }
 .bud-total b { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; color: var(--mh-teal); font-variant-numeric: tabular-nums; line-height: 1; }
 .bud-bar { display: flex; height: 44px; gap: 2px; background: #f3f7f7; border-radius: 4px; overflow: hidden; }
@@ -722,45 +726,50 @@ button { font: inherit; cursor: pointer; }
         <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>03 Throttle</span><span class="tools"><span class="dims" data-dims></span><button class="replay" type="button" data-replay="throttle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Replay</button></span></div>
         <div class="frame">
           <div class="sec sec-band">
-            <p class="eyebrow">Throughput</p>
-            <h2 class="h2">Grab the throttle. <em>Watch the economics move.</em></h2>
-            <p class="lede">Slide from 100 to 350 homes per year and the figures update live: savings, cost per home, and build time. 150, 250 and 350 are the modeled scenarios.</p>
+            <p class="eyebrow">The cost, stage by stage</p>
+            <h2 class="h2">Slide the cost of a home down.</h2>
+            <p class="lede">Each production stage takes cost out of a home. Move from the two model homes to the projected Hawaiʻi finishing factory and see where the savings come from.</p>
 
             <div class="console">
               <div class="th-top">
-                <div class="th-homes"><b id="thHomes">250</b><span>homes per year</span></div>
-                <div class="th-pct"><b id="thPct">19.6%</b><span>below site-built</span></div>
+                <div class="th-homes"><b id="thTotal">$633,954</b><span id="thSqft">per home · $396 per sq ft</span></div>
+                <div class="th-pct"><b id="thPct">−19%</b><span id="thPctLbl">vs. Stage 1</span></div>
               </div>
               <div class="slider">
-                <input type="range" id="thSlider" min="100" max="350" step="1" value="250" aria-label="Annual throughput, homes per year">
+                <input type="range" id="thSlider" min="1" max="4" step="1" value="4" aria-label="Production stage">
                 <div class="ticks">
-                  <button type="button" data-set="100" style="--p:0"><b>100</b><span>projected</span></button>
-                  <button type="button" data-set="150" style="--p:.2"><b>150</b><span>modeled</span></button>
-                  <button type="button" data-set="250" style="--p:.6" class="on"><b>250</b><span>modeled</span></button>
-                  <button type="button" data-set="350" style="--p:1"><b>350</b><span>modeled</span></button>
+                  <button type="button" data-set="1" style="--p:0"><b>Stage 1</b><span>Two model homes</span></button>
+                  <button type="button" data-set="2" style="--p:.3333"><b>Stage 2</b><span>22 pilot homes</span></button>
+                  <button type="button" data-set="3" style="--p:.6667"><b>Stage 3</b><span>40-home barge</span></button>
+                  <button type="button" data-set="4" style="--p:1" class="on"><b>Stage 4</b><span class="proj">Projected Q1 2028</span></button>
                 </div>
               </div>
-              <div class="belt" id="belt" aria-hidden="true"></div>
-              <p class="belt-cap">Line load: the belt runs denser and faster as throughput rises.</p>
+              <div class="cbar-wrap">
+                <div class="cbar" id="cbar" role="img" aria-label="Cost per home by part for the selected stage">
+                  <i data-k="mod"></i><i data-k="transport"></i><i data-k="site"></i><i data-k="finish"></i>
+                </div>
+                <div class="cbar-mark a" style="--x:.75" aria-hidden="true"><span><b>$600K</b> stick-built · 3 bed / 2 bath</span></div>
+                <div class="cbar-mark b" style="--x:.8375" aria-hidden="true"><span><b>$670K</b> stick-built · 4 bed / 3 bath</span></div>
+              </div>
               <div class="metrics">
-                <div class="metric hl"><span>Savings per home</span><b id="mSave">$124,740</b><span id="mSaveSub">vs. $636,000 site-built</span></div>
-                <div class="metric"><span>Total annual savings</span><b id="mAnnual">$31,184,890</b><span id="mAnnualSub">savings per home × 250 homes</span></div>
-                <div class="metric"><span>Home cost</span><b id="mCost">$511,260</b><span>modular-built home</span></div>
-                <div class="metric"><span>Build time</span><b id="mWeeks">9 weeks</b>
-                  <div class="wks"><div>Modular <i id="wkBar" style="width:37.5%"></i></div><div>Site-built <i style="width:100%"></i></div></div>
-                </div>
+                <div class="metric" style="--c:var(--mh-blue)"><span><i></i>Mod cost</span><b id="m-mod">$352,000</b><span id="d-mod">−$30,400 vs. Stage 1</span></div>
+                <div class="metric" style="--c:var(--mh-copper)"><span><i></i>Transportation</span><b id="m-transport">$69,943</b><span id="d-transport">−$69,151 vs. Stage 1</span></div>
+                <div class="metric" style="--c:var(--mh-ochre)"><span><i></i>Sitework</span><b id="m-site">$192,811</b><span id="d-site">−$68,151 vs. Stage 1</span></div>
+                <div class="metric" style="--c:var(--mh-mint)"><span><i></i>Hawaiʻi finish</span><b id="m-finish">$19,200</b><span id="d-finish">added at Stage 4</span></div>
               </div>
-              <div class="wcard chart-card"><div class="chart-title"><b>Cost per home across the throttle range</b><span class="legend"><span><i class="d"></i>Site-built baseline</span><span><i></i>Modular-built home</span></span></div>
-              <div class="chart-scroll"><div class="chart"><svg id="thChart" viewBox="0 0 600 250" role="img" aria-label="Line chart: the site-built baseline rises from about $582,000 at 100 homes (projected) and $600,000 at 150 homes to $674,160 at 350 homes, while the modular-built home stays near $511,000 to $513,000."></svg></div></div></div>
+              <div class="wcard chart-card">
+                <div class="chart-title"><b>Cost per home across the four stages</b><span class="legend"><span><i class="band"></i>Stick-built price range</span></span></div>
+                <div class="chart-scroll"><div class="chart"><svg id="thChart" viewBox="0 0 600 260" role="img" aria-label="Column chart of total cost per home: Stage 1 $782,456, Stage 2 $771,986, Stage 3 $641,882, Stage 4 projected $633,954, against a stick-built range of $600,000 to $670,000."></svg></div></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
       <aside class="notes" aria-label="Notes for Throttle">
-        <div class="note"><h3>Data</h3><p>150, 250 and 350 are the modeled scenarios from the live proposal. Between them the figures are interpolated linearly, as the current console does.</p></div>
-        <div class="note flag"><h3>100 homes is projected</h3><p>There is no modeled 100-home scenario. Its figures extend the 150&ndash;250 trend line ($582,000 baseline, $511,593 home cost, $70,407 saving, 11 weeks). Replace them with modeled numbers before this goes on the site.</p></div>
-        <div class="note"><h3>Motion</h3><p>On entry the slider sweeps 100 → 350 → 250 over 2.4s to show the range, then hands control to the visitor. The belt speed and spacing follow the throughput.</p></div>
-        <div class="note"><h3>New: cost chart</h3><p>The proposal showed only numbers. The chart makes the story visible: the site-built cost climbs with volume while modular holds near $511K, and the shaded gap is the saving per home.</p></div>
+        <div class="note"><h3>Numbers from the site</h3><p>Every figure is from the Cost &amp; Improvements page: stage totals, their parts, cost per sq ft, and the West Oʻahu stick-built prices. Stage 4 is projected for Q1 2028 and is labeled that way.</p></div>
+        <div class="note"><h3>Placement</h3><p>Belongs on Cost &amp; Improvements. It shows the same numbers as the stage tabs there ("The path to a lower-cost home"), so it should replace that section rather than sit beside it.</p></div>
+        <div class="note"><h3>Motion</h3><p>On entry it steps from Stage 1 to Stage 4, about 0.7s a stage: the bar parts shrink and the total counts down. Then the visitor takes over with the slider, the stage names or the arrow keys.</p></div>
+        <div class="note"><h3>A fair comparison</h3><p>The modular homes are about 1,600 sq ft (total ÷ cost per sq ft). The stick-built prices are for 1,110 and 1,685 sq ft homes, so the labels name both sizes.</p></div>
       </aside>
     </div>
 
@@ -963,136 +972,93 @@ button { font: inherit; cursor: pointer; }
     players.line = () => run(0);
   })();
 
-  /* ---------- 03 throttle ---------- */
+  /* ---------- 03 throttle: cost per home by stage (Cost & Improvements page) ---------- */
   (() => {
-    const pts = [
-      // 100 is projected: the 150-250 segment extended, not a modeled scenario
-      { h: 100, base: 582000, cost: 511593, save: 70407, annual: 7040700, wks: 10.5, pct: 12.1 },
-      { h: 150, base: 600000, cost: 511482, save: 88518, annual: 13277640, wks: 10, pct: 14.8 },
-      { h: 250, base: 636000, cost: 511260, save: 124740, annual: 31184890, wks: 9, pct: 19.6 },
-      { h: 350, base: 674160, cost: 512687, save: 161473, annual: 56515649, wks: 8, pct: 24.0 },
+    const ST = [
+      { n: 1, name: "Two model homes", mod: 382400, transport: 139094, site: 260962, finish: 0, total: 782456, sqft: 489 },
+      { n: 2, name: "22 pilot homes", mod: 382400, transport: 158134, site: 231452, finish: 0, total: 771986, sqft: 482 },
+      { n: 3, name: "40-home February barge", mod: 352000, transport: 83692, site: 206190, finish: 0, total: 641882, sqft: 401 },
+      { n: 4, name: "8-station HI finishing factory", mod: 352000, transport: 69943, site: 192811, finish: 19200, total: 633954, sqft: 396, projected: true },
     ];
-    const at = (h) => {
-      const i = h <= 150 ? 0 : h <= 250 ? 1 : 2;
-      const a = pts[i], b = pts[i + 1], t = (h - a.h) / (b.h - a.h);
-      const o = {};
-      for (const k of Object.keys(a)) o[k] = a[k] + (b[k] - a[k]) * t;
-      return o;
-    };
+    const KEYS = ["mod", "transport", "site", "finish"];
+    const MAX = 800000;
     const $ = (id) => document.getElementById(id);
-    const slider = $("thSlider"), ticks = [...document.querySelectorAll(".ticks button")];
+    const slider = $("thSlider"), ticks = [...document.querySelectorAll("#throttle .ticks button")];
+    const segs = Object.fromEntries([...document.querySelectorAll("#cbar i")].map((el) => [el.dataset.k, el]));
+    const signed$ = (v) => (v < 0 ? "−" : "+") + fmt$(Math.abs(v));
 
-    // chart
+    // column chart: total per stage against the stick-built range
     const svg = $("thChart"), NS = "http://www.w3.org/2000/svg";
-    const X = (h) => 70 + (h - 100) / 250 * 490;
-    const Y = (v) => 210 - (v - 480000) / 220000 * 190;
-    const mk = (tag, attrs, parent = svg) => {
+    const Y = (v) => 222 - v / MAX * 196;
+    const mk = (tag, attrs) => {
       const el = document.createElementNS(NS, tag);
       for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-      parent.appendChild(el); return el;
+      svg.appendChild(el); return el;
     };
-    mk("rect", { x: X(100), y: 16, width: X(150) - X(100), height: 194, class: "proj" });
-    mk("text", { x: (X(100) + X(150)) / 2, y: 30, "text-anchor": "middle", class: "proj-l" }).textContent = "Projected";
-    for (const v of [500000, 550000, 600000, 650000, 700000]) {
-      mk("line", { x1: 70, x2: 560, y1: Y(v), y2: Y(v), class: "grid" });
+    for (const v of [0, 200000, 400000, 600000, 800000]) {
+      mk("line", { x1: 70, x2: 580, y1: Y(v), y2: Y(v), class: "grid" });
       mk("text", { x: 62, y: Y(v) + 4, "text-anchor": "end" }).textContent = "$" + v / 1000 + "K";
     }
-    for (const h of [100, 150, 200, 250, 300, 350]) {
-      mk("text", { x: X(h), y: 232, "text-anchor": "middle" }).textContent = h;
-    }
-    mk("text", { x: 315, y: 248, "text-anchor": "middle" }).textContent = "homes per year";
-    const poly = (key) => pts.map((d) => `${X(d.h)},${Y(d[key])}`).join(" ");
-    mk("polygon", { points: poly("base") + " " + pts.slice().reverse().map((d) => `${X(d.h)},${Y(d.cost)}`).join(" "), class: "gap" });
-    mk("polyline", { points: poly("base"), class: "base" });
-    mk("polyline", { points: poly("cost"), class: "mod" });
-    const cur = mk("line", { y1: 16, y2: 212, class: "cursor" });
-    const pb = mk("circle", { r: 5, class: "pt-b" });
-    const pm = mk("circle", { r: 5.5, class: "pt-m" });
-    const lb = mk("text", { class: "lbl-b" });
-    const lm = mk("text", { class: "lbl-m" });
-
-    // belt
-    const belt = $("belt");
-    const houseSVG = '<svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 12 L17 2 L32 12 Z" fill="#e0b44c"/><rect x="5" y="12" width="24" height="13" fill="#a8d3b3"/><rect x="9" y="15" width="6" height="5" fill="#0a3b42"/><rect x="19" y="15" width="6" height="5" fill="#0a3b42"/></svg>';
-    let houses = [], homesNow = 250, offset = 0, last = 0, beltRaf = 0, beltOn = false;
-    const layoutBelt = () => {
-      const n = Math.round(homesNow / 25);
-      if (n !== houses.length) {
-        belt.innerHTML = houseSVG.repeat(n + 1);
-        houses = [...belt.children];
-      }
-    };
-    const drawBelt = () => {
-      const w = belt.clientWidth, n = houses.length - 1, gap = w / n;
-      houses.forEach((el, i) => {
-        const x = ((i * gap + offset) % (gap * (n + 1))) - gap;
-        el.style.transform = `translateX(${x.toFixed(1)}px)`;
-      });
-    };
-    const beltStep = (now) => {
-      const dt = last ? Math.min(64, now - last) : 16;
-      last = now;
-      offset += dt * homesNow * 0.00024 * (belt.clientWidth / 700);
-      drawBelt();
-      if (beltOn) beltRaf = requestAnimationFrame(beltStep);
-    };
-
-    const update = (h) => {
-      h = Math.max(100, Math.min(350, h));
-      homesNow = h;
-      const d = at(h);
-      const r = Math.round(h);
-      $("thHomes").textContent = r;
-      $("thPct").textContent = d.pct.toFixed(1) + "%";
-      $("mSave").textContent = fmt$(d.save);
-      $("mSaveSub").textContent = "vs. " + fmt$(d.base) + " site-built";
-      $("mAnnual").textContent = fmt$(d.annual);
-      $("mAnnualSub").textContent = `savings per home × ${r} homes`;
-      $("mCost").textContent = fmt$(d.cost);
-      const wk = Math.round(d.wks);
-      $("mWeeks").textContent = `${wk} weeks`;
-      $("wkBar").style.width = (d.wks / 24 * 100).toFixed(1) + "%";
-      ticks.forEach((t) => t.classList.toggle("on", +t.dataset.set === r));
-      const x = X(h);
-      cur.setAttribute("x1", x); cur.setAttribute("x2", x);
-      pb.setAttribute("cx", x); pb.setAttribute("cy", Y(d.base));
-      pm.setAttribute("cx", x); pm.setAttribute("cy", Y(d.cost));
-      const right = x > 420;
-      lb.setAttribute("x", right ? x - 10 : x + 10); lb.setAttribute("y", Y(d.base) - 10);
-      lb.setAttribute("text-anchor", right ? "end" : "start");
-      lb.textContent = fmt$(d.base);
-      lm.setAttribute("x", right ? x - 10 : x + 10); lm.setAttribute("y", Y(d.cost) + 22);
-      lm.setAttribute("text-anchor", right ? "end" : "start");
-      lm.textContent = fmt$(d.cost);
-      if (+slider.value !== r) slider.value = r;
-      layoutBelt();
-      if (!beltOn) drawBelt();
-    };
-    slider.addEventListener("input", () => { cancelAnimationFrame(sweepRaf); update(+slider.value); });
-    ticks.forEach((t) => t.addEventListener("click", () => { cancelAnimationFrame(sweepRaf); update(+t.dataset.set); }));
-    update(250);
-
-    const io = new IntersectionObserver(([e]) => {
-      beltOn = e.isIntersecting && !reduce;
-      if (beltOn) { last = 0; beltRaf = requestAnimationFrame(beltStep); } else cancelAnimationFrame(beltRaf);
+    mk("rect", { x: 70, width: 510, y: Y(670000), height: Y(600000) - Y(670000), class: "band" });
+    const cols = ST.map((st, i) => {
+      const x = 100 + i * 125, w = 76;
+      const col = mk("rect", { x, width: w, y: Y(st.total), height: Y(0) - Y(st.total), class: "col" + (st.projected ? " proj" : "") });
+      const val = mk("text", { x: x + w / 2, y: Y(st.total) - 8, "text-anchor": "middle", class: "val" });
+      val.textContent = fmt$(st.total);
+      mk("text", { x: x + w / 2, y: 242, "text-anchor": "middle" }).textContent = `Stage ${st.n}${st.projected ? "*" : ""}`;
+      return col;
     });
-    io.observe(belt);
-    window.addEventListener("resize", drawBelt);
+    mk("text", { x: 580, y: 258, "text-anchor": "end", class: "foot" }).textContent = "* projected Q1 2028";
 
-    let sweepRaf = 0;
-    players.throttle = () => {
-      cancelAnimationFrame(sweepRaf);
-      if (reduce) return update(250);
-      const t0 = performance.now();
+    // the total counts between stages instead of jumping
+    let shown = ST[3].total, countRaf = 0;
+    const countTo = (to, instant) => {
+      cancelAnimationFrame(countRaf);
+      if (instant || reduce) { shown = to; $("thTotal").textContent = fmt$(to); return; }
+      const from = shown, t0 = performance.now();
       const step = (now) => {
-        const t = (now - t0) / 2400;
-        let h;
-        if (t < .45) h = 100 + 250 * easeInOut(t / .45);
-        else h = 350 - 100 * easeInOut(Math.min(1, (t - .45) / .55));
-        update(t < 0.02 ? 100 : h);
-        if (t < 1) sweepRaf = requestAnimationFrame(step); else update(250);
+        const t = Math.min(1, (now - t0) / 500);
+        shown = from + (to - from) * ease(t);
+        $("thTotal").textContent = fmt$(shown);
+        if (t < 1) countRaf = requestAnimationFrame(step);
       };
-      sweepRaf = requestAnimationFrame(step);
+      countRaf = requestAnimationFrame(step);
+    };
+
+    const update = (n, instant) => {
+      n = Math.max(1, Math.min(4, Math.round(n)));
+      const st = ST[n - 1], base = ST[0];
+      KEYS.forEach((k) => { segs[k].style.width = (st[k] / MAX * 100) + "%"; });
+      KEYS.forEach((k) => {
+        $("m-" + k).textContent = st[k] ? fmt$(st[k]) : "—";
+        const d = st[k] - base[k];
+        $("d-" + k).textContent = k === "finish" ? (st[k] ? "added at Stage 4, in Hawaiʻi" : "added at Stage 4")
+          : n === 1 ? "baseline" : d ? `${signed$(d)} vs. Stage 1` : "same as Stage 1";
+      });
+      $("thSqft").textContent = `per home · $${st.sqft} per sq ft`;
+      if (n === 1) { $("thPct").textContent = "Baseline"; $("thPctLbl").textContent = "first two model homes"; }
+      else {
+        $("thPct").textContent = "−" + Math.round((1 - st.total / base.total) * 100) + "%";
+        $("thPctLbl").textContent = st.projected ? "vs. Stage 1 · projected" : "vs. Stage 1";
+      }
+      ticks.forEach((t) => t.classList.toggle("on", +t.dataset.set === n));
+      cols.forEach((c, i) => c.classList.toggle("on", i === n - 1));
+      slider.value = n;
+      slider.setAttribute("aria-valuetext", `Stage ${n}, ${st.name}: ${fmt$(st.total)} per home${st.projected ? ", projected" : ""}`);
+      countTo(st.total, instant);
+    };
+
+    let timers = [];
+    const stopSweep = () => { timers.forEach(clearTimeout); timers = []; };
+    slider.addEventListener("input", () => { stopSweep(); update(+slider.value); });
+    ticks.forEach((t) => t.addEventListener("click", () => { stopSweep(); update(+t.dataset.set); }));
+    update(4, true);
+
+    players.throttle = () => {
+      stopSweep();
+      if (reduce) return update(4, true);
+      update(1, true);
+      [2, 3, 4].forEach((n, i) => timers.push(setTimeout(() => update(n), 700 * (i + 1))));
     };
   })();
 
