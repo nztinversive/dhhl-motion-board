@@ -79,7 +79,7 @@ p{margin:0}
 <p style="font-size: 18px; color: #D5E6E7">Pick a stage to see what changes and how each improvement lowers cost and adds value for Hawaiʻi.</p>
 </div>
 
-<div role="tablist" aria-label="Cost stages" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 8px">
+<div role="tablist" aria-label="Cost stages" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 8px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
 <button type="button" role="tab" class="fw-tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="font: inherit; text-align: left; cursor: pointer; border: 0; border-radius: 6px; padding: 14px 16px; min-height: 64px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: inset 0 -4px 0 {{t.bar}}; transition: background .35s, color .35s, box-shadow .35s; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: {{t.sub}}">STAGE {{t.num}}</span>
@@ -198,7 +198,7 @@ p{margin:0}
 <p style="font-size: 17px; color: #39433F">In Stage 4, projected for Q1 2028 (details TBD), modules arrive ready for finishing and the final work is done in Hawaiʻi. That share of every home's cost stays in the islands, paying local crews and suppliers.</p>
 </div>
 <div style="flex: 1 1 520px; min-width: 0; padding: 36px; display: flex; flex-direction: column; gap: 22px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4A5654">HI finish per home</span><span style="font-size: 30px; font-weight: 800; color: #7E2C5A">$19,200</span><span style="font-size: 13px; color: #4A5654">3.0% of Stage 4 cost</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4A5654">Invested across program</span><span style="font-size: 30px; font-weight: 800; color: #7E2C5A">$11.5M</span><span style="font-size: 13px; color: #4A5654">over 600 homes in the first three years</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4A5654">Local jobs supported</span><span style="font-size: 30px; font-weight: 800; color: #7E2C5A">[—]</span><span style="font-size: 13px; color: #4A5654">Hawaiʻi finish crews</span></div>
@@ -299,7 +299,7 @@ p{margin:0}
 </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border-top: 6px solid #1F5F3B">
 <h3 style="font-size: 19px; font-weight: 700">Mod Cost</h3>
 <p style="font-size: 14px; color: #4A5654">Factory price per home: $239 → $220 per sq ft (the Stage 4 increase is shown as HI Finish)</p>
@@ -325,34 +325,34 @@ p{margin:0}
 <h2 style="font-size: 40px; font-weight: 800; line-height: 1.1">Improvements underway</h2>
 <p style="font-size: 18px; color: #4A5654">The changes the team is making to lower cost per home, from the pilot onward.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
 <article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">New loading apparatus</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #DCE7D3; color: #2F5418; white-space: nowrap">In use</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px"><h3 style="font-size: 21px; font-weight: 700">New loading apparatus</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #DCE7D3; color: #2F5418; white-space: nowrap">In use</span></div>
 <p style="color: #4A5654">A $50K loading apparatus loads homes onto the barge without a crane. Tested and certified, it loaded the last three homes.</p>
 <p style="font-weight: 600">Est. savings: not broken out in the cost sheet yet</p>
 </article>
 <article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">Three-high stacking</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Pending strap rating</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px"><h3 style="font-size: 21px; font-weight: 700">Three-high stacking</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Pending strap rating</span></div>
 <p style="color: #4A5654">Stacking modules three high fits 80 boxes on one barge instead of 44, at the same barge price.</p>
 <p style="font-weight: 600">Barge: $91,136 → $50,125 per home (Stage 2 → 3)</p>
 </article>
 <article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">14′ boxes with a wood finish</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #D8ECEA; color: #0B4A4D; white-space: nowrap">In development</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px"><h3 style="font-size: 21px; font-weight: 700">14′ boxes with a wood finish</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #D8ECEA; color: #0B4A4D; white-space: nowrap">In development</span></div>
 <p style="color: #4A5654">Narrower modules with a wood interior finish cut drywall and painting labor.</p>
 <p style="font-weight: 600">Transport to barge −$14,167 and interior finish −$8,035 per home (Stage 2 → 3)</p>
 </article>
 <article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">Better-orchestrated crane placements</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Planned</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px"><h3 style="font-size: 21px; font-weight: 700">Better-orchestrated crane placements</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Planned</span></div>
 <p style="color: #4A5654">Planning crane placements for each community reduces crane time and increases setting time.</p>
 <p style="font-weight: 600">Crane: $8,600 → $4,000 per home (Stage 1 → 2)</p>
 </article>
 <article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">Componentized garages</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Under evaluation</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px"><h3 style="font-size: 21px; font-weight: 700">Componentized garages</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Under evaluation</span></div>
 <p style="color: #4A5654">Garages built as components at the factory, simplifying installation on site.</p>
 <p style="font-weight: 600">Est. savings: not broken out in the cost sheet yet</p>
 </article>
 <article style="background: #FFFFFF; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-size: 21px; font-weight: 700">Hawaiʻi finishing</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Projected Q1 2028</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px"><h3 style="font-size: 21px; font-weight: 700">Hawaiʻi finishing</h3><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F7E1D3; color: #8A3210; white-space: nowrap">Projected Q1 2028</span></div>
 <p style="color: #4A5654">Finish work moves to the Kalaeloa finishing shop, so more of every dollar stays in the islands.</p>
 <p style="font-weight: 600">$19,200 per home invested in Hawaiʻi · total $641,882 → $633,954 (Stage 3 → 4)</p>
 </article>
@@ -369,7 +369,7 @@ p{margin:0}
 <p style="font-size: 18px; color: #4A5654">Options being evaluated to lower cost per home further. None are committed yet.</p>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
 <article style="background: #FFFFFF; border: 1px dashed #8A6410; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #F3EBD9; color: #8A6410; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18L12 6l10 12z"></path><path d="M7 12l5 6 5-6M12 6v12"></path></svg></span><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: #F3EBD9; color: #5C4208; white-space: nowrap">Under consideration</span></div>
 <h3 style="font-size: 21px; font-weight: 700">Truss packages from the mainland</h3>
@@ -414,7 +414,7 @@ p{margin:0}
 </section>
 
 <footer style="background: #0E4F57; color: #D5E6E7; font-size: 14px">
-<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF">Contact</h3>
 <span>Main line: <a href="tel:+18086209500" style="color: inherit; font-weight: 700">(808) 620-9500</a></span>

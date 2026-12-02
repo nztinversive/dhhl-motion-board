@@ -310,9 +310,9 @@ button { font: inherit; cursor: pointer; }
 .scene-scroll { margin-top: 36px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .scene { min-width: 720px; position: relative; }
 .regions { display: grid; grid-template-columns: 44% 14% 42%; margin-bottom: 8px; }
-.regions span { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mh-mint); }
-.regions span:nth-child(2) { text-align: center; color: var(--mh-sub); }
-.regions span:nth-child(3) { text-align: right; }
+.regions span { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--mh-blue) 55%, white); }
+.regions span:nth-child(2) { text-align: center; color: color-mix(in srgb, var(--mh-copper) 75%, white); }
+.regions span:nth-child(3) { text-align: right; color: var(--mh-ochre); }
 .scene svg { display: block; width: 100%; height: auto; border-radius: 4px; }
 .pl-station { fill: var(--mh-dark); stroke: var(--mh-sub); stroke-width: 1.5; transition: fill 300ms, stroke 300ms; }
 .pl-station.done { fill: var(--mh-mint); stroke: var(--mh-mint); }
@@ -339,6 +339,32 @@ button { font: inherit; cursor: pointer; }
 .stage.now { border-color: var(--mh-gold); }
 .stage.now .ix { color: var(--mh-gold); }
 .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
+
+@media (max-width: 600px) {
+  #line .scene-scroll, #line .regions { display: none; }
+  #stages { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 8px; }
+  #stages .stage {
+    --leg-color: var(--mh-ochre);
+    position: relative; border: 0; padding: 0 0 18px 22px;
+  }
+  #stages .stage:nth-child(-n+2) { --leg-color: var(--mh-blue); }
+  #stages .stage:nth-child(3) { --leg-color: var(--mh-copper); }
+  #stages .stage::before {
+    content: ""; position: absolute; inset: 0 auto 0 0;
+    width: 3px; background: var(--leg-color); transform: translateX(-50%);
+  }
+  #stages .stage:first-child::before { top: 8px; }
+  #stages .stage:last-child { padding-bottom: 0; }
+  #stages .stage:last-child::before { bottom: auto; height: 8px; }
+  #stages .stage::after {
+    content: ""; position: absolute; top: 8px; left: 0;
+    box-sizing: border-box; width: 12px; height: 12px;
+    border: 2px solid var(--leg-color); border-radius: 50%;
+    background: var(--mh-dark); transform: translate(-50%, -50%);
+  }
+  #stages .stage.done::after { background: var(--leg-color); }
+  #stages .stage.now::after { box-shadow: 0 0 0 2px var(--mh-gold); }
+}
 
 /* ---------- 03 throttle ---------- */
 .console { container-type: inline-size; margin-top: 36px; display: grid; gap: 22px; }
@@ -414,10 +440,18 @@ button { font: inherit; cursor: pointer; }
 .legend i.band { width: 14px; height: 10px; border: 0; background: var(--mh-gold-pale); }
 
 /* ---------- 04 timeline + budget ---------- */
-.tl-wrap { margin-top: 36px; display: grid; gap: 12px; }
-.tl-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.tl-wrap { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tl-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .tl-nav .now-pill { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mh-gray); }
 .tl-nav .now-pill b { background: var(--mh-gold); color: var(--mh-dark); border-radius: 3px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 4px 9px; }
+.tl-years { display: flex; gap: 4px; margin-left: auto; padding: 6px; border: 1px solid var(--mh-rule); border-radius: 8px; background: #f3f7f7; }
+.tl-years button { padding: 8px 10px; border: 0; border-radius: 4px; background: transparent; color: var(--mh-gray); font: 700 14px var(--f-sans); }
+.tl-years button[aria-selected="true"] { background: var(--white); color: var(--mh-teal); box-shadow: inset 0 -4px 0 var(--mh-gold); }
+@media (max-width: 600px) {
+  .tl-nav .now-pill { flex-basis: 100%; }
+  .tl-years { margin-left: 0; }
+  .tl-nav .arrows { margin-left: auto; }
+}
 .tl-nav .arrows { display: flex; gap: 6px; }
 .tl-nav .arrows button {
   width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px;
@@ -425,9 +459,9 @@ button { font: inherit; cursor: pointer; }
 }
 .tl-nav .arrows button:hover { border-color: var(--mh-teal); }
 .tl-nav .arrows svg { width: 16px; height: 16px; }
-.tl-scroll { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
-.tl-track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 0; padding-top: 34px; width: max-content; }
-.tl-rail { position: absolute; left: 0; right: 0; top: 52px; height: 3px; background: var(--mh-rule); }
+.tl-scroll { container-type: inline-size; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
+.tl-track { --end-space: max(0px, calc(100cqw - 200px)); position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 0; padding: 34px var(--end-space) 0 0; width: max-content; }
+.tl-rail { position: absolute; left: 0; right: var(--end-space); top: 52px; height: 3px; background: var(--mh-rule); }
 .tl-rail i { position: absolute; inset: 0; background: var(--mh-teal); transform-origin: left; transform: scaleX(1); }
 .ms { scroll-snap-align: start; position: relative; padding: 32px 22px 0 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .ms::before {
@@ -680,9 +714,9 @@ button { font: inherit; cursor: pointer; }
                     <path d="M490 244 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" opacity=".6"/>
                     <path d="M500 262 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" opacity=".35"/>
                   </g></g>
-                  <line x1="20" y1="206" x2="512" y2="206" style="stroke:#a8c8cb;stroke-width:1.5" opacity=".6"/>
-                  <line x1="688" y1="206" x2="1180" y2="206" style="stroke:#a8c8cb;stroke-width:1.5" opacity=".6"/>
-                  <line x1="512" y1="206" x2="688" y2="206" style="stroke:#a8c8cb;stroke-width:1.5;stroke-dasharray:4 6" opacity=".45"/>
+                  <line x1="20" y1="206" x2="512" y2="206" style="stroke:var(--mh-blue);stroke-width:3"/>
+                  <line x1="688" y1="206" x2="1180" y2="206" style="stroke:var(--mh-ochre);stroke-width:3"/>
+                  <line x1="512" y1="206" x2="688" y2="206" style="stroke:var(--mh-copper);stroke-width:3;stroke-dasharray:4 6"/>
                   <g id="stations"></g>
                   <g id="home">
                     <g id="gTruck"><rect x="-42" y="0" width="84" height="5" style="fill:#a8c8cb"/><circle cx="-26" cy="10" r="5" style="fill:#0a3b42;stroke:#a8c8cb;stroke-width:1.5"/><circle cx="26" cy="10" r="5" style="fill:#0a3b42;stroke:#a8c8cb;stroke-width:1.5"/></g>
@@ -721,7 +755,7 @@ button { font: inherit; cursor: pointer; }
         <div class="note"><h3>Interaction</h3><p>On the site this section stays pinned while scrolling moves the home down the line, as it does now. On this board, press Play or drag the slider.</p></div>
         <div class="note"><h3>Geography is literal</h3><p>Colorado stations on the left, the ocean crossing in the middle, Kalaeloa finishing on the right with a Waiʻanae-style ridge. The home picks up its roof, door and lights at the stations where that work happens.</p></div>
         <div class="note"><h3>Card colors</h3><p>The three proof cards use the site's cost-category colors: blue for modular production, copper for transportation, ochre for local work.</p></div>
-        <div class="note"><h3>Phone</h3><p>The scene scrolls sideways under 720px and the stage list drops to two columns. Below 600px, consider showing the finished line without scroll-scrubbing, as the current site does.</p></div>
+        <div class="note"><h3>Phone</h3><p>At 600px and below, a vertical route shows progress through the six stages as you press Play or drag the slider.</p></div>
       </aside>
     </div>
 
@@ -791,6 +825,11 @@ button { font: inherit; cursor: pointer; }
             <div class="tl-wrap" id="tlWrap">
               <div class="tl-nav">
                 <span class="now-pill"><b>Now</b>December 2026 · 12 milestones over 13 months</span>
+                <div class="tl-years" role="tablist" aria-label="Milestone year">
+                  <button type="button" role="tab" aria-controls="tlScroll" aria-selected="true" data-year="2026">2026</button>
+                  <button type="button" role="tab" aria-controls="tlScroll" aria-selected="false" data-year="2027">2027</button>
+                  <button type="button" role="tab" aria-controls="tlScroll" aria-selected="false" data-year="2028">2028</button>
+                </div>
                 <span class="arrows">
                   <button type="button" id="tlPrev" aria-label="Previous milestone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
                   <button type="button" id="tlNext" aria-label="Next milestone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
@@ -1084,14 +1123,30 @@ button { font: inherit; cursor: pointer; }
       ["2028", "January 2028", "Production starts: 8-station launch"],
     ];
     const track = document.getElementById("tlTrack");
+    const yearStarts = new Map();
     ms.forEach(([yr, d, t], i) => {
       const li = document.createElement("li");
       li.className = "ms" + (i === 0 ? " now" : "") + (i === ms.length - 1 ? " end" : "");
       li.style.setProperty("--i", i);
       li.innerHTML = (yr ? `<span class="yr">${yr}</span>` : "") + `<span class="d">${d}</span><b>${t}</b>`;
       track.appendChild(li);
+      if (yr) yearStarts.set(yr, li);
     });
     const scroller = document.getElementById("tlScroll");
+    const yearTabs = Array.from(document.querySelectorAll("#tlWrap .tl-years button"));
+    const yearOffset = (tab) => yearStarts.get(tab.dataset.year).offsetLeft;
+    const selectNearestYear = () => {
+      const distance = (tab) => Math.abs(yearOffset(tab) - scroller.scrollLeft);
+      const nearest = yearTabs.reduce((closest, tab) => distance(tab) <= distance(closest) ? tab : closest);
+      yearTabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab === nearest)));
+    };
+    yearTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        scroller.scrollTo({ left: yearOffset(tab), behavior: reduce ? "auto" : "smooth" });
+      });
+    });
+    scroller.addEventListener("scroll", selectNearestYear, { passive: true });
+    selectNearestYear();
     const by = (dir) => scroller.scrollBy({ left: dir * 200, behavior: reduce ? "auto" : "smooth" });
     document.getElementById("tlPrev").addEventListener("click", () => by(-1));
     document.getElementById("tlNext").addEventListener("click", () => by(1));
