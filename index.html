@@ -494,6 +494,48 @@ button { font: inherit; cursor: pointer; }
 .bud-list li span { min-width: 0; }
 .bud-list li b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mh-ink); white-space: nowrap; }
 
+/* ---------- 05 configurator ---------- */
+.cfg { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.cfg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f3f7f7; border: 1px solid var(--mh-rule); border-radius: 8px; padding: 6px; margin-bottom: 14px; }
+.cfg-tabs button { border: 0; background: none; border-radius: 4px; padding: 10px 14px; text-align: left; display: grid; gap: 2px; color: var(--mh-teal); font-family: var(--f-sans); transition: background var(--t-ui); }
+.cfg-tabs button:hover { background: rgba(255, 255, 255, .6); }
+.cfg-tabs button b { font-size: 18px; font-weight: 800; }
+.cfg-tabs button span { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mh-gray); }
+.cfg-tabs button[aria-selected="true"] { background: var(--white); box-shadow: inset 0 -4px 0 var(--mh-gold), 0 1px 3px rgba(10, 59, 66, .12); }
+.cfg-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--mh-teal); }
+.cfg-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 300ms var(--ease-out); }
+.cfg-photo img.out { opacity: 0; }
+.cfg-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cfg-facts span { background: #f3f7f7; border: 1px solid var(--mh-rule); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; color: var(--mh-teal); }
+.cfg-card { --edge: var(--mh-gold); gap: 16px; padding: 26px 28px; }
+.cfg-price { display: grid; gap: 6px; }
+.cfg-price b { font-size: clamp(34px, 3.6vw, 46px); font-weight: 800; line-height: 1; color: var(--mh-teal); font-variant-numeric: tabular-nums; }
+.cfg-sub { font-size: 14px; color: var(--mh-gray); }
+.cfg-range { display: grid; gap: 6px; font-size: 12.5px; color: var(--mh-gray); font-variant-numeric: tabular-nums; }
+.cfg-range i { display: block; height: 8px; border-radius: 4px; background: var(--mh-rule); position: relative; overflow: hidden; }
+.cfg-range i::after { content: ""; position: absolute; inset: 0; width: var(--fill, 0%); min-width: 8px; background: var(--mh-gold); border-radius: 4px; transition: width 500ms var(--ease-out); }
+.cfg-range div { display: flex; justify-content: space-between; gap: 8px; }
+.cfg-group { margin: 4px 0 -4px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mh-gray); }
+.cfg-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cfg-opts label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--mh-rule); border-radius: 6px; cursor: pointer; transition: border-color var(--t-ui), background var(--t-ui); }
+.cfg-opts label:hover { border-color: #b9cbcd; }
+.cfg-opts label.on { border-color: var(--mh-teal); background: #f3f7f7; }
+.cfg-opts input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--mh-teal); }
+.cfg-opts b { display: block; font-size: 15.5px; font-weight: 700; color: var(--mh-ink); }
+.cfg-opts small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--mh-gray); }
+.cfg-opts em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--mh-teal); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cfg-opts em.tbd { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mh-bronze); background: #fbf3df; border-radius: 3px; padding: 3px 7px; }
+.cfg-incl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--mh-ink); }
+.cfg-incl li::before { content: "✓"; margin-right: 6px; font-weight: 800; color: var(--mh-green); }
+.cfg-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--mh-gray); }
+.cfg-note a { color: var(--mh-teal); font-weight: 700; }
+@media (max-width: 760px) {
+  .cfg { grid-template-columns: minmax(0, 1fr); }
+  .cfg-card { padding: 22px 20px; }
+  .cfg-opts label { grid-template-columns: 20px minmax(0, 1fr); row-gap: 8px; }
+  .cfg-opts em { grid-column: 2; justify-self: start; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -545,6 +587,7 @@ button { font: inherit; cursor: pointer; }
       <li><a href="#line" data-frame="line"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>02 Production line</a></li>
       <li><a href="#throttle" data-frame="throttle"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>03 Throttle</a></li>
       <li><a href="#timeline" data-frame="timeline"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>04 Timeline + budget</a></li>
+      <li><a href="#configurator" data-frame="configurator"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>05 Home configurator</a></li>
     </ol>
     <h2>About</h2>
     <p class="meta"><b>Branding</b><br>Matched to the DHHL Modular Housing Program site: Noto Sans, teal #0E4F57, gold #E0B44C, mint #A8D3B3.</p>
@@ -856,6 +899,51 @@ button { font: inherit; cursor: pointer; }
         <div class="note"><h3>Interaction</h3><p>The timeline is a native sideways scroller that snaps to milestones. The arrow buttons and the keyboard's left and right arrows move one milestone at a time.</p></div>
         <div class="note"><h3>Dates updated Dec 2</h3><p>The schedule now starts with the memorandum of agreement (December 2026), and the operating agreement moves to January 27, 2027. Full production stays January 2028. Still open: what the "January 11" date mentioned in the meeting refers to.</p></div>
         <div class="note"><h3>Numbers from the site</h3><p>Budget: Phase 1 line items from the DHHL factory budget (11/30/2026), as on the Factory page. Output (150 / 200 / 250), waitlist facts and the January 2028 8-station launch match the Mission and Factory pages.</p></div>
+      </aside>
+    </div>
+
+    <!-- 05 HOME CONFIGURATOR -->
+    <div class="row" id="configurator">
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>05 Home configurator</span><span class="tools"><span class="dims" data-dims></span><button class="replay" type="button" data-replay="configurator"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Replay</button></span></div>
+        <div class="frame">
+          <div class="sec sec-light">
+            <p class="eyebrow">Design your home</p>
+            <h2 class="h2">Configure a home for Hawaiʻi.</h2>
+            <p class="lede">Pick a model and add options to see how the price comes together. Prices start from the West Oʻahu pilot price for each model.</p>
+
+            <div class="cfg">
+              <div class="cfg-view">
+                <div class="cfg-tabs" role="tablist" aria-label="Home model" id="cfgTabs"></div>
+                <div class="cfg-photo"><img id="cfgPhoto" alt=""></div>
+                <div class="cfg-facts" id="cfgFacts"></div>
+              </div>
+              <div class="wcard cfg-card">
+                <div class="cfg-price">
+                  <span class="k" id="cfgPriceLbl">Starting at</span>
+                  <b id="cfgPrice">$545,600</b>
+                  <span class="cfg-sub" id="cfgSub">Pōhinahina · pilot price</span>
+                </div>
+                <div class="cfg-range" aria-hidden="true">
+                  <i id="cfgBar"></i>
+                  <div><span id="cfgMin">$545,600</span><span>Pilot price range</span><span id="cfgMax">$595,600</span></div>
+                </div>
+                <p class="cfg-group" id="cfgOptsLbl">Options</p>
+                <ul class="cfg-opts" id="cfgOpts" aria-labelledby="cfgOptsLbl"></ul>
+                <p class="cfg-group">Included in every home</p>
+                <ul class="cfg-incl">
+                  <li>Quartz counters + LVP floors</li><li>Mini-split AC</li><li>Solar-ready roof</li><li>7–10 year warranty</li>
+                </ul>
+                <p class="cfg-note">Bolt-on capacity and permitting depend on lot size. Questions? Call DHHL at <a href="tel:+18086209500">(808) 620-9500</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes" aria-label="Notes for Home configurator">
+        <div class="note flag"><h3>Prices to confirm</h3><p>Base prices are the low end of each model's West Oʻahu pilot range (Mission page). Every option says "Pricing TBD" until prices arrive; set each option's price in the OPTIONS list at the top of the configurator script.</p></div>
+        <div class="note"><h3>Placement</h3><p>Homes page, right after "Featured models". It uses the real ʻAʻaliʻi and Pōhinahina photos from that page.</p></div>
+        <div class="note"><h3>Interaction</h3><p>Model tabs swap the photo and facts; ticking options updates the estimated total and the bar across the pilot range. Options without a price are listed as "pricing TBD" in the total rather than guessed.</p></div>
       </aside>
     </div>
   </main>
@@ -1189,6 +1277,86 @@ button { font: inherit; cursor: pointer; }
     };
   })();
 
+  /* ---------- 05 configurator ---------- */
+  (() => {
+    const root = document.getElementById("configurator");
+    if (!root) return;
+    // On the site the photos sit in ./assets next to the page; on the board they are published under site/assets.
+    const IMG = document.querySelector("[data-mhs]") ? "./assets/" : "site/assets/";
+    // PRICES: base prices are the low end of each model's West Oahu pilot range (Mission page).
+    // Option prices are not confirmed yet: set `price` to a number (dollars) when they are; null shows "Pricing TBD".
+    const MODELS = [
+      { id: "aaalii", name: "ʻAʻaliʻi", beds: 3, baths: 2, sqft: 1216, min: 445000, max: 495000,
+        photo: "28b490d9199416997f31f6c79da3b6fd.jpg", alt: "The ʻAʻaliʻi: a single-story tan home with white trim, a front deck with white railings and a ramp" },
+      { id: "pohinahina", name: "Pōhinahina", beds: 4, baths: 3, sqft: 1600, min: 545600, max: 595600,
+        photo: "8724ea13120c4f9813771ebb9ea4b220.jpg", alt: "The Pōhinahina: a single-story green board-and-batten home with white trim and a wraparound deck with a ramp" },
+    ];
+    const OPTIONS = [
+      { id: "lanai", name: "Lanai & porch package", desc: "Covered lanai with porch decking", price: null },
+      { id: "windows", name: "Island light window package", desc: "Impact-rated windows with larger openings", price: null },
+      { id: "castle", name: "Castle bolt-on", desc: "Primary bedroom suite with its own bath and closet", price: null },
+      { id: "ouray", name: "Ouray bolt-on", desc: "Two more bedrooms with closets and a shared bath", price: null },
+    ];
+    const $ = (id) => document.getElementById(id);
+    const tabs = $("cfgTabs"), photo = $("cfgPhoto"), list = $("cfgOpts");
+    tabs.innerHTML = MODELS.map((m) => `<button type="button" role="tab" data-model="${m.id}" aria-selected="false"><b>${m.name}</b><span>${m.beds} bed · ${m.baths} bath</span></button>`).join("");
+    list.innerHTML = OPTIONS.map((o) => `<li><label data-opt="${o.id}"><input type="checkbox" value="${o.id}"><span><b>${o.name}</b><small>${o.desc}</small></span>${o.price == null ? '<em class="tbd">Pricing TBD</em>' : `<em>+${fmt$(o.price)}</em>`}</label></li>`).join("");
+    const chosen = new Set();
+    let model = MODELS[1], shown = model.min, raf = 0;
+
+    const countTo = (to, instant) => {
+      cancelAnimationFrame(raf);
+      if (instant || reduce) { shown = to; $("cfgPrice").textContent = fmt$(to); return; }
+      const from = shown, t0 = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / 550);
+        shown = from + (to - from) * ease(t);
+        $("cfgPrice").textContent = fmt$(shown);
+        if (t < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    const update = (instant) => {
+      const picked = OPTIONS.filter((o) => chosen.has(o.id));
+      const priced = picked.filter((o) => o.price != null);
+      const tbd = picked.length - priced.length;
+      const total = model.min + priced.reduce((sum, o) => sum + o.price, 0);
+      $("cfgPriceLbl").textContent = picked.length ? "Estimated total" : "Starting at";
+      $("cfgSub").textContent = `${model.name} · pilot price` + (priced.length ? ` + ${priced.length} option${priced.length > 1 ? "s" : ""}` : "") + (tbd ? ` · ${tbd} option${tbd > 1 ? "s" : ""} pricing TBD` : "");
+      $("cfgMin").textContent = fmt$(model.min);
+      $("cfgMax").textContent = fmt$(model.max);
+      $("cfgBar").style.setProperty("--fill", Math.max(0, Math.min(100, (total - model.min) / (model.max - model.min) * 100)) + "%");
+      list.querySelectorAll("label").forEach((l) => l.classList.toggle("on", chosen.has(l.dataset.opt)));
+      countTo(total, instant);
+    };
+
+    const pick = (id, instant) => {
+      model = MODELS.find((m) => m.id === id) || model;
+      tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.model === model.id)));
+      $("cfgFacts").innerHTML = `<span>${model.sqft.toLocaleString("en-US")} sq ft</span><span>${model.beds} bedrooms</span><span>${model.baths} bathrooms</span>`;
+      const swap = () => { photo.src = IMG + model.photo; photo.alt = model.alt; photo.classList.remove("out"); };
+      if (instant || reduce || !photo.getAttribute("src")) swap(); else { photo.classList.add("out"); setTimeout(swap, 180); }
+      update(instant);
+    };
+
+    tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.model); });
+    tabs.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = MODELS.indexOf(model), n = MODELS[(i + (e.key === "ArrowRight" ? 1 : MODELS.length - 1)) % MODELS.length];
+      pick(n.id); tabs.querySelector(`[data-model="${n.id}"]`).focus();
+    });
+    list.addEventListener("change", (e) => {
+      if (e.target.matches("input")) { e.target.checked ? chosen.add(e.target.value) : chosen.delete(e.target.value); update(); }
+    });
+    pick(model.id, true);
+
+    players.configurator = () => {
+      if (reduce) return;
+      shown = 0; countTo(model.min + OPTIONS.filter((o) => chosen.has(o.id) && o.price != null).reduce((s2, o) => s2 + o.price, 0));
+    };
+  })();
+
   /* ---------- play on first view, replay buttons, frame list ---------- */
   const played = new Set();
   const obs = new IntersectionObserver((entries) => {
@@ -1197,7 +1365,7 @@ button { font: inherit; cursor: pointer; }
       if (e.isIntersecting && !played.has(id) && players[id]) { played.add(id); players[id](); }
     }
   }, { threshold: 0.35 });
-  ["waitlist", "line", "throttle", "timeline"].forEach((id) => obs.observe(document.getElementById(id)));
+  ["waitlist", "line", "throttle", "timeline", "configurator"].forEach((id) => obs.observe(document.getElementById(id)));
   document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => players[b.dataset.replay]()));
   document.getElementById("replayAll").addEventListener("click", () => {
     Object.values(players).forEach((fn) => fn());
