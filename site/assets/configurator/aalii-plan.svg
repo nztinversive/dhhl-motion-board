@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1135" width="1520" height="1135" role="img" aria-label="Simplified floor plan of the ʻAʻaliʻi: two modules. Upper module: Bedroom 3 (139 sf), Family Room (161 sf), Bedroom 2 (135 sf), Bath 2, laundry, water heater and closets. Lower module: Living (177 sf) open to Kitchen and Dining (173 sf) with island and pantry, Bedroom 1 (132 sf) with Bath 1. Entry from a site-built patio. Overall width 45 feet 7 inches." style="display: block; max-width: 100%; height: auto; font-family: 'Noto Sans', Arial, sans-serif"><rect width="100%" height="100%" fill="#FBFBF9"/>
+<defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#F5F6F4"></rect><line x1="0" y1="0" x2="0" y2="12" stroke="#D5DAD6" stroke-width="3"></line></pattern></defs>
+<rect x="110" y="95" width="220" height="480" fill="url(#hatch)" stroke="#8A9A93" stroke-width="2" stroke-dasharray="8 6"></rect>
+<text x="220" y="335" text-anchor="middle" font-size="18" font-weight="700" fill="#39433F">Patio</text><text x="220" y="358" text-anchor="middle" font-size="13" fill="#4A5654">(site-built)</text>
+<rect x="330" y="95" width="380" height="360" fill="#E3EDF6" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="710" y="95" width="325" height="480" fill="#F5E6D8" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="1035" y="95" width="435" height="305" fill="#E3EDF6" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="330" y="455" width="165" height="120" fill="#E8EBE6" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="495" y="455" width="100" height="120" fill="#E8EBE6" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="595" y="440" width="115" height="135" fill="#E8EBE6" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="1035" y="400" width="265" height="175" fill="#D5E6E7" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="1300" y="400" width="170" height="175" fill="#E8EBE6" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="100" y="575" width="280" height="480" fill="#F5E6D8" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="380" y="575" width="460" height="480" fill="#E1EFE3" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="590" y="575" width="120" height="80" fill="#E8EBE6" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="840" y="575" width="135" height="175" fill="#E8EBE6" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="975" y="575" width="265" height="175" fill="#D5E6E7" stroke="#0E4F57" stroke-width="3"></rect>
+<rect x="840" y="750" width="405" height="305" fill="#E3EDF6" stroke="#0E4F57" stroke-width="3"></rect>
+<text x="520.0" y="271.0" text-anchor="middle" font-size="24" font-weight="700" fill="#0E4F57">Bedroom 3</text><text x="520.0" y="297.0" text-anchor="middle" font-size="16" fill="#39433F">139 sf</text>
+<text x="872.5" y="331.0" text-anchor="middle" font-size="24" font-weight="700" fill="#0E4F57">Family Room</text><text x="872.5" y="357.0" text-anchor="middle" font-size="16" fill="#39433F">161 sf</text>
+<text x="1252.5" y="243.5" text-anchor="middle" font-size="24" font-weight="700" fill="#0E4F57">Bedroom 2</text><text x="1252.5" y="269.5" text-anchor="middle" font-size="16" fill="#39433F">135 sf</text>
+<text x="412.5" y="511.0" text-anchor="middle" font-size="15" font-weight="700" fill="#0E4F57">Closet</text><text x="412.5" y="528.0" text-anchor="middle" font-size="12" fill="#39433F">17 sf</text>
+<text x="545.0" y="520.0" text-anchor="middle" font-size="13" font-weight="600" fill="#39433F">Water heater</text>
+<text x="652.5" y="512.5" text-anchor="middle" font-size="15" font-weight="600" fill="#39433F">Laundry</text>
+<text x="1167.5" y="483.5" text-anchor="middle" font-size="18" font-weight="700" fill="#0E4F57">Bath 2</text><text x="1167.5" y="503.5" text-anchor="middle" font-size="12" fill="#39433F">43 sf</text>
+<text x="1385.0" y="483.5" text-anchor="middle" font-size="15" font-weight="700" fill="#0E4F57">Closet</text><text x="1385.0" y="500.5" text-anchor="middle" font-size="12" fill="#39433F">28 sf</text>
+<text x="240.0" y="811.0" text-anchor="middle" font-size="24" font-weight="700" fill="#0E4F57">Living</text><text x="240.0" y="837.0" text-anchor="middle" font-size="16" fill="#39433F">177 sf</text>
+<text x="610.0" y="965" text-anchor="middle" font-size="24" font-weight="700" fill="#0E4F57">Kitchen / Dining</text><text x="610.0" y="991" text-anchor="middle" font-size="16" fill="#39433F">173 sf</text>
+<text x="650.0" y="620.0" text-anchor="middle" font-size="14" font-weight="600" fill="#39433F">Pantry</text>
+<text x="907.5" y="667.5" text-anchor="middle" font-size="14" font-weight="600" fill="#39433F">Closet</text>
+<text x="1107.5" y="658.5" text-anchor="middle" font-size="18" font-weight="700" fill="#0E4F57">Bath 1</text><text x="1107.5" y="678.5" text-anchor="middle" font-size="12" fill="#39433F">43 sf</text>
+<text x="1042.5" y="898.5" text-anchor="middle" font-size="24" font-weight="700" fill="#0E4F57">Bedroom 1</text><text x="1042.5" y="924.5" text-anchor="middle" font-size="16" fill="#39433F">132 sf</text>
+<line x1="380" y1="578" x2="380" y2="1052" stroke="#E9E6DC" stroke-width="5"></line><line x1="380" y1="578" x2="380" y2="1052" stroke="#8A9A93" stroke-width="2" stroke-dasharray="6 6"></line>
+<rect x="522" y="775" width="193" height="90" fill="#FFFFFF" stroke="#4C8A5A" stroke-width="2"></rect><text x="618" y="826" text-anchor="middle" font-size="14" fill="#1B4A2C">Island</text>
+<rect x="330" y="95" width="1140" height="480" fill="none" stroke="#0E4F57" stroke-width="10"></rect>
+<rect x="100" y="575" width="1145" height="480" fill="none" stroke="#0E4F57" stroke-width="10"></rect>
+<rect x="125" y="568" width="90" height="14" fill="#FFFFFF"></rect><path d="M170 510 v50 m-12 -14 l12 14 l12 -14" fill="none" stroke="#9C4A1A" stroke-width="4"></path><text x="170" y="498" text-anchor="middle" font-size="16" font-weight="700" fill="#7A3A12">Entry</text>
+<line x1="100" y1="1100" x2="1470" y2="1100" stroke="#4A5654" stroke-width="2"></line><line x1="100" y1="1088" x2="100" y2="1112" stroke="#4A5654" stroke-width="2"></line><line x1="1470" y1="1088" x2="1470" y2="1112" stroke="#4A5654" stroke-width="2"></line><rect x="740" y="1088" width="90" height="24" fill="#FFFFFF"></rect><text x="785" y="1106" text-anchor="middle" font-size="16" fill="#39433F">45′-7″</text>
+</svg>

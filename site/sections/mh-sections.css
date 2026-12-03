@@ -600,11 +600,6 @@
 @media (max-width: 600px) {
   .mhs.sec { padding: 64px 0; }
 }
-/* "Full plan drawing" panels on Home Designs (markup added by apply-page-edits.py) */
-details.mhs-plan > summary::-webkit-details-marker { display: none; }
-details.mhs-plan[open] .mhs-show, details.mhs-plan:not([open]) .mhs-hide { display: none; }
-details.mhs-plan summary svg { transition: transform 200ms; }
-details.mhs-plan[open] summary svg { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
   .mhs *, .mhs *::before, .mhs *::after { animation: none !important; transition: none !important; }
   .mhs .tl-scroll { scroll-behavior: auto; }

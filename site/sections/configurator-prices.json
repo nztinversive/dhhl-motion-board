@@ -1,7 +1,8 @@
 {
-  "_note": "Configurator prices. Edit and save to update the Homes page; no code changes needed. Model prices are the Master Supply Agreement per-dwelling modular cost. Option prices: a number in dollars, or null to show 'Pricing TBD'.",
+  "_note": "Configurator prices. Edit here; no code change needed. Model prices are [low, high] for a range or a single number. Option prices: a number adds to the total, null shows 'Pricing TBD'.",
   "asOf": "December 2026",
-  "excludes": "Transportation, site work and sales tax are not included.",
-  "models": { "malu": 277480, "koa": 348740 },
+  "label": "Pilot price",
+  "excludes": "Price range for the West Oʻahu pilot homes.",
+  "models": { "pohinahina": [545600, 595600], "aalii": [445000, 495000] },
   "options": { "lanai": null, "windows": null, "castle": null, "ouray": null }
 }

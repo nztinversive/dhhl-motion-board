@@ -31,9 +31,9 @@
         const [, id, name, beds, baths, sqft, feats, color] = m;
         const body = `${beds} bedrooms, ${baths} baths, ${Number(sqft).toLocaleString('en-US')} sq ft factory home. `
           + `${feats.replace(/"/g, '').split(',').map((f) => f.trim()).join('. ')}. Configure the exterior, roof and options.`;
-        found.push({ file: 'Homes.dc.html', name: 'Home Designs', heading: name, body,
+        found.push({ file: 'Homes.dc.html', name: 'Home Designs', heading: `Configure the ${name}`, body,
           href: `./Homes.dc.html#configure=${id}.${color}:~:text=${encodeURIComponent(name)}`,
-          headingKey: fold(name), bodyKey: fold(body) });
+          headingKey: fold(`Configure the ${name} ${name}`), bodyKey: fold(body) });
       }
       return found;
     }).catch(() => []);
