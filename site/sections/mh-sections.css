@@ -600,9 +600,9 @@
 @media (max-width: 600px) {
   .mhs.sec { padding: 64px 0; }
 }
-/* Home Designs floor plans (redrawn by apply-page-edits.py): hovering a room highlights it */
-.mhs-fp .fp-fill { transition: filter 160ms; }
-.mhs-fp .fp-room:hover .fp-fill { filter: brightness(.94) saturate(1.4); }
+/* Home Designs floor plans (redrawn by apply-page-edits.py): hovering a room shades it */
+.mhs-fp .fp-fill { transition: fill 160ms; }
+.mhs-fp .fp-room:hover .fp-fill { fill: #EEF2F2; }
 @media (max-width: 600px) {
   /* phones: keep the plan readable and let it scroll sideways inside its frame */
   /* width 0 + min-width 100% keeps the wide plan from stretching the card; the frame scrolls instead */
