@@ -360,7 +360,7 @@
         colors: [["coastal-blue", "Coastal Blue + Cedar"], ["seafoam", "Seafoam + Cedar"], ["sand", "Island Sand + Cedar"]] },
     ];
     const OPTIONS = [
-      { id: "lanai", name: "Lanai & porch package", desc: "Covered lanai with porch decking" },
+      { id: "lanai", name: "Lānai & porch package", desc: "Covered lānai with porch decking" },
       { id: "windows", name: "Island light window package", desc: "Impact-rated windows with larger openings" },
       { id: "castle", name: "Castle bolt-on", desc: "Primary bedroom suite with its own bath and closet" },
       { id: "ouray", name: "Ouray bolt-on", desc: "Two more bedrooms with closets and a shared bath" },
@@ -471,9 +471,9 @@
       w.document.write(`<!doctype html><meta charset="utf-8"><title>${model.name} · DHHL Modular Housing Program</title>
 <style>body{font:15px/1.5 "Noto Sans",Arial,sans-serif;color:#26393b;margin:40px;max-width:760px}h1{color:#0e4f57;margin:0 0 4px}h2{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:#4a5654;margin:24px 0 6px}img{width:100%;border:1px solid #dbe4e5;border-radius:6px;margin-top:12px}td{padding:4px 16px 4px 0}.p{font-size:30px;font-weight:800;color:#0e4f57}</style>
 <h1>${model.name}</h1><div>${model.beds} bed · ${model.baths} bath · ${model.sqft.toLocaleString("en-US")} sq ft · ${colorName()} · ${model.roof.name}</div>
-<div class="p">${fmt$(total())}</div><div>Modular price, as of ${PRICING.asOf}. Includes paint, panelized deck and mini-split HVAC. ${PRICING.excludes}${picked.some((o) => o.price == null) ? " Some options: pricing TBD." : ""}</div>
+<div class="p">${fmt$(total())}</div><div>Modular price, as of ${PRICING.asOf}. Subject to change. Includes paint, panelized deck and mini-split HVAC. ${PRICING.excludes}${picked.some((o) => o.price == null) ? " Options marked pricing TBD are not included in this total." : ""}</div>
 <h2>Options</h2><div>${picked.length ? picked.map((o) => `${o.name} (${o.price == null ? "pricing TBD" : "+" + fmt$(o.price)})`).join("<br>") : "None selected"}</div>
-<h2>Exterior and floor plan</h2><img src="${photo.src}"><img src="${plan.src}">
+<h2>Exterior and floor plan</h2><img src="${photo.src}"><img src="${plan.src}"><div style="font-size:13px;color:#4a5654">Exterior image is an illustrative rendering; finishes and colors may vary. Floor plan is preliminary, not for construction.</div>
 <p style="margin-top:20px">Link: ${linkFor()}<br>Questions? Call DHHL at (808) 620-9500, Mon–Fri, 7:45am–4:30pm.</p>`);
       w.document.close(); w.focus(); setTimeout(() => w.print(), 600);
     });
