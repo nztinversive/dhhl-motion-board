@@ -542,7 +542,7 @@ button { font: inherit; cursor: pointer; }
 .cfg { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .cfg-photo { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--mh-teal); }
 .cfg-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 280ms var(--ease-out); }
-.cfg-photo img.plan { object-fit: contain; background: #fff; }
+.cfg-photo img.plan { object-fit: contain; background: #fff; padding: 14px 14px 72px; box-sizing: border-box; }
 .cfg-photo img.out { opacity: 0; }
 .cfg-views { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10, 59, 66, .88); }
 .cfg-views button { min-height: 44px; border: 0; border-radius: 999px; padding: 8px 14px; background: none; color: var(--white); font-family: var(--f-sans); font-size: 13.5px; font-weight: 700; transition: background var(--t-ui), color var(--t-ui); }

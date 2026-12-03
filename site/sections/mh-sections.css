@@ -328,7 +328,7 @@
 .mhs .cfg { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .mhs .cfg-photo { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--mh-teal); }
 .mhs .cfg-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 280ms var(--ease-out); }
-.mhs .cfg-photo img.plan { object-fit: contain; background: #fff; }
+.mhs .cfg-photo img.plan { object-fit: contain; background: #fff; padding: 14px 14px 72px; box-sizing: border-box; }
 .mhs .cfg-photo img.out { opacity: 0; }
 .mhs .cfg-views { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10, 59, 66, .88); }
 .mhs .cfg-views button { min-height: 44px; border: 0; border-radius: 999px; padding: 8px 14px; background: none; color: var(--white); font-family: var(--f-sans); font-size: 13.5px; font-weight: 700; transition: background var(--t-ui), color var(--t-ui); }
@@ -599,6 +599,15 @@
 .mhs .lede { font-size: 18px; }
 @media (max-width: 600px) {
   .mhs.sec { padding: 64px 0; }
+}
+/* Home Designs floor plans (redrawn by apply-page-edits.py): hovering a room highlights it */
+.mhs-fp .fp-fill { transition: filter 160ms; }
+.mhs-fp .fp-room:hover .fp-fill { filter: brightness(.94) saturate(1.4); }
+@media (max-width: 600px) {
+  /* phones: keep the plan readable and let it scroll sideways inside its frame */
+  /* width 0 + min-width 100% keeps the wide plan from stretching the card; the frame scrolls instead */
+  div:has(> svg.mhs-fp) { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 0; min-width: 100%; box-sizing: border-box; }
+  svg.mhs-fp { min-width: 640px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mhs *, .mhs *::before, .mhs *::after { animation: none !important; transition: none !important; }
