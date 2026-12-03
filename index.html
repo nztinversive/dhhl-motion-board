@@ -402,6 +402,8 @@ button { font: inherit; cursor: pointer; }
 .cbar-mark span b { color: var(--white); font-weight: 700; }
 .cbar-mark.a span { top: -20px; }
 .cbar-mark.b span { bottom: -20px; }
+.cbar-note { margin: -12px 0 0; font-size: 14px; color: var(--mh-sub); }
+.cbar-note b { color: var(--white); font-weight: 700; }
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .metric { border: 1px solid var(--mh-line); border-radius: 4px; padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .metric > span:first-child i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; background: var(--c); }
@@ -735,10 +737,10 @@ button { font: inherit; cursor: pointer; }
               </div>
               <div class="wl-panel ocard">
                 <span class="cap">The change: homes per year · 600 in three years</span>
-                <div class="bars" id="bars" role="img" aria-label="Factory production of 150 homes in year 1, 200 in year 2 and 250 in year 3: 600 homes in three years.">
-                  <div class="bar"><b>150</b><div class="stack" data-n="15"></div></div>
+                <div class="bars" id="bars" role="img" aria-label="Factory production of 100 homes in year 1, 200 in year 2 and 300 in year 3: 600 homes in three years.">
+                  <div class="bar"><b>100</b><div class="stack" data-n="10"></div></div>
                   <div class="bar"><b>200</b><div class="stack" data-n="20"></div></div>
-                  <div class="bar"><b>250</b><div class="stack" data-n="25"></div></div>
+                  <div class="bar"><b>300</b><div class="stack" data-n="30"></div></div>
                 </div>
                 <div class="bar-years cap"><span>Year 1</span><span>Year 2</span><span>Year 3</span></div>
                 <span class="scale-note">Separate scale from the waitlist. One block = 10 homes.</span>
@@ -876,9 +878,9 @@ button { font: inherit; cursor: pointer; }
                 <div class="cbar" id="cbar" role="img" aria-label="Cost per home by part for the selected stage">
                   <i data-k="mod"></i><i data-k="transport"></i><i data-k="site"></i><i data-k="finish"></i>
                 </div>
-                <div class="cbar-mark a" style="--x:.75" aria-hidden="true"><span><b>$600K</b> stick-built · 3 bed / 2 bath</span></div>
-                <div class="cbar-mark b" style="--x:.8375" aria-hidden="true"><span><b>$670K</b> stick-built · 4 bed / 3 bath</span></div>
+                <div class="cbar-mark b" style="--x:.8375" aria-hidden="true"><span><b>$670K</b> stick-built DHHL home · 4 bed / 3 bath</span></div>
               </div>
+              <p class="cbar-note">A typical 1,600 sq ft home to buy in Hawaiʻi: <b>$1,016,000–$1,502,400</b></p>
               <div class="metrics">
                 <div class="metric" style="--c:var(--mh-blue)"><span><i></i>Mod cost</span><b id="m-mod">$352,000</b><span id="d-mod">−$30,400 vs. Stage 1</span></div>
                 <div class="metric" style="--c:var(--mh-copper)"><span><i></i>Transportation</span><b id="m-transport">$69,943</b><span id="d-transport">−$69,151 vs. Stage 1</span></div>
@@ -886,8 +888,8 @@ button { font: inherit; cursor: pointer; }
                 <div class="metric" style="--c:var(--mh-mint)"><span><i></i>Hawaiʻi finish</span><b id="m-finish">$19,200</b><span id="d-finish">added at Stage 4</span></div>
               </div>
               <div class="wcard chart-card">
-                <div class="chart-title"><b>Cost per home across the four stages</b><span class="legend"><span><i class="band"></i>Stick-built price range</span></span></div>
-                <div class="chart-scroll"><div class="chart"><svg id="thChart" viewBox="0 0 600 260" role="img" aria-label="Column chart of total cost per home: Stage 1 $782,456, Stage 2 $771,986, Stage 3 $641,882, Stage 4 projected $633,954, against a stick-built range of $600,000 to $670,000."></svg></div></div>
+                <div class="chart-title"><b>Cost per home across the four stages</b><span class="legend"><span><i class="band"></i>Stick-built DHHL home, $670K</span></span></div>
+                <div class="chart-scroll"><div class="chart"><svg id="thChart" viewBox="0 0 600 260" role="img" aria-label="Column chart of total cost per home: Stage 1 $782,456, Stage 2 $771,986, Stage 3 $641,882, Stage 4 projected $633,954, against a $670,000 stick-built DHHL home."></svg></div></div>
               </div>
             </div>
           </div>
@@ -897,7 +899,7 @@ button { font: inherit; cursor: pointer; }
         <div class="note"><h3>Numbers from the site</h3><p>Every figure is from the Cost &amp; Improvements page: stage totals, their parts, cost per sq ft, and the West Oʻahu stick-built prices. Stage 4 is projected for Q1 2028 and is labeled that way.</p></div>
         <div class="note"><h3>Placement</h3><p>Belongs on Cost &amp; Improvements. It shows the same numbers as the stage tabs there ("The path to a lower-cost home"), so it should replace that section rather than sit beside it.</p></div>
         <div class="note"><h3>Motion</h3><p>On entry it steps from Stage 1 to Stage 4, about 0.7s a stage: the bar parts shrink and the total counts down. Then the visitor takes over with the slider, the stage names or the arrow keys.</p></div>
-        <div class="note"><h3>A fair comparison</h3><p>The modular homes are about 1,600 sq ft (total ÷ cost per sq ft). The stick-built prices are for 1,110 and 1,685 sq ft homes, so the labels name both sizes.</p></div>
+        <div class="note"><h3>Comparison</h3><p>Matches the site's comparison strip: a $670,000 stick-built DHHL home in West Oʻahu (4 bed / 3 bath, 1,685 sq ft), and $1,016,000–$1,502,400 for a typical 1,600 sq ft home in Hawaiʻi. The modular homes are about 1,600 sq ft.</p></div>
       </aside>
     </div>
 
@@ -932,7 +934,7 @@ button { font: inherit; cursor: pointer; }
             <div class="budget wcard">
               <div class="bud-head">
                 <div><p class="eyebrow" style="margin-bottom:10px">Startup budget</p><h3>From capital investment to <em>continuous production.</em></h3></div>
-                <div class="bud-total"><span class="cap">Phase 1 launch budget · 8 stations</span><b>$19,975,000</b><span class="cap" style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--mh-gray)">$49,925,000 through full production (18 stations)</span></div>
+                <div class="bud-total"><span class="cap">Phase 1 launch budget · 8 stations</span><b>$19,975,000</b></div>
               </div>
               <div class="bud-bar" id="budBar" role="img" aria-label="Phase 1 launch budget of $19,975,000 split across eight line items. The Fading West licensing launch fee is the largest at $7,500,000."></div>
               <ul class="bud-list" id="budList"></ul>
@@ -944,7 +946,7 @@ button { font: inherit; cursor: pointer; }
         <div class="note"><h3>Motion</h3><p>The rail draws left to right in 1.8s and each milestone rises in as the line reaches it, 110ms apart. The budget bar grows segment by segment, largest first.</p></div>
         <div class="note"><h3>Interaction</h3><p>The timeline is a native sideways scroller that snaps to milestones. The arrow buttons and the keyboard's left and right arrows move one milestone at a time.</p></div>
         <div class="note"><h3>Dates updated Dec 2</h3><p>The schedule now starts with the memorandum of agreement (December 2026), and the operating agreement moves to January 27, 2027. Full production stays January 2028. Still open: what the "January 11" date mentioned in the meeting refers to.</p></div>
-        <div class="note"><h3>Numbers from the site</h3><p>Budget: Phase 1 line items from the DHHL factory budget (11/30/2026), as on the Factory page. Output (150 / 200 / 250), waitlist facts and the January 2028 8-station launch match the Mission and Factory pages.</p></div>
+        <div class="note"><h3>Numbers from the site</h3><p>Budget: Phase 1 line items from the DHHL factory budget (11/30/2026), as on the Factory page. Output (100 / 200 / 300), waitlist facts and the January 2028 8-station launch match the Mission and Factory pages.</p></div>
       </aside>
     </div>
 
@@ -1193,7 +1195,7 @@ button { font: inherit; cursor: pointer; }
       mk("line", { x1: 70, x2: 580, y1: Y(v), y2: Y(v), class: "grid" });
       mk("text", { x: 62, y: Y(v) + 4, "text-anchor": "end" }).textContent = "$" + v / 1000 + "K";
     }
-    mk("rect", { x: 70, width: 510, y: Y(670000), height: Y(600000) - Y(670000), class: "band" });
+    mk("rect", { x: 70, width: 510, y: Y(670000) - 2, height: 4, class: "band" });
     const cols = ST.map((st, i) => {
       const x = 100 + i * 125, w = 76;
       const col = mk("rect", { x, width: w, y: Y(st.total), height: Y(0) - Y(st.total), class: "col" + (st.projected ? " proj" : "") });

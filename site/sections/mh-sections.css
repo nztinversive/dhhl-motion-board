@@ -195,6 +195,8 @@
 .mhs .cbar-mark span b { color: var(--white); font-weight: 700; }
 .mhs .cbar-mark.a span { top: -20px; }
 .mhs .cbar-mark.b span { bottom: -20px; }
+.mhs .cbar-note { margin: -12px 0 0; font-size: 14px; color: var(--mh-sub); }
+.mhs .cbar-note b { color: var(--white); font-weight: 700; }
 .mhs .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .mhs .metric { border: 1px solid var(--mh-line); border-radius: 4px; padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .mhs .metric > span:first-child i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; background: var(--c); }
