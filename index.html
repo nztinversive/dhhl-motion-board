@@ -292,6 +292,12 @@ button { font: inherit; cursor: pointer; }
 .tl span { display: block; font-size: 10.5px; line-height: 1.3; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mh-sub); }
 .tl.gold b { color: var(--mh-gold); }
 .tl.pre { opacity: 0; transform: translateY(6px); }
+@media (max-width: 600px) {
+  .wl-tower-row { grid-template-columns: minmax(0, 1fr); }
+  .tower-labels { display: grid; gap: 10px; }
+  .tl { position: static; }
+  .tl span { font-size: 12px; }
+}
 .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
 .bar { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .bar b { font-size: 24px; font-weight: 800; color: var(--white); font-variant-numeric: tabular-nums; }
@@ -329,7 +335,7 @@ button { font: inherit; cursor: pointer; }
 }
 .line-ctrl button:hover { background: #ebc468; }
 .line-ctrl button svg { width: 14px; height: 14px; }
-.line-ctrl input { flex: 1; min-width: 0; accent-color: var(--mh-gold); }
+.line-ctrl input { flex: 1; min-width: 0; min-height: 44px; margin: 0; accent-color: var(--mh-gold); }
 .stages { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .stage { border-top: 3px solid var(--mh-line); padding: 12px 4px 0 0; display: grid; gap: 4px; align-content: start; transition: border-color 300ms; }
 .stage .ix { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--mh-mint); font-variant-numeric: tabular-nums; }
@@ -368,6 +374,10 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- 03 throttle ---------- */
 .console { container-type: inline-size; margin-top: 36px; display: grid; gap: 22px; }
+#throttle .console {
+  padding: clamp(16px, 3.2vw, 40px); border-radius: 6px; background: linear-gradient(180deg, var(--mh-band), var(--mh-dark)); color: var(--white);
+  --fg: var(--white); --tx: #dbe7e8; --mu: var(--mh-sub); --ln: var(--mh-line); --eb: var(--mh-gold);
+}
 .th-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .th-homes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .th-homes b { font-size: clamp(56px, 6.8vw, 84px); font-weight: 800; line-height: .95; color: var(--white); font-variant-numeric: tabular-nums; }
@@ -376,12 +386,12 @@ button { font: inherit; cursor: pointer; }
 .th-pct b { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--mh-gold); }
 .th-pct span { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mh-mint); }
 .slider { display: grid; gap: 10px; background: var(--mh-tabs); border: 1px solid var(--mh-tabs-line); border-radius: 8px; padding: 14px 16px 12px; }
-.slider input { width: 100%; accent-color: var(--mh-gold); height: 28px; }
+.slider input { width: 100%; accent-color: var(--mh-gold); height: 44px; margin: 0; }
 .ticks { position: relative; height: 50px; }
 .ticks button {
   position: absolute; top: 0; left: calc(var(--p) * 100%); transform: translateX(calc(var(--p) * -100%));
   border: 0; background: none; border-radius: 4px; padding: 6px 12px 8px; display: grid; gap: 1px; text-align: left;
-  font-family: var(--f-sans); color: var(--white); white-space: nowrap; transition: background var(--t-ui);
+  font-family: var(--f-sans); color: var(--white); white-space: nowrap; transition: background var(--t-ui); min-height: 44px; align-content: center;
 }
 .ticks button b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ticks button span { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mh-mint); }
@@ -416,7 +426,7 @@ button { font: inherit; cursor: pointer; }
 }
 @container (max-width: 420px) {
   .metrics { grid-template-columns: minmax(0, 1fr); }
-  .ticks { height: 36px; }
+  .ticks { height: 44px; }
   .ticks button { padding: 5px 7px 7px; }
   .ticks button b { font-size: 14px; }
   .ticks button span { display: none; }
@@ -432,6 +442,23 @@ button { font: inherit; cursor: pointer; }
 .chart .col.proj { stroke: var(--mh-teal); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .chart .col.on { fill: var(--mh-teal); }
 .chart .val { font-weight: 700; fill: var(--mh-ink); }
+#thChart text.short { display: none; }
+/* phones: the four stage totals as horizontal bars instead of the column chart */
+.th-rows { display: none; list-style: none; margin: 14px 0 0; padding: 0; gap: 12px; }
+.th-rows li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 10px; align-items: center; font-size: 13px; color: var(--mh-gray); }
+.th-rows li > b { grid-column: 2; font-size: 15px; font-weight: 700; color: var(--mh-ink); font-variant-numeric: tabular-nums; }
+.th-rows .bar { position: relative; height: 14px; border-radius: 3px; background: #eef3f3; }
+.th-rows .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: #c9dcdd; transition: background 300ms; }
+.th-rows .bar s { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed #c9a24a; }
+.th-rows li.on .bar i { background: var(--mh-teal); }
+.th-rows li.proj .bar i { box-shadow: inset 0 0 0 1.5px var(--mh-teal); }
+.th-rows-note { display: none; margin: 10px 0 0; font-size: 12.5px; color: var(--mh-gray); }
+@container (max-width: 420px) {
+  .chart-scroll { display: none; }
+  .th-rows { display: grid; }
+  .th-rows-note { display: block; }
+  .cbar-mark .opt { display: none; }
+}
 .chart text.foot { font-size: 11px; }
 .chart-title { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--mh-gray); }
 .chart-title b { color: var(--mh-teal); font-size: 17px; font-weight: 700; }
@@ -447,7 +474,7 @@ button { font: inherit; cursor: pointer; }
 .tl-nav .now-pill { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mh-gray); }
 .tl-nav .now-pill b { background: var(--mh-gold); color: var(--mh-dark); border-radius: 3px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 4px 9px; }
 .tl-years { display: flex; gap: 4px; margin-left: auto; padding: 6px; border: 1px solid var(--mh-rule); border-radius: 8px; background: #f3f7f7; }
-.tl-years button { padding: 8px 10px; border: 0; border-radius: 4px; background: transparent; color: var(--mh-gray); font: 700 14px var(--f-sans); }
+.tl-years button { min-height: 44px; padding: 8px 12px; border: 0; border-radius: 4px; background: transparent; color: var(--mh-gray); font: 700 14px var(--f-sans); }
 .tl-years button[aria-selected="true"] { background: var(--white); color: var(--mh-teal); box-shadow: inset 0 -4px 0 var(--mh-gold); }
 @media (max-width: 600px) {
   .tl-nav .now-pill { flex-basis: 100%; }
@@ -456,7 +483,7 @@ button { font: inherit; cursor: pointer; }
 }
 .tl-nav .arrows { display: flex; gap: 6px; }
 .tl-nav .arrows button {
-  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px;
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 4px;
   border: 1px solid var(--mh-rule); background: var(--white); color: var(--mh-teal);
 }
 .tl-nav .arrows button:hover { border-color: var(--mh-teal); }
@@ -464,6 +491,10 @@ button { font: inherit; cursor: pointer; }
 .tl-scroll { container-type: inline-size; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
 .tl-track { --end-space: max(0px, calc(100cqw - 200px)); position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 0; padding: 34px var(--end-space) 0 0; width: max-content; }
 .tl-rail { position: absolute; left: 0; right: var(--end-space); top: 52px; height: 3px; background: var(--mh-rule); }
+@media (max-width: 600px) {
+  /* phones: one whole milestone per swipe */
+  .tl-track { grid-auto-columns: 100cqw; --end-space: 0px; }
+}
 .tl-rail i { position: absolute; inset: 0; background: var(--mh-teal); transform-origin: left; transform: scaleX(1); }
 .ms { scroll-snap-align: start; position: relative; padding: 32px 22px 0 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .ms::before {
@@ -514,7 +545,7 @@ button { font: inherit; cursor: pointer; }
 .cfg-photo img.plan { object-fit: contain; background: #fff; }
 .cfg-photo img.out { opacity: 0; }
 .cfg-views { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10, 59, 66, .88); }
-.cfg-views button { border: 0; border-radius: 999px; padding: 8px 14px; background: none; color: var(--white); font-family: var(--f-sans); font-size: 13.5px; font-weight: 700; transition: background var(--t-ui), color var(--t-ui); }
+.cfg-views button { min-height: 44px; border: 0; border-radius: 999px; padding: 8px 14px; background: none; color: var(--white); font-family: var(--f-sans); font-size: 13.5px; font-weight: 700; transition: background var(--t-ui), color var(--t-ui); }
 .cfg-views button:hover { background: rgba(255, 255, 255, .14); }
 .cfg-views button[aria-pressed="true"] { background: var(--white); color: var(--mh-teal); }
 .cfg-card .cfg-asof { margin: -4px 0 0; font-size: 12.5px; color: var(--mh-gray); }
@@ -534,7 +565,7 @@ button { font: inherit; cursor: pointer; }
 .cfg-price b { font-size: clamp(34px, 3.6vw, 46px); font-weight: 800; line-height: 1; color: var(--mh-teal); font-variant-numeric: tabular-nums; }
 .cfg-sub { font-size: 14px; line-height: 1.45; color: var(--mh-gray); }
 .cfg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.cfg-actions button { border: 1px solid var(--mh-teal); background: var(--white); color: var(--mh-teal); border-radius: 4px; padding: 8px 14px; font-family: var(--f-sans); font-size: 14px; font-weight: 700; transition: background var(--t-ui), color var(--t-ui); }
+.cfg-actions button { min-height: 44px; border: 1px solid var(--mh-teal); background: var(--white); color: var(--mh-teal); border-radius: 4px; padding: 8px 14px; font-family: var(--f-sans); font-size: 14px; font-weight: 700; transition: background var(--t-ui), color var(--t-ui); }
 .cfg-actions button:hover, .cfg-actions button.done { background: var(--mh-teal); color: var(--white); }
 .cfg-group { margin: 8px 0 -2px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mh-gray); }
 .cfg-colors { display: grid; gap: 8px; }
@@ -594,6 +625,7 @@ button { font: inherit; cursor: pointer; }
 .gal-tabs button span { padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .gal-tabs button:hover { color: var(--white); }
 .gal-tabs button[aria-selected="true"] { background: var(--white); color: var(--mh-teal); box-shadow: inset 0 -4px 0 var(--mh-gold); }
+.gal-tabs button:not([aria-selected="true"]) span { color: var(--white); }
 .gal-tabs button[aria-selected="true"] span { background: #e3ecec; }
 .gal-note { margin: 0; font-size: 14px; color: var(--mh-sub); }
 .gal { margin-top: 16px; }
@@ -623,6 +655,7 @@ button { font: inherit; cursor: pointer; }
 .gal-zoom { position: absolute; top: 14px; right: 14px; z-index: 2; }
 .gal-zoom:hover, .gal-close:hover { background: var(--mh-teal); }
 .gal-thumbs { margin-top: 12px; display: flex; gap: 10px; overflow-x: auto; padding: 4px 3px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.gal-thumbs.more { -webkit-mask-image: linear-gradient(90deg, #000 76%, transparent); mask-image: linear-gradient(90deg, #000 76%, transparent); }
 .gal-thumbs button {
   flex: 0 0 136px; aspect-ratio: 3 / 2; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--mh-fill);
   opacity: .6; box-shadow: 0 0 0 1px var(--mh-line); scroll-snap-align: start; transition: opacity var(--t-ui), box-shadow var(--t-ui);
@@ -643,7 +676,7 @@ button { font: inherit; cursor: pointer; }
 .gal-box-bar b { color: var(--white); font-weight: 800; }
 @media (max-width: 600px) {
   .gal-stage { aspect-ratio: 4 / 3; }
-  .gal-nav { width: 40px; height: 40px; margin-top: -20px; }
+  .gal-nav { width: 44px; height: 44px; margin-top: -22px; }
   .gal-nav.prev { left: 8px; }
   .gal-nav.next { right: 8px; }
   .gal-zoom { top: 8px; right: 8px; padding: 8px 12px; }
@@ -678,8 +711,10 @@ button { font: inherit; cursor: pointer; }
 }
 @media (max-width: 600px) {
   .chart { min-width: 0; }
-  #thChart text { font-size: 21px; }
-  #thChart text.foot { font-size: 17px; }
+  #thChart text { font-size: 27px; }
+  #thChart text.foot { font-size: 24px; }
+  #thChart text.ax, #thChart text.val:not(.short) { display: none; }
+  #thChart text.short { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -928,7 +963,7 @@ button { font: inherit; cursor: pointer; }
       <div class="frame-wrap">
         <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>03 Throttle</span><span class="tools"><span class="dims" data-dims></span><button class="replay" type="button" data-replay="throttle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Replay</button></span></div>
         <div class="frame">
-          <div class="sec sec-band">
+          <div class="sec sec-light">
             <p class="eyebrow">The cost, stage by stage</p>
             <h2 class="h2">Slide the cost of a home down.</h2>
             <p class="lede">Each production stage takes cost out of a home. Move from the two model homes to the projected Hawaiʻi finishing factory and see where the savings come from.</p>
@@ -951,7 +986,7 @@ button { font: inherit; cursor: pointer; }
                 <div class="cbar" id="cbar" role="img" aria-label="Cost per home by part for the selected stage">
                   <i data-k="mod"></i><i data-k="transport"></i><i data-k="site"></i><i data-k="finish"></i>
                 </div>
-                <div class="cbar-mark b" style="--x:.8375" aria-hidden="true"><span><b>$670K</b> stick-built DHHL home · 4 bed / 3 bath</span></div>
+                <div class="cbar-mark b" style="--x:.8375" aria-hidden="true"><span><b>$670K</b> stick-built DHHL home<span class="opt"> · 4 bed / 3 bath</span></span></div>
               </div>
               <p class="cbar-note">A typical 1,600 sq ft home to buy in Hawaiʻi: <b>$1,016,000–$1,502,400</b></p>
               <div class="metrics">
@@ -1261,7 +1296,7 @@ button { font: inherit; cursor: pointer; }
     let raf = 0, playing = false, t0 = 0, from = 0;
     const DUR = 9000;
     const setBtn = () => {
-      btnText.textContent = playing ? "Pause" : "Play";
+      btnText.textContent = reduce ? "Show final stage" : playing ? "Pause" : "Play";
       btnIcon.setAttribute("d", playing ? "M4 2.5h3v11H4zM9 2.5h3v11H9z" : "M4 2.5v11l9-5.5z");
     };
     const stop = () => { playing = false; cancelAnimationFrame(raf); setBtn(); };
@@ -1312,7 +1347,7 @@ button { font: inherit; cursor: pointer; }
     };
     for (const v of [0, 200000, 400000, 600000, 800000]) {
       mk("line", { x1: 70, x2: 580, y1: Y(v), y2: Y(v), class: "grid" });
-      mk("text", { x: 62, y: Y(v) + 4, "text-anchor": "end" }).textContent = "$" + v / 1000 + "K";
+      mk("text", { x: 62, y: Y(v) + 4, "text-anchor": "end", class: "ax" }).textContent = "$" + v / 1000 + "K";
     }
     mk("rect", { x: 70, width: 510, y: Y(670000) - 2, height: 4, class: "band" });
     const cols = ST.map((st, i) => {
@@ -1320,10 +1355,21 @@ button { font: inherit; cursor: pointer; }
       const col = mk("rect", { x, width: w, y: Y(st.total), height: Y(0) - Y(st.total), class: "col" + (st.projected ? " proj" : "") });
       const val = mk("text", { x: x + w / 2, y: Y(st.total) - 8, "text-anchor": "middle", class: "val" });
       val.textContent = fmt$(st.total);
+      // phones: the chart shrinks to under half size, so it drops the axis and shows rounded values in bigger type
+      mk("text", { x: x + w / 2, y: Y(st.total) - 10, "text-anchor": "middle", class: "val short" }).textContent = "$" + Math.round(st.total / 1000) + "K";
       mk("text", { x: x + w / 2, y: 242, "text-anchor": "middle" }).textContent = `Stage ${st.n}${st.projected ? "*" : ""}`;
       return col;
     });
     mk("text", { x: 580, y: 258, "text-anchor": "end", class: "foot" }).textContent = "* projected Q1 2028";
+    const rowsEl = document.createElement("ol");
+    rowsEl.className = "th-rows";
+    rowsEl.setAttribute("aria-hidden", "true");
+    rowsEl.innerHTML = ST.map((st) => `<li class="${st.projected ? "proj" : ""}"><span>Stage ${st.n}${st.projected ? "*" : ""}</span><span class="bar"><i style="width:${(st.total / MAX * 100).toFixed(1)}%"></i><s style="left:${(670000 / MAX * 100).toFixed(1)}%"></s></span><b>${fmt$(st.total)}</b></li>`).join("");
+    const rowsNote = document.createElement("p");
+    rowsNote.className = "th-rows-note";
+    rowsNote.textContent = "Dashed line: $670K stick-built DHHL home. * projected Q1 2028";
+    svg.closest(".chart-scroll").after(rowsEl, rowsNote);
+    const rows = [...rowsEl.children];
 
     // the total counts between stages instead of jumping
     let shown = ST[3].total, countRaf = 0;
@@ -1358,6 +1404,7 @@ button { font: inherit; cursor: pointer; }
       }
       ticks.forEach((t) => t.classList.toggle("on", +t.dataset.set === n));
       cols.forEach((c, i) => c.classList.toggle("on", i === n - 1));
+      rows.forEach((r, i) => r.classList.toggle("on", i === n - 1));
       slider.value = n;
       slider.setAttribute("aria-valuetext", `Stage ${n}, ${st.name}: ${fmt$(st.total)} per home${st.projected ? ", projected" : ""}`);
       countTo(st.total, instant);
@@ -1409,7 +1456,7 @@ button { font: inherit; cursor: pointer; }
     const selectNearestYear = () => {
       const distance = (tab) => Math.abs(yearOffset(tab) - scroller.scrollLeft);
       const nearest = yearTabs.reduce((closest, tab) => distance(tab) <= distance(closest) ? tab : closest);
-      yearTabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab === nearest)));
+      yearTabs.forEach((tab) => { tab.setAttribute("aria-selected", String(tab === nearest)); tab.tabIndex = tab === nearest || tab === document.activeElement ? 0 : -1; });
     };
     yearTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -1418,7 +1465,13 @@ button { font: inherit; cursor: pointer; }
     });
     scroller.addEventListener("scroll", selectNearestYear, { passive: true });
     selectNearestYear();
-    const by = (dir) => scroller.scrollBy({ left: dir * 200, behavior: reduce ? "auto" : "smooth" });
+    const by = (dir) => scroller.scrollBy({ left: dir * (scroller.querySelector(".ms")?.offsetWidth || 200), behavior: reduce ? "auto" : "smooth" });
+    yearTabs[0].parentElement.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const i = yearTabs.indexOf(document.activeElement), n = yearTabs[(i + (e.key === "ArrowRight" ? 1 : -1) + yearTabs.length) % yearTabs.length];
+      n.focus(); n.click();
+    });
     document.getElementById("tlPrev").addEventListener("click", () => by(-1));
     document.getElementById("tlNext").addEventListener("click", () => by(1));
     scroller.addEventListener("keydown", (e) => {
@@ -1531,7 +1584,7 @@ button { font: inherit; cursor: pointer; }
 
     const render = (instant) => {
       tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.model === model.id)));
-      colorsEl.innerHTML = model.colors.map(([id, name]) => `<button type="button" role="radio" data-color="${id}" aria-checked="${id === color}"><img src="${IMG}${model.id}-${id}-thumb.webp" alt=""><b>${name}</b><em>Included</em></button>`).join("");
+      colorsEl.innerHTML = model.colors.map(([id, name]) => `<button type="button" role="radio" data-color="${id}" aria-checked="${id === color}" tabindex="${id === color ? 0 : -1}"><img src="${IMG}${model.id}-${id}-thumb.webp" alt=""><b>${name}</b><em>Included</em></button>`).join("");
       $("cfgRoof").innerHTML = `<span><b>${model.roof.name}</b><small>${model.roof.desc}</small></span><em>Included</em>`;
       $("cfgSpecs").innerHTML = `<div><dt>Modules</dt><dd>${model.modules}</dd></div><div><dt>Footprint</dt><dd>${model.footprint}</dd></div><div><dt>Living area</dt><dd>${model.sqft.toLocaleString("en-US")} sq ft</dd></div>`;
       $("cfgFeats").innerHTML = model.feats.map((f) => `<li>${f}</li>`).join("");
@@ -1580,6 +1633,20 @@ button { font: inherit; cursor: pointer; }
       color = b.dataset.color; if (view === "plan") view = "front"; render();
       colorsEl.querySelector(`[data-color="${color}"]`).focus();
     });
+    colorsEl.addEventListener("keydown", (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const ids = model.colors.map(([id]) => id);
+      color = ids[(ids.indexOf(color) + step + ids.length) % ids.length]; if (view === "plan") view = "front"; render();
+      colorsEl.querySelector(`[data-color="${color}"]`).focus();
+    });
+    // a search result (or any link) for this page with #configure=... opens that home here
+    window.addEventListener("hashchange", () => {
+      if (!fromLink()) return;
+      render();
+      root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
     views.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { view = b.dataset.view; render(); } });
     list.addEventListener("change", (e) => {
       if (!e.target.matches("input")) return;
@@ -1587,8 +1654,10 @@ button { font: inherit; cursor: pointer; }
     });
     $("cfgCopy").addEventListener("click", async (e) => {
       const btn = e.currentTarget, url = linkFor();
-      try { await navigator.clipboard.writeText(url); } catch { window.prompt("Copy this link:", url); }
+      let copied = true;
+      try { await navigator.clipboard.writeText(url); } catch { copied = window.prompt("Copy this link:", url) !== null; }
       history.replaceState(null, "", url);
+      if (!copied) return;
       btn.textContent = "Link copied"; btn.classList.add("done");
       setTimeout(() => { btn.textContent = "Copy link to this home"; btn.classList.remove("done"); }, 2000);
     });
@@ -1601,7 +1670,7 @@ button { font: inherit; cursor: pointer; }
 <h1>${model.name}</h1><div>${model.beds} bed · ${model.baths} bath · ${model.sqft.toLocaleString("en-US")} sq ft · ${colorName()} · ${model.roof.name}</div>
 <div class="p">${fmt$(total())}</div><div>Modular price, as of ${PRICING.asOf}. Subject to change. Includes paint, panelized deck and mini-split HVAC. ${PRICING.excludes}${picked.some((o) => o.price == null) ? " Options marked pricing TBD are not included in this total." : ""}</div>
 <h2>Options</h2><div>${picked.length ? picked.map((o) => `${o.name} (${o.price == null ? "pricing TBD" : "+" + fmt$(o.price)})`).join("<br>") : "None selected"}</div>
-<h2>Exterior and floor plan</h2><img src="${photo.src}"><img src="${plan.src}"><div style="font-size:13px;color:#4a5654">Exterior image is an illustrative rendering; finishes and colors may vary. Floor plan is preliminary, not for construction.</div>
+<h2>Exterior and floor plan</h2><img src="${new URL(`${IMG}${model.id}-${color}.webp`, location.href).href}"><img src="${plan.src}"><div style="font-size:13px;color:#4a5654">Exterior image is an illustrative rendering; finishes and colors may vary. Floor plan is preliminary, not for construction.</div>
 <p style="margin-top:20px">Link: ${linkFor()}<br>Questions? Call DHHL at (808) 620-9500, Mon–Fri, 7:45am–4:30pm.</p>`);
       w.document.close(); w.focus(); setTimeout(() => w.print(), 600);
     });
@@ -1709,6 +1778,10 @@ button { font: inherit; cursor: pointer; }
       });
     }
 
+    const more = () => thumbs.classList.toggle("more", thumbs.scrollLeft + thumbs.clientWidth < thumbs.scrollWidth - 4);
+    thumbs.addEventListener("scroll", more, { passive: true });
+    window.addEventListener("resize", more);
+
     function setSet(name, focus) {
       tabs.forEach((t) => {
         const on = t.dataset.set === name;
@@ -1720,6 +1793,8 @@ button { font: inherit; cursor: pointer; }
       thumbs.innerHTML = list.map((p, k) =>
         `<button type="button" style="--i:${k}" aria-label="Photo ${k + 1} of ${list.length}: ${p.title}"><img src="${p.thumb}" alt="" loading="lazy" width="360" height="240"></button>`).join("");
       if (!reduce) { thumbs.classList.remove("play"); void thumbs.offsetWidth; thumbs.classList.add("play"); }
+      thumbs.scrollLeft = 0;
+      more();
       show(0, false);
     }
 

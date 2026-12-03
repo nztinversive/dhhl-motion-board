@@ -212,7 +212,7 @@
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           const target = Array.from(document.querySelector('#dc-root').querySelectorAll(headings))
             .find((heading) => clean(heading.textContent) === entry.heading);
-          if (!target) return;
+          if (!target) { close(); return; }
           event.preventDefault();
           close();
           if (!target.hasAttribute('tabindex')) {
@@ -228,7 +228,8 @@
 
     async function search() {
       close();
-      const query = fold(input.value.trim().replace(/\s+/g, ' '));
+      // ignore quotes typed around a phrase
+      const query = fold(input.value.trim().replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').trim().replace(/\s+/g, ' '));
       if (!query) return;
       const request = revision;
       const entries = await index;
@@ -241,7 +242,9 @@
           entry.bodyKey.includes(query) ? 2 : fold(entry.name).includes(query) ? 1 : 0;
         const everyWord = words.length > 1 && words.every((word) => all.includes(word));
         const inHeading = words.filter((word) => entry.headingKey.includes(word)).length;
-        return { entry, rank: phrase || (everyWord ? 0.5 + inHeading * 0.1 : 0) };
+        // within the same rank, sections that mention the query more often come first
+        const mentions = Math.min(9, all.split(words[0]).length - 1);
+        return { entry, rank: (phrase || (everyWord ? 0.5 + inHeading * 0.1 : 0)) + (phrase || everyWord ? mentions * 0.01 : 0) };
       }).filter(({ rank }) => rank > 0).sort((a, b) => b.rank - a.rank);
       const shown = matches.slice(0, 8);
       panel.replaceChildren(...shown.map(({ entry }) => resultLink(entry, query)));
