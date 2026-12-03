@@ -8,7 +8,8 @@
   "line": "<section id=\"line\" class=\"mhs sec sec-dark\"><div class=\"mhs-inner\">\n<p class=\"eyebrow\">An optimized solution</p>\n<h2 class=\"h2\">Proven systems, <em>powered by local union labor.</em></h2>\n<p class=\"lede\">A DHHL owned finishing factory creates lasting local production capacity, quality control, and housing infrastructure. Semi-finished modular units are produced in Colorado, shipped to Honolulu, and finished by union labor before local site delivery.</p>\n<div class=\"scene-scroll\">\n<div class=\"scene\">\n<div class=\"regions\" aria-hidden=\"true\"><span>Colorado</span><span>Ocean freight</span><span>Oʻahu · Kalaeloa</span></div>\n<svg id=\"lineSvg\" viewBox=\"0 0 1200 290\" role=\"img\" aria-label=\"A home moves along six stations: design and engineering, core modular production in Colorado, domestic and ocean logistics, Hawaiʻi factory finishing at Kalaeloa, local site completion, and homeowner delivery.\">\n<defs>\n<linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" style=\"stop-color:#072f35\"/>\n<stop offset=\"0.55\" style=\"stop-color:#0a3b42\"/>\n<stop offset=\"1\" style=\"stop-color:#16626b\"/>\n</linearGradient>\n<linearGradient id=\"dawn\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0.45\" style=\"stop-color:#2b64a8;stop-opacity:0\"/>\n<stop offset=\"1\" style=\"stop-color:#2b64a8;stop-opacity:.55\"/>\n</linearGradient>\n<clipPath id=\"oceanClip\"><rect x=\"512\" y=\"206\" width=\"176\" height=\"84\"/></clipPath>\n</defs>\n<rect width=\"1200\" height=\"290\" rx=\"0\" style=\"fill:url(#sky)\"/>\n<rect id=\"dawnLayer\" width=\"1200\" height=\"290\" style=\"fill:url(#dawn)\" opacity=\"0\"/>\n<g id=\"stars\" style=\"fill:#a8c8cb\">\n<circle cx=\"60\" cy=\"40\" r=\"1.4\"/><circle cx=\"150\" cy=\"78\" r=\"1\"/><circle cx=\"230\" cy=\"32\" r=\"1.2\"/><circle cx=\"320\" cy=\"64\" r=\"1\"/><circle cx=\"400\" cy=\"28\" r=\"1.4\"/><circle cx=\"470\" cy=\"90\" r=\"1\"/><circle cx=\"540\" cy=\"46\" r=\"1.2\"/><circle cx=\"620\" cy=\"24\" r=\"1\"/>\n</g>\n<g id=\"sun\"><circle cx=\"1090\" cy=\"150\" r=\"46\" style=\"fill:#e0b44c\" opacity=\".2\"/><circle cx=\"1090\" cy=\"150\" r=\"18\" style=\"fill:#f0d9a3\"/></g>\n<path d=\"M688 206 L740 186 L790 176 L840 152 L880 136 L930 150 L985 124 L1040 146 L1100 138 L1150 156 L1200 162 L1200 206 Z\" style=\"fill:#0c4148\"/>\n<rect x=\"0\" y=\"206\" width=\"512\" height=\"84\" style=\"fill:#072f35\"/>\n<rect x=\"688\" y=\"206\" width=\"512\" height=\"84\" style=\"fill:#072f35\"/>\n<rect x=\"512\" y=\"206\" width=\"176\" height=\"84\" style=\"fill:#135a63\"/>\n<g clip-path=\"url(#oceanClip)\"><g class=\"waves\" style=\"fill:none;stroke:#2b64a8;stroke-width:1.5\">\n<path d=\"M500 226 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\"/>\n<path d=\"M490 244 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" opacity=\".6\"/>\n<path d=\"M500 262 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" opacity=\".35\"/>\n</g></g>\n<line x1=\"20\" y1=\"206\" x2=\"512\" y2=\"206\" style=\"stroke:var(--mh-blue);stroke-width:3\"/>\n<line x1=\"688\" y1=\"206\" x2=\"1180\" y2=\"206\" style=\"stroke:var(--mh-ochre);stroke-width:3\"/>\n<line x1=\"512\" y1=\"206\" x2=\"688\" y2=\"206\" style=\"stroke:var(--mh-copper);stroke-width:3;stroke-dasharray:4 6\"/>\n<g id=\"stations\"></g>\n<g id=\"home\">\n<g id=\"gTruck\"><rect x=\"-42\" y=\"0\" width=\"84\" height=\"5\" style=\"fill:#a8c8cb\"/><circle cx=\"-26\" cy=\"10\" r=\"5\" style=\"fill:#0a3b42;stroke:#a8c8cb;stroke-width:1.5\"/><circle cx=\"26\" cy=\"10\" r=\"5\" style=\"fill:#0a3b42;stroke:#a8c8cb;stroke-width:1.5\"/></g>\n<g id=\"gBarge\"><path d=\"M-56 2 L56 2 L46 18 L-46 18 Z\" style=\"fill:#0a3b42;stroke:#a8c8cb;stroke-width:1.5\"/></g>\n<g id=\"gSite\"><rect x=\"-40\" y=\"0\" width=\"80\" height=\"6\" style=\"fill:#f0d9a3\"/><circle cx=\"-46\" cy=\"-4\" r=\"6\" style=\"fill:#a8d3b3\"/><circle cx=\"46\" cy=\"-5\" r=\"7\" style=\"fill:#a8d3b3\"/></g>\n<g id=\"gDesign\" style=\"fill:none;stroke:#a8c8cb;stroke-width:1.5;stroke-dasharray:4 3\"><rect x=\"-32\" y=\"-36\" width=\"64\" height=\"36\"/><path d=\"M-38 -36 L0 -60 L38 -36\"/><line x1=\"-32\" y1=\"-18\" x2=\"32\" y2=\"-18\" opacity=\".5\"/></g>\n<g id=\"gWalls\"><rect x=\"-32\" y=\"-36\" width=\"64\" height=\"36\" style=\"fill:#2b64a8;stroke:#a8c8cb;stroke-width:1.5\"/><rect id=\"w1\" x=\"-24\" y=\"-27\" width=\"13\" height=\"11\" style=\"fill:#0e4f57\"/><rect id=\"w2\" x=\"11\" y=\"-27\" width=\"13\" height=\"11\" style=\"fill:#0e4f57\"/></g>\n<g id=\"gRoof\"><path d=\"M-40 -36 L0 -62 L40 -36 Z\" style=\"fill:#0e4f57;stroke:#ffffff;stroke-width:1.5;stroke-linejoin:round\"/><line x1=\"-32\" y1=\"-8\" x2=\"32\" y2=\"-8\" style=\"stroke:#a8c8cb\" opacity=\".5\"/></g>\n<g id=\"gDoor\"><rect x=\"-6\" y=\"-22\" width=\"12\" height=\"22\" style=\"fill:#0e4f57\"/></g>\n<g id=\"gLit\"><circle cx=\"0\" cy=\"-26\" r=\"54\" style=\"fill:#e0b44c\" opacity=\".14\"/><rect x=\"-24\" y=\"-27\" width=\"13\" height=\"11\" style=\"fill:#e0b44c\"/><rect x=\"11\" y=\"-27\" width=\"13\" height=\"11\" style=\"fill:#e0b44c\"/></g>\n</g>\n</svg>\n</div>\n</div>\n<div class=\"line-ctrl\">\n<button type=\"button\" id=\"linePlay\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path id=\"linePlayIcon\" d=\"M4 2.5v11l9-5.5z\" fill=\"currentColor\"/></svg><span id=\"linePlayText\">Play</span></button>\n<input type=\"range\" id=\"lineScrub\" min=\"0\" max=\"1000\" value=\"1000\" aria-label=\"Move the home along the line\">\n</div>\n<ol class=\"stages\" id=\"stages\">\n<li class=\"stage\"><span class=\"ix\">01</span><b>Design + engineering</b><span>DHHL + operating and design partners</span></li>\n<li class=\"stage\"><span class=\"ix\">02</span><b>Core modular production</b><span>Semi-finished units · production partner</span></li>\n<li class=\"stage\"><span class=\"ix\">03</span><b>Domestic + ocean logistics</b><span>Mainland freight, port + ocean partners</span></li>\n<li class=\"stage\"><span class=\"ix\">04</span><b>Hawaiʻi factory finishing</b><span>DHHL ownership · FW management · Hawaiʻi labor</span></li>\n<li class=\"stage\"><span class=\"ix\">05</span><b>Local site completion</b><span>DHHL + Hawaiʻi general contractors</span></li>\n<li class=\"stage\"><span class=\"ix\">06</span><b>Homeowner delivery</b><span>DHHL beneficiaries</span></li>\n</ol>\n<div class=\"proof\">\n<div class=\"wcard\" style=\"--edge:var(--mh-blue)\"><span class=\"k\">Mod production</span><span class=\"t\">Operating today</span><p>Fading West's Colorado factory. Core modular production runs today.</p></div>\n<div class=\"wcard\" style=\"--edge:var(--mh-copper)\"><span class=\"k\">Transportation &amp; logistics</span><span class=\"t\">Proven route</span><p>Modular units travel by ocean barge through standard freight channels, a leg that has already been completed.</p></div>\n<div class=\"wcard\" style=\"--edge:var(--mh-ochre)\"><span class=\"k\">Hawaiʻi finishing</span><span class=\"t\">Local finishing</span><p>Hawaiʻi labor finishes every home inside the Kalaeloa facility.</p></div>\n</div>\n</div></section>",
   "throttle": "<section id=\"throttle\" class=\"mhs sec sec-band\"><div class=\"mhs-inner\">\n<p class=\"eyebrow\">The cost, stage by stage</p>\n<h2 class=\"h2\">Slide the cost of a home down.</h2>\n<p class=\"lede\">Each production stage takes cost out of a home. Move from the two model homes to the projected Hawaiʻi finishing factory and see where the savings come from.</p>\n<div class=\"console\">\n<div class=\"th-top\">\n<div class=\"th-homes\"><b id=\"thTotal\">$633,954</b><span id=\"thSqft\">per home · $396 per sq ft</span></div>\n<div class=\"th-pct\"><b id=\"thPct\">−19%</b><span id=\"thPctLbl\">vs. Stage 1</span></div>\n</div>\n<div class=\"slider\">\n<input type=\"range\" id=\"thSlider\" min=\"1\" max=\"4\" step=\"1\" value=\"4\" aria-label=\"Production stage\">\n<div class=\"ticks\">\n<button type=\"button\" data-set=\"1\" style=\"--p:0\"><b>Stage 1</b><span>Two model homes</span></button>\n<button type=\"button\" data-set=\"2\" style=\"--p:.3333\"><b>Stage 2</b><span>22 pilot homes</span></button>\n<button type=\"button\" data-set=\"3\" style=\"--p:.6667\"><b>Stage 3</b><span>40-home barge</span></button>\n<button type=\"button\" data-set=\"4\" style=\"--p:1\" class=\"on\"><b>Stage 4</b><span class=\"proj\">Projected Q1 2028</span></button>\n</div>\n</div>\n<div class=\"cbar-wrap\">\n<div class=\"cbar\" id=\"cbar\" role=\"img\" aria-label=\"Cost per home by part for the selected stage\">\n<i data-k=\"mod\"></i><i data-k=\"transport\"></i><i data-k=\"site\"></i><i data-k=\"finish\"></i>\n</div>\n<div class=\"cbar-mark b\" style=\"--x:.8375\" aria-hidden=\"true\"><span><b>$670K</b> stick-built DHHL home · 4 bed / 3 bath</span></div>\n</div>\n<p class=\"cbar-note\">A typical 1,600 sq ft home to buy in Hawaiʻi: <b>$1,016,000–$1,502,400</b></p>\n<div class=\"metrics\">\n<div class=\"metric\" style=\"--c:var(--mh-blue)\"><span><i></i>Mod cost</span><b id=\"m-mod\">$352,000</b><span id=\"d-mod\">−$30,400 vs. Stage 1</span></div>\n<div class=\"metric\" style=\"--c:var(--mh-copper)\"><span><i></i>Transportation</span><b id=\"m-transport\">$69,943</b><span id=\"d-transport\">−$69,151 vs. Stage 1</span></div>\n<div class=\"metric\" style=\"--c:var(--mh-ochre)\"><span><i></i>Sitework</span><b id=\"m-site\">$192,811</b><span id=\"d-site\">−$68,151 vs. Stage 1</span></div>\n<div class=\"metric\" style=\"--c:var(--mh-mint)\"><span><i></i>Hawaiʻi finish</span><b id=\"m-finish\">$19,200</b><span id=\"d-finish\">added at Stage 4</span></div>\n</div>\n<div class=\"wcard chart-card\">\n<div class=\"chart-title\"><b>Cost per home across the four stages</b><span class=\"legend\"><span><i class=\"band\"></i>Stick-built DHHL home, $670K</span></span></div>\n<div class=\"chart-scroll\"><div class=\"chart\"><svg id=\"thChart\" viewBox=\"0 0 600 260\" role=\"img\" aria-label=\"Column chart of total cost per home: Stage 1 $782,456, Stage 2 $771,986, Stage 3 $641,882, Stage 4 projected $633,954, against a $670,000 stick-built DHHL home.\"></svg></div></div>\n</div>\n</div>\n</div></section>",
   "timeline": "<section id=\"timeline\" class=\"mhs sec sec-light\"><div class=\"mhs-inner\">\n<p class=\"eyebrow\">Execution</p>\n<h2 class=\"h2\">From agreement to <em>factory production.</em></h2>\n<p class=\"lede\">The launch schedule runs from signing the memorandum of agreement in December 2026 through the start of DHHL factory production in January 2028.</p>\n<div class=\"tl-wrap\" id=\"tlWrap\">\n<div class=\"tl-nav\">\n<span class=\"now-pill\"><b>Now</b>December 2026 · 12 milestones over 13 months</span>\n<div class=\"tl-years\" role=\"tablist\" aria-label=\"Milestone year\">\n<button type=\"button\" role=\"tab\" aria-controls=\"tlScroll\" aria-selected=\"true\" data-year=\"2026\">2026</button>\n<button type=\"button\" role=\"tab\" aria-controls=\"tlScroll\" aria-selected=\"false\" data-year=\"2027\">2027</button>\n<button type=\"button\" role=\"tab\" aria-controls=\"tlScroll\" aria-selected=\"false\" data-year=\"2028\">2028</button>\n</div>\n<span class=\"arrows\">\n<button type=\"button\" id=\"tlPrev\" aria-label=\"Previous milestone\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M10 3L5 8l5 5\" stroke=\"currentColor\" stroke-width=\"1.8\" fill=\"none\"/></svg></button>\n<button type=\"button\" id=\"tlNext\" aria-label=\"Next milestone\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6 3l5 5-5 5\" stroke=\"currentColor\" stroke-width=\"1.8\" fill=\"none\"/></svg></button>\n</span>\n</div>\n<div class=\"tl-scroll\" id=\"tlScroll\" tabindex=\"0\" aria-label=\"Milestones, scroll sideways\">\n<ol class=\"tl-track\" id=\"tlTrack\" style=\"list-style:none;margin:0;padding-left:0\"><li class=\"tl-rail\" aria-hidden=\"true\"><i></i></li></ol>\n</div>\n</div>\n</div></section>",
-  "configurator": "<section id=\"configurator\" class=\"mhs sec sec-light\"><div class=\"mhs-inner\">\n<p class=\"eyebrow\">Factory homes · 14′ modules</p>\n<h2 class=\"h2\">Configure a home for Hawaiʻi.</h2>\n<p class=\"lede\">Two homes built from 14-foot factory modules. Choose a model and an exterior, add options, and see the price update.</p>\n<div class=\"cfg-models\" role=\"tablist\" aria-label=\"Home model\" id=\"cfgTabs\"></div>\n<div class=\"cfg\">\n<div class=\"cfg-view\">\n<div class=\"cfg-photo\" id=\"cfgStage\">\n<img id=\"cfgPhoto\" alt=\"\">\n<img id=\"cfgPlan\" class=\"plan\" alt=\"\" hidden>\n<div class=\"cfg-views\" role=\"group\" aria-label=\"View\" id=\"cfgViews\"><button type=\"button\" data-view=\"front\" aria-pressed=\"true\">Front</button><button type=\"button\" data-view=\"angle\" aria-pressed=\"false\">3/4 view</button><button type=\"button\" data-view=\"plan\" aria-pressed=\"false\">Floor plan</button></div>\n</div>\n<p class=\"cfg-planrow\"><a class=\"cfg-planlink\" id=\"cfgPlanLink\" href=\"#\" target=\"_blank\" rel=\"noopener\">Open the floor plan full size</a><span id=\"cfgViewNote\"></span></p>\n<dl class=\"cfg-specs\" id=\"cfgSpecs\"></dl>\n<ul class=\"cfg-feats\" id=\"cfgFeats\"></ul>\n</div>\n<div class=\"cfg-side\">\n<div class=\"wcard cfg-card\">\n<div class=\"cfg-price\">\n<span class=\"k\" id=\"cfgPriceLbl\">Modular price</span>\n<b id=\"cfgPrice\">$277,480</b>\n<span class=\"cfg-sub\" id=\"cfgSub\">Transportation, site work and sales tax are not included.</span>\n</div>\n<p class=\"cfg-asof\" id=\"cfgAsOf\">Pricing as of December 2026. Subject to change.</p>\n<div class=\"cfg-actions\">\n<button type=\"button\" id=\"cfgCopy\">Copy link to this home</button>\n<button type=\"button\" id=\"cfgPrint\">Print summary</button>\n</div>\n</div>\n<p class=\"cfg-group\">Exterior</p>\n<div class=\"cfg-colors\" role=\"radiogroup\" aria-label=\"Exterior colors\" id=\"cfgColors\"></div>\n<p class=\"cfg-group\">Roof</p>\n<div class=\"cfg-roof\" id=\"cfgRoof\"></div>\n<p class=\"cfg-group\" id=\"cfgOptsLbl\">Options</p>\n<ul class=\"cfg-opts\" id=\"cfgOpts\" aria-labelledby=\"cfgOptsLbl\"></ul>\n<p class=\"cfg-note\">Bolt-on capacity and permitting depend on lot size. Questions? Call DHHL at <a href=\"tel:+18086209500\">(808) 620-9500</a>.</p>\n</div>\n</div>\n<div class=\"cfg-bar\" id=\"cfgBar\" aria-hidden=\"true\"><span id=\"cfgBarName\">The Malu · Coral + Seafoam</span><b id=\"cfgBarPrice\">$277,480</b></div>\n</div></section>"
+  "configurator": "<section id=\"configurator\" class=\"mhs sec sec-light\"><div class=\"mhs-inner\">\n<p class=\"eyebrow\">Factory homes · 14′ modules</p>\n<h2 class=\"h2\">Configure a home for Hawaiʻi.</h2>\n<p class=\"lede\">Two homes built from 14-foot factory modules. Choose a model and an exterior, add options, and see the price update.</p>\n<div class=\"cfg-models\" role=\"tablist\" aria-label=\"Home model\" id=\"cfgTabs\"></div>\n<div class=\"cfg\">\n<div class=\"cfg-view\">\n<div class=\"cfg-photo\" id=\"cfgStage\">\n<img id=\"cfgPhoto\" alt=\"\">\n<img id=\"cfgPlan\" class=\"plan\" alt=\"\" hidden>\n<div class=\"cfg-views\" role=\"group\" aria-label=\"View\" id=\"cfgViews\"><button type=\"button\" data-view=\"front\" aria-pressed=\"true\">Front</button><button type=\"button\" data-view=\"angle\" aria-pressed=\"false\">3/4 view</button><button type=\"button\" data-view=\"plan\" aria-pressed=\"false\">Floor plan</button></div>\n</div>\n<p class=\"cfg-planrow\"><a class=\"cfg-planlink\" id=\"cfgPlanLink\" href=\"#\" target=\"_blank\" rel=\"noopener\">Open the floor plan full size</a><span id=\"cfgViewNote\"></span></p>\n<dl class=\"cfg-specs\" id=\"cfgSpecs\"></dl>\n<ul class=\"cfg-feats\" id=\"cfgFeats\"></ul>\n</div>\n<div class=\"cfg-side\">\n<div class=\"wcard cfg-card\">\n<div class=\"cfg-price\">\n<span class=\"k\" id=\"cfgPriceLbl\">Modular price</span>\n<b id=\"cfgPrice\">$277,480</b>\n<span class=\"cfg-sub\" id=\"cfgSub\">Transportation, site work and sales tax are not included.</span>\n</div>\n<p class=\"cfg-asof\" id=\"cfgAsOf\">Pricing as of December 2026. Subject to change.</p>\n<div class=\"cfg-actions\">\n<button type=\"button\" id=\"cfgCopy\">Copy link to this home</button>\n<button type=\"button\" id=\"cfgPrint\">Print summary</button>\n</div>\n</div>\n<p class=\"cfg-group\">Exterior</p>\n<div class=\"cfg-colors\" role=\"radiogroup\" aria-label=\"Exterior colors\" id=\"cfgColors\"></div>\n<p class=\"cfg-group\">Roof</p>\n<div class=\"cfg-roof\" id=\"cfgRoof\"></div>\n<p class=\"cfg-group\" id=\"cfgOptsLbl\">Options</p>\n<ul class=\"cfg-opts\" id=\"cfgOpts\" aria-labelledby=\"cfgOptsLbl\"></ul>\n<p class=\"cfg-note\">Bolt-on capacity and permitting depend on lot size. Questions? Call DHHL at <a href=\"tel:+18086209500\">(808) 620-9500</a>.</p>\n</div>\n</div>\n<div class=\"cfg-bar\" id=\"cfgBar\" aria-hidden=\"true\"><span id=\"cfgBarName\">The Malu · Coral + Seafoam</span><b id=\"cfgBarPrice\">$277,480</b></div>\n</div></section>",
+  "gallery": "<section id=\"gallery\" class=\"mhs sec sec-band\"><div class=\"mhs-inner\">\n<p class=\"eyebrow\">Inside and out · 14′ homes</p>\n<h2 class=\"h2\">See the homes, inside and out.</h2>\n<p class=\"lede\">The Malu and the Koa on Hawaiʻi Island lots, and the island-style rooms inside them.</p>\n<div class=\"gal-head\">\n<div class=\"gal-tabs\" role=\"tablist\" aria-label=\"Photo set\" id=\"galTabs\">\n<button type=\"button\" role=\"tab\" id=\"galTabExt\" aria-controls=\"galView\" aria-selected=\"true\" data-set=\"ext\">Exterior <span id=\"galNExt\">4</span></button>\n<button type=\"button\" role=\"tab\" id=\"galTabInt\" aria-controls=\"galView\" aria-selected=\"false\" tabindex=\"-1\" data-set=\"int\">Interior <span id=\"galNInt\">7</span></button>\n</div>\n<p class=\"gal-note\">Renderings. Finishes, colors and furnishings may vary.</p>\n</div>\n<div class=\"gal\" id=\"galView\" role=\"tabpanel\" aria-labelledby=\"galTabExt\">\n<figure class=\"gal-stage\" id=\"galStage\">\n<img id=\"galA\" alt=\"\">\n<img id=\"galB\" class=\"out\" alt=\"\" aria-hidden=\"true\">\n<button type=\"button\" class=\"gal-zoom\" id=\"galZoom\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Full screen</span></button>\n<button type=\"button\" class=\"gal-nav prev\" id=\"galPrev\" aria-label=\"Previous photo\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n<button type=\"button\" class=\"gal-nav next\" id=\"galNext\" aria-label=\"Next photo\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n<figcaption class=\"gal-cap\"><span><b id=\"galTitle\"></b><span id=\"galCap\"></span></span><span class=\"gal-count\" id=\"galCount\" aria-live=\"polite\"></span></figcaption>\n</figure>\n<div class=\"gal-thumbs\" id=\"galThumbs\" role=\"group\" aria-label=\"Photos\"></div>\n</div>\n<dialog class=\"gal-box\" id=\"galBox\" aria-label=\"Photo viewer\">\n<img id=\"galBoxImg\" alt=\"\">\n<button type=\"button\" class=\"gal-nav prev\" data-step=\"-1\" aria-label=\"Previous photo\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n<button type=\"button\" class=\"gal-nav next\" data-step=\"1\" aria-label=\"Next photo\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n<div class=\"gal-box-bar\"><p id=\"galBoxCap\"></p><button type=\"button\" class=\"gal-close\" id=\"galClose\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg><span>Close</span></button></div>\n</dialog>\n</div></section>"
 };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fmt$ = (n) => "$" + Math.round(n).toLocaleString("en-US");
@@ -497,6 +498,157 @@
         .catch(() => {});
     }
     players.configurator = () => { if (reduce) return; shown = 0; countTo(total()); };
+  })();
+    },
+    gallery: () => {
+  /* ---------- 06 gallery ---------- */
+  (() => {
+    const root = document.getElementById("gallery");
+    if (!root) return;
+    const $ = (id) => document.getElementById(id);
+    // On the site the images sit in ./assets next to the page; on the board they are published under site/assets.
+    const IMG = document.querySelector("[data-mhs]") ? "./assets/" : "site/assets/";
+    // Renderings from the MDI pricing page. [file, title, caption, thumbnail when it lives elsewhere]
+    const SETS = {
+      ext: [
+        ["gallery/ext-street-kona", "A Hawaiʻi Island street", "The Malu and the Koa along a palm-lined street, with Hualālai behind."],
+        ["gallery/ext-malu-kona", "The Malu on the Kona coast", "Hualālai rises behind the home."],
+        ["configurator/malu-34", "The Malu · Coral + Seafoam", "A staggered front elevation and a recessed entry landing.", "gallery/ext-malu-34-thumb"],
+        ["configurator/koa-34", "The Koa · Coastal Blue + Cedar", "Twin front gables and a recessed entry.", "gallery/ext-koa-34-thumb"],
+      ],
+      int: [
+        ["gallery/int-kitchen-island", "Kitchen", "A peninsula with bar seating, looking through dining and living to the entry."],
+        ["gallery/int-family-room", "Family room", "Board-and-batten walls, a wood ceiling and island-print cushions."],
+        ["gallery/int-living-entry", "Living room and entry", "A single-story living room under a wood ceiling."],
+        ["gallery/int-living-room", "Living room", "Lānai-inspired furnishings."],
+        ["gallery/int-kitchen-dining", "Kitchen and dining", "Full-size appliances and a dining table off the kitchen."],
+        ["gallery/int-bedroom", "Bedroom", "A rattan bed and island bedding."],
+        ["gallery/int-primary-bath", "Primary bath", "A wood vanity, quartz counter and a tub-shower under a window."],
+      ],
+    };
+    const photos = (set) => SETS[set].map(([src, title, cap, thumb]) => ({
+      src: IMG + src + ".webp", thumb: IMG + (thumb || src + "-thumb") + ".webp", title, cap,
+    }));
+    $("galNExt").textContent = SETS.ext.length;
+    $("galNInt").textContent = SETS.int.length;
+
+    const stage = $("galStage"), thumbs = $("galThumbs"), box = $("galBox");
+    const tabs = Array.from(root.querySelectorAll(".gal-tabs button"));
+    let list = [], at = 0, front = $("galA"), back = $("galB"), token = 0;
+
+    const restart = (img) => {
+      img.classList.remove("drift");
+      if (reduce) return;
+      void img.offsetWidth;
+      img.classList.add("drift");
+    };
+    const snapBack = (img) => {
+      img.style.transition = "none";
+      img.classList.remove("drift");
+      void img.offsetWidth;
+      img.style.transition = "";
+    };
+
+    function show(n, instant) {
+      at = (n + list.length) % list.length;
+      const p = list[at], my = ++token;
+      $("galTitle").textContent = p.title;
+      $("galCap").textContent = " " + p.cap;
+      $("galCount").textContent = `${at + 1} / ${list.length}`;
+      thumbs.querySelectorAll("button").forEach((t, k) => t.setAttribute("aria-current", String(k === at)));
+      const t = thumbs.children[at];
+      if (t) thumbs.scrollTo({ left: t.offsetLeft - (thumbs.clientWidth - t.offsetWidth) / 2, behavior: reduce || instant ? "auto" : "smooth" });
+      if (box.open) { $("galBoxImg").src = p.src; $("galBoxImg").alt = `${p.title}. ${p.cap}`; $("galBoxCap").innerHTML = `<b></b> <span></span>`; $("galBoxCap").firstChild.textContent = p.title; $("galBoxCap").lastChild.textContent = `${p.cap} (${at + 1} of ${list.length})`; }
+      const next = list[(at + 1) % list.length];
+      if (next) new Image().src = next.src;
+
+      if (instant || reduce) {
+        front.src = p.src; front.alt = `${p.title}. ${p.cap}`;
+        if (!instant) return;
+        restart(front);
+        return;
+      }
+      snapBack(back);
+      back.src = p.src;
+      back.alt = `${p.title}. ${p.cap}`;
+      (back.decode ? back.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (my !== token) return;
+        back.classList.remove("out");
+        back.removeAttribute("aria-hidden");
+        front.classList.add("out");
+        front.setAttribute("aria-hidden", "true");
+        [front, back] = [back, front];
+        restart(front);
+      });
+    }
+
+    function setSet(name, focus) {
+      tabs.forEach((t) => {
+        const on = t.dataset.set === name;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on) { $("galView").setAttribute("aria-labelledby", t.id); if (focus) t.focus(); }
+      });
+      list = photos(name);
+      thumbs.innerHTML = list.map((p, k) =>
+        `<button type="button" style="--i:${k}" aria-label="Photo ${k + 1} of ${list.length}: ${p.title}"><img src="${p.thumb}" alt="" loading="lazy" width="360" height="240"></button>`).join("");
+      if (!reduce) { thumbs.classList.remove("play"); void thumbs.offsetWidth; thumbs.classList.add("play"); }
+      show(0, false);
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => { if (t.getAttribute("aria-selected") !== "true") setSet(t.dataset.set); }));
+    $("galTabs").addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const cur = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+      const n = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (cur + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      setSet(tabs[n].dataset.set, true);
+    });
+    thumbs.addEventListener("click", (e) => {
+      const t = e.target.closest("button");
+      if (t) show([...thumbs.children].indexOf(t));
+    });
+    $("galPrev").addEventListener("click", () => show(at - 1));
+    $("galNext").addEventListener("click", () => show(at + 1));
+    $("galView").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1)); }
+    });
+
+    // swipe on phones
+    let x0 = null;
+    stage.addEventListener("pointerdown", (e) => { x0 = e.target.closest("button") ? null : e.clientX; });
+    stage.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+
+    // full-screen viewer
+    const open = () => {
+      if (!box.showModal) { window.open(list[at].src, "_blank", "noopener"); return; }
+      box.showModal();
+      show(at, true);
+    };
+    $("galZoom").addEventListener("click", open);
+    $("galClose").addEventListener("click", () => box.close());
+    box.addEventListener("click", (e) => {
+      const step = e.target.closest("[data-step]");
+      if (step) show(at + Number(step.dataset.step));
+      else if (e.target === box) box.close();
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1)); }
+    });
+
+    setSet("ext");
+    show(0, true);
+    players.gallery = () => {
+      if (reduce) return;
+      thumbs.classList.remove("play"); void thumbs.offsetWidth; thumbs.classList.add("play");
+      restart(front);
+    };
   })();
     },
   };

@@ -584,6 +584,78 @@ button { font: inherit; cursor: pointer; }
   .cfg-bar.show { transform: none; }
 }
 
+/* ---------- 06 gallery ---------- */
+.gal-head { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.gal-tabs { display: inline-flex; gap: 4px; padding: 6px; border-radius: 8px; background: var(--mh-tabs); border: 1px solid var(--mh-tabs-line); }
+.gal-tabs button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 4px;
+  background: transparent; color: var(--mh-sub); font: 700 15px var(--f-sans); transition: background var(--t-ui), color var(--t-ui);
+}
+.gal-tabs button span { padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.gal-tabs button:hover { color: var(--white); }
+.gal-tabs button[aria-selected="true"] { background: var(--white); color: var(--mh-teal); box-shadow: inset 0 -4px 0 var(--mh-gold); }
+.gal-tabs button[aria-selected="true"] span { background: #e3ecec; }
+.gal-note { margin: 0; font-size: 14px; color: var(--mh-sub); }
+.gal { margin-top: 16px; }
+.gal-stage { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--mh-fill); touch-action: pan-y; user-select: none; }
+.gal-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: opacity 450ms var(--ease-out), transform 9s linear; }
+.gal-stage img.out { opacity: 0; }
+.gal-stage img.drift { transform: scale(1.05); }
+.gal-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px 16px;
+  padding: 56px 22px 18px; background: linear-gradient(180deg, transparent, rgba(5, 36, 41, .86)); color: #dbe7e8; font-size: 15px; line-height: 1.45;
+  pointer-events: none;
+}
+.gal-cap b { display: block; font-size: 18px; font-weight: 800; color: var(--white); }
+.gal-count { flex-shrink: 0; font-size: 13.5px; font-weight: 700; color: var(--mh-gold); font-variant-numeric: tabular-nums; }
+.gal-nav {
+  position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(10, 59, 66, .84); color: var(--white); transition: background var(--t-ui); z-index: 2;
+}
+.gal-nav:hover { background: var(--mh-teal); }
+.gal-nav.prev { left: 14px; }
+.gal-nav.next { right: 14px; }
+.gal-nav svg, .gal-zoom svg, .gal-close svg { width: 22px; height: 22px; flex-shrink: 0; }
+.gal-zoom, .gal-close {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px;
+  background: rgba(10, 59, 66, .84); color: var(--white); font: 700 14px var(--f-sans); transition: background var(--t-ui);
+}
+.gal-zoom { position: absolute; top: 14px; right: 14px; z-index: 2; }
+.gal-zoom:hover, .gal-close:hover { background: var(--mh-teal); }
+.gal-thumbs { margin-top: 12px; display: flex; gap: 10px; overflow-x: auto; padding: 4px 3px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.gal-thumbs button {
+  flex: 0 0 136px; aspect-ratio: 3 / 2; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--mh-fill);
+  opacity: .6; box-shadow: 0 0 0 1px var(--mh-line); scroll-snap-align: start; transition: opacity var(--t-ui), box-shadow var(--t-ui);
+}
+.gal-thumbs.play button { animation: pop 480ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.gal-thumbs button:hover { opacity: .9; }
+.gal-thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--mh-gold); }
+.gal-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gal-box {
+  width: min(1400px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 8px;
+  background: #061f23; color: #dbe7e8; overflow: hidden; font-family: var(--f-sans);
+}
+.gal-box::backdrop { background: rgba(4, 22, 25, .88); }
+.gal-box img { display: block; width: 100%; height: calc(100vh - 120px); max-height: 80vw; object-fit: contain; }
+.gal-box .gal-nav { margin-top: -54px; }
+.gal-box-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 12px 16px 12px 22px; }
+.gal-box-bar p { margin: 0; font-size: 15px; line-height: 1.45; }
+.gal-box-bar b { color: var(--white); font-weight: 800; }
+@media (max-width: 600px) {
+  .gal-stage { aspect-ratio: 4 / 3; }
+  .gal-nav { width: 40px; height: 40px; margin-top: -20px; }
+  .gal-nav.prev { left: 8px; }
+  .gal-nav.next { right: 8px; }
+  .gal-zoom { top: 8px; right: 8px; padding: 8px 12px; }
+  .gal-zoom span, .gal-close span { display: none; }
+  .gal-cap { padding: 44px 14px 12px; font-size: 13.5px; }
+  .gal-cap b { font-size: 16px; }
+  .gal-thumbs button { flex-basis: 104px; }
+  .gal-box { width: 100vw; max-height: 100vh; border-radius: 0; }
+  .gal-box img { height: auto; max-height: calc(100vh - 140px); }
+  .gal-box .gal-nav { margin-top: -50px; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -636,6 +708,7 @@ button { font: inherit; cursor: pointer; }
       <li><a href="#throttle" data-frame="throttle"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>03 Throttle</a></li>
       <li><a href="#timeline" data-frame="timeline"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>04 Timeline + budget</a></li>
       <li><a href="#configurator" data-frame="configurator"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>05 Home configurator</a></li>
+      <li><a href="#gallery" data-frame="gallery"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>06 Inside and out</a></li>
     </ol>
     <h2>About</h2>
     <p class="meta"><b>Branding</b><br>Matched to the DHHL Modular Housing Program site: Noto Sans, teal #0E4F57, gold #E0B44C, mint #A8D3B3.</p>
@@ -1008,6 +1081,52 @@ button { font: inherit; cursor: pointer; }
         <div class="note flag"><h3>Prices change in one file</h3><p>Model prices are the Master Supply Agreement per-dwelling modular cost (Malu $277,480, Koa $348,740); transportation, site work and sales tax are not included. On the site they come from sections/configurator-prices.json, along with option prices and the "as of" date, so new numbers need no code change. Options stay "Pricing TBD" until set.</p></div>
         <div class="note"><h3>Models and images</h3><p>14′ plans titled The Malu and The Koa (rev B, 2026-12-01, preliminary) and the 3/4 views come from the MDI pricing page. The colorway renders are the same two designs.</p></div>
         <div class="note"><h3>Interaction</h3><p>Model cards, color swatches and option boxes all update the image, specs and price. "View floor plan" flips the image to the plan. "Copy link" saves the choices in the link, so a family can share it or bring it to DHHL. On phones a slim bar keeps the total visible.</p></div>
+      </aside>
+    </div>
+
+    <!-- 06 INSIDE AND OUT (photo gallery) -->
+    <div class="row" id="gallery">
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>06 Inside and out</span><span class="tools"><span class="dims" data-dims></span><button class="replay" type="button" data-replay="gallery"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Replay</button></span></div>
+        <div class="frame">
+          <div class="sec sec-band">
+            <p class="eyebrow">Inside and out · 14′ homes</p>
+            <h2 class="h2">See the homes, inside and out.</h2>
+            <p class="lede">The Malu and the Koa on Hawaiʻi Island lots, and the island-style rooms inside them.</p>
+
+            <div class="gal-head">
+              <div class="gal-tabs" role="tablist" aria-label="Photo set" id="galTabs">
+                <button type="button" role="tab" id="galTabExt" aria-controls="galView" aria-selected="true" data-set="ext">Exterior <span id="galNExt">4</span></button>
+                <button type="button" role="tab" id="galTabInt" aria-controls="galView" aria-selected="false" tabindex="-1" data-set="int">Interior <span id="galNInt">7</span></button>
+              </div>
+              <p class="gal-note">Renderings. Finishes, colors and furnishings may vary.</p>
+            </div>
+
+            <div class="gal" id="galView" role="tabpanel" aria-labelledby="galTabExt">
+              <figure class="gal-stage" id="galStage">
+                <img id="galA" alt="">
+                <img id="galB" class="out" alt="" aria-hidden="true">
+                <button type="button" class="gal-zoom" id="galZoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+                <button type="button" class="gal-nav prev" id="galPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="gal-nav next" id="galNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <figcaption class="gal-cap"><span><b id="galTitle"></b><span id="galCap"></span></span><span class="gal-count" id="galCount" aria-live="polite"></span></figcaption>
+              </figure>
+              <div class="gal-thumbs" id="galThumbs" role="group" aria-label="Photos"></div>
+            </div>
+
+            <dialog class="gal-box" id="galBox" aria-label="Photo viewer">
+              <img id="galBoxImg" alt="">
+              <button type="button" class="gal-nav prev" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="gal-nav next" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="gal-box-bar"><p id="galBoxCap"></p><button type="button" class="gal-close" id="galClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Close</span></button></div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+      <aside class="notes" aria-label="Notes for Inside and out">
+        <div class="note flag"><h3>These are renderings</h3><p>All 11 images come from the MDI pricing page (fw-hawaii-proposal.onrender.com/mdi). They are renderings, not photos of finished homes, so the section says so. The interiors are not tied to one model.</p></div>
+        <div class="note"><h3>Not a repeat of the slideshow</h3><p>Home Designs already has a 24-photo slideshow of the built Pōhinahina and ʻAʻaliʻi. This section shows the 14′ Malu and Koa instead; none of the images overlap.</p></div>
+        <div class="note"><h3>Interaction</h3><p>Exterior / Interior tabs, arrows, thumbnails, swipe on phones and the arrow keys all change the photo. "Full screen" opens a viewer that closes with Esc or a click outside. Each photo drifts slowly while shown; reduced-motion turns that off.</p></div>
       </aside>
     </div>
   </main>
@@ -1509,6 +1628,156 @@ button { font: inherit; cursor: pointer; }
     players.configurator = () => { if (reduce) return; shown = 0; countTo(total()); };
   })();
 
+  /* ---------- 06 gallery ---------- */
+  (() => {
+    const root = document.getElementById("gallery");
+    if (!root) return;
+    const $ = (id) => document.getElementById(id);
+    // On the site the images sit in ./assets next to the page; on the board they are published under site/assets.
+    const IMG = document.querySelector("[data-mhs]") ? "./assets/" : "site/assets/";
+    // Renderings from the MDI pricing page. [file, title, caption, thumbnail when it lives elsewhere]
+    const SETS = {
+      ext: [
+        ["gallery/ext-street-kona", "A Hawaiʻi Island street", "The Malu and the Koa along a palm-lined street, with Hualālai behind."],
+        ["gallery/ext-malu-kona", "The Malu on the Kona coast", "Hualālai rises behind the home."],
+        ["configurator/malu-34", "The Malu · Coral + Seafoam", "A staggered front elevation and a recessed entry landing.", "gallery/ext-malu-34-thumb"],
+        ["configurator/koa-34", "The Koa · Coastal Blue + Cedar", "Twin front gables and a recessed entry.", "gallery/ext-koa-34-thumb"],
+      ],
+      int: [
+        ["gallery/int-kitchen-island", "Kitchen", "A peninsula with bar seating, looking through dining and living to the entry."],
+        ["gallery/int-family-room", "Family room", "Board-and-batten walls, a wood ceiling and island-print cushions."],
+        ["gallery/int-living-entry", "Living room and entry", "A single-story living room under a wood ceiling."],
+        ["gallery/int-living-room", "Living room", "Lānai-inspired furnishings."],
+        ["gallery/int-kitchen-dining", "Kitchen and dining", "Full-size appliances and a dining table off the kitchen."],
+        ["gallery/int-bedroom", "Bedroom", "A rattan bed and island bedding."],
+        ["gallery/int-primary-bath", "Primary bath", "A wood vanity, quartz counter and a tub-shower under a window."],
+      ],
+    };
+    const photos = (set) => SETS[set].map(([src, title, cap, thumb]) => ({
+      src: IMG + src + ".webp", thumb: IMG + (thumb || src + "-thumb") + ".webp", title, cap,
+    }));
+    $("galNExt").textContent = SETS.ext.length;
+    $("galNInt").textContent = SETS.int.length;
+
+    const stage = $("galStage"), thumbs = $("galThumbs"), box = $("galBox");
+    const tabs = Array.from(root.querySelectorAll(".gal-tabs button"));
+    let list = [], at = 0, front = $("galA"), back = $("galB"), token = 0;
+
+    const restart = (img) => {
+      img.classList.remove("drift");
+      if (reduce) return;
+      void img.offsetWidth;
+      img.classList.add("drift");
+    };
+    const snapBack = (img) => {
+      img.style.transition = "none";
+      img.classList.remove("drift");
+      void img.offsetWidth;
+      img.style.transition = "";
+    };
+
+    function show(n, instant) {
+      at = (n + list.length) % list.length;
+      const p = list[at], my = ++token;
+      $("galTitle").textContent = p.title;
+      $("galCap").textContent = " " + p.cap;
+      $("galCount").textContent = `${at + 1} / ${list.length}`;
+      thumbs.querySelectorAll("button").forEach((t, k) => t.setAttribute("aria-current", String(k === at)));
+      const t = thumbs.children[at];
+      if (t) thumbs.scrollTo({ left: t.offsetLeft - (thumbs.clientWidth - t.offsetWidth) / 2, behavior: reduce || instant ? "auto" : "smooth" });
+      if (box.open) { $("galBoxImg").src = p.src; $("galBoxImg").alt = `${p.title}. ${p.cap}`; $("galBoxCap").innerHTML = `<b></b> <span></span>`; $("galBoxCap").firstChild.textContent = p.title; $("galBoxCap").lastChild.textContent = `${p.cap} (${at + 1} of ${list.length})`; }
+      const next = list[(at + 1) % list.length];
+      if (next) new Image().src = next.src;
+
+      if (instant || reduce) {
+        front.src = p.src; front.alt = `${p.title}. ${p.cap}`;
+        if (!instant) return;
+        restart(front);
+        return;
+      }
+      snapBack(back);
+      back.src = p.src;
+      back.alt = `${p.title}. ${p.cap}`;
+      (back.decode ? back.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (my !== token) return;
+        back.classList.remove("out");
+        back.removeAttribute("aria-hidden");
+        front.classList.add("out");
+        front.setAttribute("aria-hidden", "true");
+        [front, back] = [back, front];
+        restart(front);
+      });
+    }
+
+    function setSet(name, focus) {
+      tabs.forEach((t) => {
+        const on = t.dataset.set === name;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on) { $("galView").setAttribute("aria-labelledby", t.id); if (focus) t.focus(); }
+      });
+      list = photos(name);
+      thumbs.innerHTML = list.map((p, k) =>
+        `<button type="button" style="--i:${k}" aria-label="Photo ${k + 1} of ${list.length}: ${p.title}"><img src="${p.thumb}" alt="" loading="lazy" width="360" height="240"></button>`).join("");
+      if (!reduce) { thumbs.classList.remove("play"); void thumbs.offsetWidth; thumbs.classList.add("play"); }
+      show(0, false);
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => { if (t.getAttribute("aria-selected") !== "true") setSet(t.dataset.set); }));
+    $("galTabs").addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const cur = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+      const n = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (cur + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      setSet(tabs[n].dataset.set, true);
+    });
+    thumbs.addEventListener("click", (e) => {
+      const t = e.target.closest("button");
+      if (t) show([...thumbs.children].indexOf(t));
+    });
+    $("galPrev").addEventListener("click", () => show(at - 1));
+    $("galNext").addEventListener("click", () => show(at + 1));
+    $("galView").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1)); }
+    });
+
+    // swipe on phones
+    let x0 = null;
+    stage.addEventListener("pointerdown", (e) => { x0 = e.target.closest("button") ? null : e.clientX; });
+    stage.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+
+    // full-screen viewer
+    const open = () => {
+      if (!box.showModal) { window.open(list[at].src, "_blank", "noopener"); return; }
+      box.showModal();
+      show(at, true);
+    };
+    $("galZoom").addEventListener("click", open);
+    $("galClose").addEventListener("click", () => box.close());
+    box.addEventListener("click", (e) => {
+      const step = e.target.closest("[data-step]");
+      if (step) show(at + Number(step.dataset.step));
+      else if (e.target === box) box.close();
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1)); }
+    });
+
+    setSet("ext");
+    show(0, true);
+    players.gallery = () => {
+      if (reduce) return;
+      thumbs.classList.remove("play"); void thumbs.offsetWidth; thumbs.classList.add("play");
+      restart(front);
+    };
+  })();
+
   /* ---------- play on first view, replay buttons, frame list ---------- */
   const played = new Set();
   const obs = new IntersectionObserver((entries) => {
@@ -1517,7 +1786,7 @@ button { font: inherit; cursor: pointer; }
       if (e.isIntersecting && !played.has(id) && players[id]) { played.add(id); players[id](); }
     }
   }, { threshold: 0.35 });
-  ["waitlist", "line", "throttle", "timeline", "configurator"].forEach((id) => obs.observe(document.getElementById(id)));
+  ["waitlist", "line", "throttle", "timeline", "configurator", "gallery"].forEach((id) => obs.observe(document.getElementById(id)));
   document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => players[b.dataset.replay]()));
   document.getElementById("replayAll").addEventListener("click", () => {
     Object.values(players).forEach((fn) => fn());
